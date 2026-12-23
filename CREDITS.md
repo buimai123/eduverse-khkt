@@ -34,6 +34,6 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 
 Dịch vụ: Cloudflare Pages + D1 (máy chủ), Google Gemini API (trợ lí giải thích, chỉ khi nhà trường bật).
 
-## Bộ hình cá heo và dụng cụ (js/hinh-ve.js)
+## Bộ hình 3D cá heo và dụng cụ (img/hinh/)
 
-Hình SVG vẽ riêng cho EduVerse ngày 23/12/2026, do AI (Claude) vẽ bằng mã theo yêu cầu của giáo viên hướng dẫn; bản nháp để nhóm học sinh sửa hoặc vẽ lại. Không lấy từ app hay kho hình nào.
+Dựng riêng cho EduVerse ngày 23/12/2026 bằng Blender, do AI (Claude) viết mã dựng hình (tools/hinh-3d/) theo yêu cầu của giáo viên hướng dẫn. Giáo viên gửi một ảnh nhân vật trên Pinterest để tham khảo phong cách 3D (thân tròn, mắt to, ánh sáng mềm); không dùng ảnh đó và không sao chép nhân vật trong ảnh.

@@ -189,7 +189,7 @@
       (u ? '' : '<div class="gd-login"><p><b>Đăng nhập để giữ kết quả học</b>Không đăng nhập em vẫn học và làm thí nghiệm bình thường.</p><button type="button" class="gd-btn gd-btn--sea" data-auth-open="login">Đăng nhập</button></div>') +
       (subs.length ? '<section class="gd-sec"><h2>Em đã học</h2><ul class="gd-list">' + subs.map((g) => { const p = progress(g); return '<li><a class="gd-row gd-c-' + sub(g)[0] + '" href="#/' + g.slug + '"><span class="gd-row__p"><b>' + sub(g)[2] + '</b>' + bar(p.p) + '</span><small>' + p.d + '/' + p.n + ' bài</small></a></li>'; }).join('') + '</ul></section>' : '') +
       '<section class="gd-sec"><h2>Từ vựng và lớp học</h2><ul class="gd-list">' + go('Sổ từ của em', 'Các từ em đã đánh dấu sao', '#/so-tu') + go('Từ vựng Toán', 'Lớp 6 đến lớp 9', '#/tu-vung-toan') + go('Nhóm lớp', 'Cần đăng nhập', '#/nhom') + '</ul>' +
-      (window.Classroom && !teacher() ? '<div class="gd-code"><h3>Thầy cô giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +
+      (window.Classroom && !teacher() ? '<div class="gd-code"><h3>Giáo viên giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +
       '<section class="gd-sec"><h2>Cài đặt</h2><ul class="gd-list">' + row('Lớp của em', '', gradeSwitch()) + role +
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
       row('Lưu lên máy chủ', 'Để học tiếp trên máy khác', '<div class="gd-seg"><button type="button" data-dsb-login>Mở</button></div>') +

@@ -3,11 +3,13 @@
 const CACHE = 'eduverse-v3';
 /* Lưu sẵn trang chính, kiểu dáng và mã ngay lần mở đầu, để bài đã mở vẫn dùng được khi mất mạng.
    Địa chỉ tính theo thư mục đặt app (chạy được cả ở gốc tên miền lẫn thư mục con của GitHub Pages). */
+/* Hình minh hoạ: lưu thêm sau, thiếu hình nào cũng không làm hỏng phần chính. */
+const HINH = 'linhvat chao trat-tu mo-sach nhom hoi khen-ngoi mon-hoc ve em-chao xin-phep hoi-gv tra-loi em-nhom tin toan khtn cam-on suc-khoe ra-choi chuc-mung co-gang d-dien d-tu d-quang d-nangluong d-hoa d-phantu d-trai d-sinh d-toan d-tin'.split(' ').map((x) => 'img/hinh/' + x + '.webp');
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(fetch('./', { cache: 'no-cache' }).then((r) => r.text().then((t) => {
     const f = (t.match(/(?:href|src)="((?:css|js)\/[^"]+)"/g) || []).map((x) => x.replace(/^.*?"|"$/g, ''));
-    return caches.open(CACHE).then((c) => c.addAll(['./'].concat(f.filter((x, i) => f.indexOf(x) === i))));
+    return caches.open(CACHE).then((c) => c.addAll(['./'].concat(f.filter((x, i) => f.indexOf(x) === i))).then(() => Promise.all(HINH.map((h) => c.add(h).catch(() => undefined)))));
   })).catch(() => undefined));
 });
 self.addEventListener('activate', (e) => {

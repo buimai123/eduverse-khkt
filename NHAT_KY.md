@@ -78,3 +78,9 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** vẽ cá heo diễn các tình huống trong mục Luyện nói và 10 hình dụng cụ cho môn học, thí nghiệm; thay emoji và nét vẽ tạm ở các chỗ đó.
 
 **Việc của nhóm học sinh:** chọn, sửa hoặc tự vẽ lại linh vật, rồi ghi vào đây nhóm đã quyết định gì.
+
+## 23/12/2026 — Linh vật 3D và cách gọi (nhánh hinh-ve)
+
+**Giáo viên hướng dẫn quyết định:** đổi nhãn thành Học sinh, Giáo viên; linh vật theo phong cách 3D trong ảnh tham khảo.
+
+**AI hỗ trợ (Claude):** dựng cá heo 3D đội nón lá, quàng khăn đỏ (học sinh) và đeo kính, thắt nơ (giáo viên), 22 cảnh và 10 dụng cụ; thay bộ hình phẳng vẽ trước đó; chuẩn hoá cách gọi trong mục Luyện nói.

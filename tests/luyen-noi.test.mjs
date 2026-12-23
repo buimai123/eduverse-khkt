@@ -22,5 +22,6 @@ test('Tìm bằng tiếng Việt, có dấu hoặc không', () => {
   assert.ok(dau('em', 'xin phép ra ngoài').includes('May I go out?')); assert.ok(dau('thay', 'khen gioi').some((e) => /Good job|Well done|Excellent/.test(e))); assert.equal(w.Talk.search('thay', 'zzz').length, 0);
 });
 test('Nhóm câu nào cũng có hình riêng, không trùng', () => {
-  const h = ['em', 'thay'].flatMap((t) => T[t].g.map((g) => g.hinh)); assert.equal(new Set(h).size, h.length); h.forEach((k) => { const s = w.HinhVe.canh(k); assert.ok(s.startsWith('<svg') && !/undefined|NaN/.test(s), k); });
+  const h = ['em', 'thay'].flatMap((t) => T[t].g.map((g) => g.hinh)); assert.equal(new Set(h).size, h.length); h.forEach((k) => { assert.ok(w.HinhVe.canh(k), k); });
+  let nang = 0; [...w.HinhVe.ds, ...w.HinhVe.dsMon.map((k) => 'd-' + k)].forEach((k) => { const n = fs.statSync('img/hinh/' + k + '.webp').size; nang += n; assert.ok(n < 60000, k + ' ' + n); }); assert.ok(nang < 1200000, String(nang));
 });

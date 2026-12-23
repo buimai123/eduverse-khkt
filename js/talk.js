@@ -1,6 +1,6 @@
 /* ==========================================================================
    GIAO TIẾP TRONG LỚP  ·  #/giao-tiep[/<em|thay>/<nhóm>[/the|quiz]]
-   Câu tiếng Anh dùng trong lớp song ngữ: "Em nói" (học sinh) và "Thầy cô nói"
+   Câu tiếng Anh dùng trong lớp song ngữ: "Học sinh" và "Giáo viên"
    (lấy từ Góc giao tiếp của giáo viên, js/phrases.js). Mỗi câu có nút loa (Web
    Speech API, chạy ngoại tuyến), đánh dấu "đã thuộc", thẻ học và quiz.
    Tiến độ lưu trong localStorage khóa sgk.talk.
@@ -153,7 +153,7 @@
     const put = (m, x) => { const n = norm(x.en); if (seen[n]) { if (seen[n] !== x) seen[n].keys = seen[n].keys.concat(x.keys); return; } seen[n] = x; m.items.push(x); };
     C.luc.forEach((l, k) => { l[5].forEach((en) => { const f = all.find((a) => a[0] === G[k] && a[1].en === en) || all.find((a) => a[1].en === en); if (f) put(G[k], f[1]); }); G[k].ngay = G[k].items.length; });
     ['A2', 'B1', 'B2'].forEach((lv) => all.forEach((a) => { if (a[1].lv.lv === lv) put(a[0], a[1]); }));
-    CACHE = { em: { vi: 'Em nói', g: STUDENT.map((g) => ({ id: g.id, vi: g.vi, ico: g.ico, hinh: HINH[g.id][0], mau: HINH[g.id][1], items: g.items.map((it, i) => ({ en: it[0], vi: it[1], keys: ['em.' + g.id + '.' + i] })) })) }, thay: { vi: 'Thầy cô nói', g: G } };
+    CACHE = { em: { vi: 'Học sinh', g: STUDENT.map((g) => ({ id: g.id, vi: g.vi, ico: g.ico, hinh: HINH[g.id][0], mau: HINH[g.id][1], items: g.items.map((it, i) => ({ en: it[0], vi: it[1], keys: ['em.' + g.id + '.' + i] })) })) }, thay: { vi: 'Giáo viên', g: G } };
     return CACHE;
   }
   const findG = (tab, gid) => tabs()[tab].g.find((x) => x.id === gid || (x.cu && x.cu.indexOf(gid) >= 0));
@@ -189,7 +189,7 @@
   function card(tab, r) {
     const x = r.x, u = link(tab, r), t = '<span class="cn__loa" aria-hidden="true">' + SPK + '</span><span class="cn__t"><b lang="en">' + esc(x.en) + '</b><span class="cn__vi">' + esc(x.vi) + '</span>' + docHTML(x.en) + '</span>';
     return '<li class="cn' + (tab === 'em' && known(x) ? ' is-k' : '') + '">' + (pref().tieng ? '<button type="button" class="cn__p" data-say="' + esc(sayOf(x.en)) + '" data-nc="' + esc(x.en) + '">' + t + '</button>' : '<a class="cn__p" href="' + u + '" data-nc="' + esc(x.en) + '">' + t + '</a>') +
-      '<a class="cn__to" href="' + u + '">' + TO + '<span>' + (tab === 'thay' ? 'Phóng to' : 'Nói thử') + '</span></a></li>';
+      '<a class="cn__to" href="' + u + '">' + TO + '<span>' + (tab === 'thay' ? 'Phóng to' : 'Luyện nói') + '</span></a></li>';
   }
   const list = (tab, rs) => '<ul class="cn-l">' + rs.map((r) => card(tab, r)).join('') + '</ul>';
   const opts = (tab) => '<p class="cn-tuy"><button type="button" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Cách đọc</button><button type="button" data-nc-tuy="tieng" aria-pressed="' + pref().tieng + '">Phát tiếng</button></p>';
@@ -221,13 +221,13 @@
   function home(tab) {
     const T = tabs(), G = T[tab].g, thay = tab === 'thay', tt = G.reduce((n, g) => n + g.items.length, 0), tk = G.reduce((n, g) => n + countKnown(g), 0);
     const chip = (r) => (pref().tieng ? '<button type="button" data-say="' + esc(sayOf(r.x.en)) + '"' : '<a href="' + link(tab, r) + '"') + ' class="cn-h cn" data-nc="' + esc(r.x.en) + '"><b lang="en">' + esc(r.x.en) + '</b><span>' + esc(r.x.vi) + '</span>' + docHTML(r.x.en) + (pref().tieng ? '</button>' : '</a>');
-    shell('<header class="tk__h"><h1 class="tk__t">Câu tiếng Anh trong lớp</h1></header>' +
+    shell('<header class="tk__h"><h1 class="tk__t">Giao tiếp tiếng Anh trong lớp</h1></header>' +
       '<p class="tk__tabs">' + Object.keys(T).map((k) => '<a href="#/giao-tiep/' + k + '"' + (k === tab ? ' class="is-on" aria-current="page"' : '') + '>' + T[k].vi + '</a>').join('') + '</p>' +
       '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
-      '<div data-nc-nha><h2 class="tk__h2">' + (thay ? 'Hay dùng' : 'Câu cứu nguy khi em chưa hiểu') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
-      '<h2 class="tk__h2">' + (thay ? 'Thầy cô đang ở lúc nào?' : 'Chọn tình huống') + '</h2>' +
+      '<div data-nc-nha><h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
+      '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động trong tiết học' : 'Chọn tình huống giao tiếp') + '</h2>' +
       '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
-      (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Làm 8 câu đố ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
+      (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Luyện tập 8 câu ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
     wire(tab, () => home(tab));
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
     $('.cn-tim').oninput = (e) => { const q = e.target.value.trim(), rs = search(tab, q); nha.hidden = !!q; kq.innerHTML = !q ? '' : rs.length ? list(tab, rs) : ve('hoi-gv', 'hv hv--to') + '<p class="tk__s">Chưa có câu này. Thử từ ngắn hơn, ví dụ “sách”, “nhóm”, “khen”.</p>'; };
@@ -239,8 +239,8 @@
     let body;
     if (tab === 'thay') {
       const more = rs.slice(g.ngay), fold = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<details class="cn-them"><summary>' + t + ' <small>' + a.length + ' câu, mức ' + lv + '</small></summary>' + list(tab, a) + '</details>' : ''; };
-      body = '<h2 class="tk__h2">Dùng ngay</h2>' + list(tab, rs.slice(0, g.ngay)) + fold('A2', 'Thêm câu ngắn') + fold('B1', 'Câu dài hơn') + fold('B2', 'Câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Luyện 6 câu trước giờ dạy</a></div>';
-    } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Làm câu đố</a></div>';
+      body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + fold('A2', 'Mẫu câu bổ sung') + fold('B1', 'Mẫu câu trung cấp') + fold('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 mẫu câu trước giờ dạy</a></div>';
+    } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Luyện tập</a></div>';
     shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + (tab === 'em' ? '<p class="tk__s">Đã thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</p>' : '') + opts(tab) + body);
     wire(tab, () => group(tab, gid));
   }
@@ -252,7 +252,7 @@
     const x = g.items[i], dap = C.dap[x.en], base = '#/giao-tiep/' + tab + '/' + g.id;
     const nut = (en) => '<button type="button" class="nz__b" data-say="' + esc(sayOf(en)) + '">' + SPK + 'Nghe</button><button type="button" class="nz__b" data-say="' + esc(sayOf(en)) + '" data-rate="0.6">Chậm</button>';
     H.app.innerHTML = '<main id="main" class="nz tk' + (showDoc(tab) ? ' is-doc' : '') + '"><header class="nz__d"><a class="nz__b" href="' + base + '">Đóng</a><span>' + (i + 1) + '/' + g.items.length + '</span>' + (tab === 'em' ? '<button type="button" class="nz__b" data-ok aria-pressed="' + known(x) + '">Đã thuộc</button>' : '<button type="button" class="nz__b" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Cách đọc</button>') + '</header>' +
-      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '<button type="button" class="nz__b" data-thu>Thu giọng</button><button type="button" class="nz__b" data-lai hidden>Nghe giọng mình</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
+      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '<button type="button" class="nz__b" data-thu>Ghi âm</button><button type="button" class="nz__b" data-lai hidden>Nghe lại</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
       (dap ? '<div class="nz__dap"><p>' + (tab === 'thay' ? 'Học sinh có thể đáp' : 'Người nghe có thể đáp') + '</p>' + dap.map((d) => '<div><span><b lang="en">' + esc(d[0]) + '</b><span class="cn__vi">' + esc(d[1]) + '</span>' + docHTML(d[0]) + '</span><button type="button" class="tk__b" data-say="' + esc(d[0]) + '" aria-label="Nghe: ' + esc(d[0]) + '">' + SPK + '</button></div>').join('') + '</div>' : '') + '</section>' +
       '<footer class="nz__c"><a class="nz__b"' + (i ? ' href="' + base + '/cau/' + (i - 1) + '"' : ' aria-disabled="true"') + '>Câu trước</a><a class="nz__b nz__b--ch"' + (i < g.items.length - 1 ? ' href="' + base + '/cau/' + (i + 1) + '"' : ' href="' + base + '"') + '>' + (i < g.items.length - 1 ? 'Câu tiếp' : 'Xong') + '</a></footer></main>';
     window.scrollTo(0, 0);
@@ -275,10 +275,10 @@
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { thu.disabled = false; if (alive) tt.textContent = 'Chưa dùng được micro. Hãy cho phép micro cho trang này rồi bấm lại.'; return; }
       thu.disabled = false; if (!alive) { off(); return; }
       const parts = [];
-      try { rec = new window.MediaRecorder(stream); } catch (e) { off(); tt.textContent = 'Máy này không thu được. Hãy nghe mẫu rồi nói theo.'; return; }
+      try { rec = new window.MediaRecorder(stream); } catch (e) { off(); tt.textContent = 'Máy này không ghi âm được. Hãy nghe mẫu rồi nói theo.'; return; }
       rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
-      rec.onstop = () => { const type = rec.mimeType; off(); if (!alive) return; thu.textContent = 'Thu lại'; thu.classList.remove('is-thu'); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(parts, { type: type })); au = new Audio(url); lai.hidden = false; tt.textContent = 'Nghe giọng mình rồi so với câu mẫu. Bản thu chỉ ở trên máy, tự xoá khi chuyển câu.'; };
-      rec.start(); thu.textContent = 'Dừng thu'; thu.classList.add('is-thu'); tt.textContent = 'Đang thu. Hãy đọc to câu trên.'; tm = window.setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 15000);
+      rec.onstop = () => { const type = rec.mimeType; off(); if (!alive) return; thu.textContent = 'Ghi lại'; thu.classList.remove('is-thu'); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(parts, { type: type })); au = new Audio(url); lai.hidden = false; tt.textContent = 'Nghe lại rồi so với câu mẫu. Bản ghi chỉ nằm trên máy này, tự xoá khi chuyển câu.'; };
+      rec.start(); thu.textContent = 'Dừng ghi'; thu.classList.add('is-thu'); tt.textContent = 'Đang ghi âm. Hãy đọc to câu trên.'; tm = window.setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 15000);
     };
     lai.onclick = () => { if (au) { au.currentTime = 0; au.play(); } };
     dispose = () => { alive = false; dispose = null; document.removeEventListener('visibilitychange', wake); document.removeEventListener('keydown', key); if (lock) lock.release(); if (rec && rec.state === 'recording') rec.stop(); off(); if (au) au.pause(); if (url) URL.revokeObjectURL(url); };
@@ -291,7 +291,7 @@
     const all = q.length === 0; if (all) q = src;
     q = shuffle(q); const n = q.length; let pos = 0, fl = false;
     const draw = () => {
-      if (pos >= n) { shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Xong rồi!</h1></header><section class="tk__res">' + ve('chuc-mung', 'hv hv--to') + '<p>Bạn đã xem hết ' + n + ' thẻ.</p><p><a class="btn btn--primary" href="#/giao-tiep/' + tab + '/' + gid + '/quiz">Làm câu đố</a> <a class="btn" href="#/giao-tiep/' + tab + '/' + gid + '">Về danh sách</a></p></section>'); if (window.Fx && window.Fx.confetti) window.Fx.confetti(); return; }
+      if (pos >= n) { shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Xong rồi!</h1></header><section class="tk__res">' + ve('chuc-mung', 'hv hv--to') + '<p>Bạn đã xem hết ' + n + ' thẻ.</p><p><a class="btn btn--primary" href="#/giao-tiep/' + tab + '/' + gid + '/quiz">Luyện tập</a> <a class="btn" href="#/giao-tiep/' + tab + '/' + gid + '">Về danh sách</a></p></section>'); if (window.Fx && window.Fx.confetti) window.Fx.confetti(); return; }
       const c = q[pos];
       shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Học bằng thẻ</h1><p class="tk__s">' + (pos + 1) + '/' + n + (all ? ', ôn lại' : '') + '</p>' + ring(pos, n) + '</header>' +
         '<button type="button" class="tk__card' + (fl ? ' is-flip' : '') + '" data-flip aria-label="Bấm để lật thẻ">' +
@@ -319,7 +319,7 @@
     const step = () => {
       if (pos >= qs.length) { finish(); return; }
       const q = qs[pos];
-      shell('<header class="tk__h"><a class="tk__back" href="' + back + '" aria-label="Thoát">×</a><h1 class="tk__t">Câu đố</h1><p class="tk__s">' + (pos + 1) + '/' + qs.length + (streak >= 2 ? ', đúng liền ' + streak : '') + '</p>' + ring(pos, qs.length) + '</header>' +
+      shell('<header class="tk__h"><a class="tk__back" href="' + back + '" aria-label="Thoát">×</a><h1 class="tk__t">Luyện tập</h1><p class="tk__s">' + (pos + 1) + '/' + qs.length + (streak >= 2 ? ', đúng liền ' + streak : '') + '</p>' + ring(pos, qs.length) + '</header>' +
         '<section class="tk__q">' + (q.listen ? '<p class="tk__hint">Nghe và chọn nghĩa đúng</p><button type="button" class="tk__b tk__b--lg" data-say="' + esc(sayOf(q.it.en)) + '" aria-label="Nghe câu">' + SPK + '</button>' : '<p class="tk__hint">Chọn câu tiếng Anh đúng</p><b class="tk__vq">' + esc(q.it.vi) + '</b>') +
         '<div class="tk__o">' + q.opts.map((o, j) => '<button type="button" class="btn tk__op' + (q.listen ? '' : ' en') + '" data-o="' + j + '"' + (q.listen ? '' : ' lang="en"') + '>' + esc(o) + '</button>').join('') + '</div></section>');
       if (q.listen) { const s = $('[data-say]'); if (s) window.setTimeout(() => s.click(), 250); }
