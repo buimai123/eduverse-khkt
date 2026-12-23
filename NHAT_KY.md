@@ -60,3 +60,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Góp ý của giáo viên hướng dẫn sau khi dùng thử:** giao diện thân thiện, dễ dùng hơn; nhưng chữ Anh, Việt, phiên âm, giải thích gần cùng cỡ và màu, chưa rõ đâu là trọng tâm.
 
 **AI hỗ trợ (Claude):** đặt bốn vai trò chữ khác nhau về cỡ, độ đậm, màu, vị trí; áp dụng cho bài học, luyện tập, lời thầy cô và màn chiếu.
+
+## 23/12/2026 — Mục Luyện nói (nhánh luyen-noi)
+
+**Giáo viên hướng dẫn yêu cầu:** tham khảo thêm Phụ lục Common Classroom English và bản mô tả "Halo Class" cho mục Luyện nói.
+
+**AI hỗ trợ (Claude):** gộp 17 nhóm câu của thầy cô thành 8 lúc trong tiết, mỗi lúc 6 câu dùng ngay; thêm câu còn thiếu; tìm bằng tiếng Việt không dấu; phóng to một câu; câu đáp; thu giọng rồi nghe lại ngay trên máy; soạn cách đọc bằng chữ Việt (bản nháp).
+
+**Chờ giáo viên Tiếng Anh duyệt:** cách đọc bằng chữ Việt, câu đáp, mức A2/B1/B2 của các câu ngoài phụ lục.
+
+**Chưa làm:** chấm phát âm, trợ lý AI, nói tiếng Việt để tìm câu (các việc này gửi giọng nói hoặc chữ ra ngoài máy).
