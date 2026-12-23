@@ -5,6 +5,8 @@ Hiện có Tin học 9 (Bài 1–17), Toán 9 (Chương I–VI) và KHTN 9 (Bài
 
 > Bài 12a, 13a, 14, 15, 16, 17 là **nội dung nguyên bản do nhóm dự án soạn** theo tên bài trong mục lục và yêu cầu cần đạt của Chương trình Tin học 2018, không phải bản chép sách giáo khoa; số trang là của bản này. Bài 16 dùng Python để minh hoạ. Cần đối chiếu với sách in trước khi dùng chính thức.
 
+Phiên bản có tài khoản chạy trên máy chủ của nhà trường: xem `docs/HUONG_DAN_MAY_CHU.md`.
+
 Viết bằng HTML, CSS và JavaScript thuần. Không cần cài đặt, không cần máy chủ.
 
 ## 1. Cách mở để chạy thử

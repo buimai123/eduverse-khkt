@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.1 — 23/12/2026
+
+- Tài khoản bằng mã lớp (ví dụ 9A2-07), không thu họ tên; thẻ đăng nhập dùng một lần; giáo viên và quản trị có thêm mã 6 số.
+- Chỉ mở tài khoản khi đã có phiếu đồng ý của phụ huynh; học sinh xem, tải về, yêu cầu xoá dữ liệu.
+- Đồng bộ hai máy không ghi đè; mất mạng vẫn học, có mạng thì lưu.
+- Trang Lớp của tôi, trang Quản trị, sao lưu mã hoá, nhật kí.
+- Gỡ diễn đàn, nhắn tin, kết bạn, thách đấu, xếp hạng và trợ lý AI trong bảng từ vựng.
+- Bản trên GitHub vẫn học không cần tài khoản. Phần tài khoản chỉ chạy sau khi nhà trường mở máy chủ: `docs/HUONG_DAN_MAY_CHU.md`.
+
 ## 2.0 — 23/12/2026
 
 - Bài 11: phân cấp chữ rõ trọng tâm, nghĩa, phiên âm, giải thích.

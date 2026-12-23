@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.0 (23/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.1 (23/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -17,6 +17,9 @@
   const done = (l) => !!(bestOf(l).kem || bestOf(l)['cuoi-tiet'] || bestOf(l)['hoc-nhanh']);
   const gradeNow = () => (window.Grade ? window.Grade.cur() : '9');
   const user = () => (window.Auth && window.Auth.user && window.Auth.user()) || null;
+  const mc = () => window.MayChu;
+  /* Nút Đăng nhập chỉ hiện khi có máy chủ, hoặc máy này còn tài khoản kiểu cũ. */
+  const coTk = () => mc().co() || window.Auth.users().some((x) => !x.cloud);
   const teacher = () => !!(window.Roles && window.Roles.isTeacher());
   const en = (s) => '<span class="gd-en" lang="en">' + esc(s) + '</span>';
 
@@ -36,7 +39,7 @@
     ['hoc', 'Học', '#/', null],
     ['lab', 'Thí nghiệm', '#/thi-nghiem', /^#\/thi-nghiem/],
     ['noi', 'Luyện nói', '#/giao-tiep', /^#\/giao-tiep/],
-    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|so-tu|tu-vung-toan|nhom|bai-nhom|nguon-hoc-lieu|kiem-tra-sgk|hoc-lieu|quan-tri|cua-hang)/]
+    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|quan-tri|cua-hang)/]
   ];
   function menu(cls) {
     const h = window.location.hash || '#/';
@@ -45,8 +48,8 @@
   }
   function nav(logo) {
     const u = user();
-    const acc = u ? '<a class="gd-acc" href="#/tai-khoan"><span aria-hidden="true">' + esc(u.avatar || String(u.name || u.username || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase()) + '</span><b>' + esc(String(u.name || u.username).trim().split(/\s+/).pop()) + '</b></a>'
-      : '<button type="button" class="gd-acc gd-acc--in" data-auth-open="login">Đăng nhập</button>';
+    const acc = u ? '<a class="gd-acc" href="#/tai-khoan"><span aria-hidden="true">' + esc(u.avatar || String(u.name || u.username || '?').trim().split(/\s+/).pop().charAt(0).toUpperCase()) + '</span><b>' + esc(u.cloud ? u.name : String(u.name || u.username).trim().split(/\s+/).pop()) + '</b></a>'
+      : coTk() ? '<button type="button" class="gd-acc gd-acc--in" data-auth-open="login">Đăng nhập</button>' : '';
     return '<header class="gd-top"><div class="gd-top__in"><a class="gd-brand" href="#/"><span class="gd-brand__m">' + logo + '</span>EduVerse</a>' + menu('gd-menu') + acc + '</div></header>';
   }
   function tabbar() {
@@ -75,7 +78,7 @@
     let g = last && D.grades.find((x) => x.slug === last.g), l = g && find(g, last.l);
     const resume = !!(l && hasContent(l));
     if (!resume) { g = grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && (lessonsOf(g).find((x) => window.KemSach && window.KemSach.has(x.content)) || lessonsOf(g).find(hasContent)); }
-    const name = u ? String(u.name || u.username).trim().split(/\s+/).pop() : '';
+    const name = u ? (u.cloud ? u.name : String(u.name || u.username).trim().split(/\s+/).pop()) : '';
     const cta = l ? '<p class="gd-hero__s">' + (resume ? 'Bài em đang học' : 'Bắt đầu từ bài này nhé') + '</p><p class="gd-hero__l">' + esc(sub(g)[2]) + ' ' + esc(g.id) + ', bài ' + esc(l.number) + '<b>' + esc(l.vi) + '</b></p>' +
       '<a class="gd-btn gd-btn--sun" href="#/' + g.slug + '/' + l.slug + '">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</a>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
@@ -187,15 +190,16 @@
     const go = (t, s, h) => '<li><a class="gd-row" href="' + h + '"><span><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span>' + ic('next') + '</a></li>';
     const role = u ? '' : row('Em dùng với vai trò', '', '<div class="gd-seg" role="radiogroup" aria-label="Vai trò"><button type="button" role="radio" data-role-set="student" aria-checked="' + !teacher() + '">Học sinh</button><button type="button" role="radio" data-role-set="teacher" aria-checked="' + teacher() + '">Giáo viên</button></div>');
     return '<main id="main" class="gd-page gd-page--mid"><header class="gd-ph"><h1>' + (u ? esc(u.name || u.username) : 'Tôi') + '</h1>' + (u ? '<a class="gd-btn" href="#/tai-khoan">Xem hồ sơ</a>' : '') + '</header>' +
-      (u ? '' : '<div class="gd-login"><p><b>Đăng nhập để giữ kết quả học</b>Không đăng nhập em vẫn học và làm thí nghiệm bình thường.</p><button type="button" class="gd-btn gd-btn--sea" data-auth-open="login">Đăng nhập</button></div>') +
+      (u ? '' : coTk() ? '<div class="gd-login"><p><b>Đăng nhập để giữ kết quả học</b>Không đăng nhập em vẫn học và làm thí nghiệm bình thường.</p><button type="button" class="gd-btn gd-btn--sea" data-auth-open="login">Đăng nhập</button></div>' : '<div class="gd-login"><p><b>Bản học không cần tài khoản</b>Kết quả học nằm trên máy này. ' + (mc().diaChi ? 'Bản có tài khoản: <a href="' + esc(mc().diaChi) + '">' + esc(mc().diaChi) + '</a>' : 'Khi nhà trường mở bản có tài khoản, thầy cô sẽ gửi địa chỉ.') + '</p></div>') +
       (subs.length ? '<section class="gd-sec"><h2>Em đã học</h2><ul class="gd-list">' + subs.map((g) => { const p = progress(g); return '<li><a class="gd-row gd-c-' + sub(g)[0] + '" href="#/' + g.slug + '"><span class="gd-row__p"><b>' + sub(g)[2] + '</b>' + bar(p.p) + '</span><small>' + p.d + '/' + p.n + ' bài</small></a></li>'; }).join('') + '</ul></section>' : '') +
-      '<section class="gd-sec"><h2>Từ vựng và lớp học</h2><ul class="gd-list">' + go('Sổ từ của em', 'Các từ em đã đánh dấu sao', '#/so-tu') + go('Từ vựng Toán', 'Lớp 6 đến lớp 9', '#/tu-vung-toan') + go('Nhóm lớp', 'Cần đăng nhập', '#/nhom') + '</ul>' +
+      (u && u.cloud && u.kind !== 'hs' ? '<section class="gd-sec"><h2>Việc của thầy cô</h2><ul class="gd-list">' + (u.kind === 'qt' ? go('Quản trị', 'Giáo viên, sao lưu, nhật kí', '#/quan-tri') : go('Lớp của tôi', 'Mã học sinh, thẻ đăng nhập, phiếu đồng ý', '#/lop')) + '</ul></section>' : '') +
+      '<section class="gd-sec"><h2>Từ vựng và lớp học</h2><ul class="gd-list">' + go('Sổ từ của em', 'Các từ em đã đánh dấu sao', '#/so-tu') + go('Từ vựng Toán', 'Lớp 6 đến lớp 9', '#/tu-vung-toan') + '</ul>' +
       (window.Classroom && !teacher() ? '<div class="gd-code"><h3>Giáo viên giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +
       '<section class="gd-sec"><h2>Cài đặt</h2><ul class="gd-list">' + row('Lớp của em', '', gradeSwitch()) + role +
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
-      row('Lưu lên máy chủ', 'Để học tiếp trên máy khác', '<div class="gd-seg"><button type="button" data-dsb-login>Mở</button></div>') +
+      (u && u.cloud && u.role === 'student' ? go('Lưu kết quả', '<span data-mc-tt="' + mc().trangThai() + '">' + esc(mc().loi()) + '</span>', '#/tai-khoan') : u && u.cloud ? '' : go('Chuyển kết quả học', 'Mang kết quả sang máy khác hoặc bản có tài khoản', '#/chuyen-ket-qua')) +
       row('Cách dùng', '', '<div class="gd-seg"><button type="button" data-open-help>Xem</button></div>') +
-      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + (u && u.admin ? go('Quản trị', '', '#/quan-tri') : '') + '</ul><p class="gd-ban">EduVerse phiên bản ' + BAN + '</p></section></main>';
+      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + '' + '</ul><p class="gd-ban">EduVerse phiên bản ' + BAN + '</p></section></main>';
   }
 
   /* Bản gọn: không bật cửa sổ lên cấp, thành tích, xu giữa lúc học. Dữ liệu cũ vẫn giữ nguyên. */

@@ -944,93 +944,6 @@
   }
 
   /* ---------- Cửa hàng xu ---------- */
-  /* ---------- Trang quản trị (chỉ tài khoản admin; máy chủ kiểm tra lại mọi thao tác) ---------- */
-  function renderAdmin() {
-    setView('lessons', 'Quản trị | EduVerse');
-    const me = window.Auth && window.Auth.user && window.Auth.user(), C = window.Coins;
-    const shell = (inner) => { $app.innerHTML = navHTML(null) + '<main id="main" class="shop adm"><header class="lessons__head"><nav class="crumbs" aria-label="Đường dẫn"><a href="#/">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Quản trị</span></nav><h1 class="lessons__title"><span class="vi">Quản trị</span><span class="en" lang="en">Admin</span></h1></header>' + inner + '</main>'; window.scrollTo(0, 0); };
-    if (!me || !me.admin) { shell('<p class="shp__note">Trang này chỉ dành cho tài khoản quản trị.</p>'); return; }
-    if (!window.Cloud || !window.Cloud.enabled()) { shell('<p class="shp__note">Hãy bật ☁ (nút góc trái dưới) và đăng nhập đám mây bằng tài khoản quản trị để quản lý tài khoản.</p>'); return; }
-    shell('<p class="shp__note">Đang tải danh sách tài khoản…</p>');
-    let users = [], q = '', mi = { rank: 2, style: false, creates: ['student', 'teacher'] };
-    const ago = (t) => { if (!t) return '—'; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? 'hôm nay' : d + ' ngày trước'; };
-    const roleVi = (u) => (u.is_admin | 0) >= 3 ? '👑 Chủ' : u.is_admin == 2 ? '💻 Dev' : u.is_admin ? '🛠️ Admin' : u.role === 'teacher' ? '👩‍🏫 Giáo viên' : '👨‍🎓 Học sinh';
-    const KV = { student: 'Học sinh', teacher: 'Giáo viên', admin: 'Admin', dev: 'Dev' };
-    const kindOf = (u) => u.is_admin == 2 ? 'dev' : u.is_admin ? 'admin' : u.role === 'teacher' ? 'teacher' : 'student';
-    const msg = (t, bad) => { const m = $('[data-adm-msg]'); if (m) { m.textContent = t; m.className = 'adm__msg' + (bad ? ' is-bad' : ''); } };
-    function draw() {
-      const list = users.filter((u) => !q || (u.username + ' ' + u.name).toLowerCase().indexOf(q) >= 0);
-      const rows = list.map((u) => '<tr><td><b>' + esc(u.name) + '</b><br><small>@' + esc(u.username) + '</small></td><td>' + roleVi(u) + '</td><td>' + (u.xp | 0) + '</td><td>' + ago(u.last_login) + '</td><td><button type="button" class="btn btn--sm btn--ghost" data-adm-edit="' + esc(u.username) + '">' + (u.self ? 'Xem' : 'Sửa') + '</button></td></tr>').join('');
-      $app.querySelector('[data-adm-body]').innerHTML = rows || '<tr><td colspan="5">Không có tài khoản nào.</td></tr>';
-      $app.querySelector('[data-adm-n]').textContent = users.length + ' tài khoản (' + users.filter((u) => u.role === 'teacher' && !u.is_admin).length + ' giáo viên)';
-    }
-    function load() {
-      window.Cloud.admin('GET', '/users').then((r) => {
-        if (!r.ok) { shell('<p class="shp__note">' + esc(r.error || 'Không tải được danh sách.') + '</p>'); return; }
-        users = r.users || []; if (r.me) mi = r.me;
-        shell('<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tạo tài khoản</span><span class="en" lang="en">Bạn tạo được: ' + mi.creates.map((k) => KV[k]).join(', ') + '</span></h2><form class="adm__form" data-adm-new autocomplete="off">' +
-          '<label>Họ và tên<input name="name" type="text" maxlength="50" required></label><label>Tên đăng nhập<input name="username" type="text" maxlength="20" autocapitalize="off" spellcheck="false" required></label>' +
-          '<label>Cấp tài khoản<select name="role">' + mi.creates.map((k) => '<option value="' + k + '"' + (k === 'teacher' ? ' selected' : '') + '>' + KV[k] + '</option>').join('') + '</select></label><label>Mật khẩu (từ 6 kí tự, có chữ và số)<input name="pin" type="text" minlength="6" maxlength="64" autocomplete="off" required></label><button type="submit" class="btn btn--primary">Tạo tài khoản</button></form><p class="adm__msg" data-adm-msg role="status"></p></section>' +
-          '<section class="adm__box"><h2 class="hm-sub"><span class="vi">Tài khoản</span><span class="en" lang="en" data-adm-n></span></h2><input class="adm__q" type="search" placeholder="Tìm theo tên hoặc tên đăng nhập" data-adm-q>' +
-          '<div class="adm__wrap"><table class="adm__t"><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>XP</th><th>Đăng nhập cuối</th><th></th></tr></thead><tbody data-adm-body></tbody></table></div></section>');
-        draw();
-        window.Cloud.admin('GET', '/reports').then((z) => {
-          if (!z || !z.ok) return; const main = $app.querySelector('main'); if (!main) return;
-          const box = document.createElement('section'); box.className = 'adm__box';
-          box.innerHTML = '<h2 class="hm-sub"><span class="vi">Tin nhắn bị báo cáo</span><span class="en" lang="en">' + z.reports.length + ' chưa xử lý</span></h2>' + (z.reports.length ? '<ul class="fr__list">' + z.reports.map((x) => '<li class="fr__card fr__rep"><span><b>' + esc(x.target) + '</b> bị <b>' + esc(x.reporter) + '</b> báo cáo' + (x.reason ? ': ' + esc(x.reason) : '') + '<br><q>' + esc(x.snippet) + '</q></span><button type="button" class="btn btn--ghost btn--sm" data-rep-done="' + x.id + '">Đã xử lý</button></li>').join('') + '</ul>' : '<p class="shp__note">Chưa có báo cáo nào.</p>');
-          main.appendChild(box);
-          box.onclick = (e) => { const b = e.target.closest('[data-rep-done]'); if (b) window.Cloud.admin('POST', '/report-done', { id: Number(b.dataset.repDone) }).then(() => { b.closest('li').remove(); }); };
-        });
-      });
-    }
-    const opt = (v, l, cur) => '<option value="' + esc(v) + '"' + (String(cur == null ? '' : cur) === String(v) ? ' selected' : '') + '>' + esc(l) + '</option>';
-    function edit(un) {
-      const u = users.find((x) => x.username === un); if (!u) return;
-      const items = C ? C.items : [];
-      const av = (C ? C.freeAv : []).concat(items.filter((i) => i.kind === 'avatar').map((i) => i.val));
-      const pl = items.filter((i) => i.kind === 'plate'), fr = items.filter((i) => i.kind === 'frame');
-      const d = document.createElement('dialog'); d.className = 'rkmodal adm__dlg';
-      d.innerHTML = '<form method="dialog" class="adm__edit" data-adm-save><h3>' + (u.self ? 'Tài khoản của bạn' : 'Sửa') + ' @' + esc(u.username) + '</h3><p class="adm__info">' + roleVi(u) + ' · ' + (u.xp | 0) + ' XP · tạo ' + (u.created_at ? new Date(u.created_at).toLocaleDateString('vi-VN') : '—') + ' · đăng nhập cuối ' + ago(u.last_login) + '</p>' +
-        '<label>Họ và tên<input name="name" type="text" maxlength="50" value="' + esc(u.name) + '" required></label>' +
-        '<label>Cấp<select name="role"' + (u.self ? ' disabled' : '') + '>' + (u.self ? opt(kindOf(u), KV[kindOf(u)] || 'Chủ', kindOf(u)) : mi.creates.map((k) => opt(k, KV[k], kindOf(u))).join('')) + '</select></label>' +
-        (mi.style ? '' : '<p class="adm__info">Avatar, màu nền ảnh và viền chỉ dev hoặc chủ mới sửa được.</p>') + '<label>Ảnh đại diện<select name="avatar"' + (mi.style ? '' : ' disabled') + '>' + opt('', '(chữ cái đầu)', u.avatar) + av.map((a) => opt(a, a, u.avatar)).join('') + '</select></label>' +
-        '<label>Màu nền ảnh<select name="hue"' + (mi.style ? '' : ' disabled') + '>' + opt('', '(mặc định)', u.hue) + (C ? C.hueCss.map((c, i) => opt(i, 'Màu ' + (i + 1), u.hue)).join('') : '') + '</select></label>' +
-        '<label>Thanh tên<select name="plate">' + opt('', '(không có)', u.plate) + pl.map((i) => opt(i.val, i.vi, u.plate)).join('') + (C ? C.ach.filter((x) => x.plate).map((x) => opt(x.plate[0], x.plate[1] + ' (thành tích)', u.plate)).join('') : '') + opt('rainbow', 'Cầu vồng chảy', u.plate) + '</select></label>' +
-        '<label>Viền ảnh<select name="frame"' + (mi.style ? '' : ' disabled') + '>' + opt('', '(không có)', u.frame) + fr.map((i) => opt(i.val, i.vi, u.frame)).join('') + opt('rbneon', 'Neon đôi cầu vồng (đặc biệt)', u.frame) + '</select></label>' +
-        '<label>Đặt lại mật khẩu (bỏ trống nếu giữ nguyên)<input name="pin" type="text" minlength="6" maxlength="64" autocomplete="off"></label>' +
-        '<p class="adm__msg" data-adm-dmsg role="status"></p><div class="adm__act"><button type="submit" class="btn btn--primary">Lưu</button><button type="button" class="btn btn--ghost" data-adm-close>Đóng</button>' +
-        (u.self ? '' : '<button type="button" class="btn btn--sm adm__del" data-adm-del>Xoá tài khoản</button>') + '</div></form>';
-      document.body.appendChild(d); d.showModal();
-      const dm = (t, bad) => { const m = d.querySelector('[data-adm-dmsg]'); m.textContent = t; m.className = 'adm__msg' + (bad ? ' is-bad' : ''); };
-      d.addEventListener('close', () => d.remove());
-      d.querySelector('[data-adm-close]').onclick = () => d.close();
-      d.querySelector('[data-adm-save]').onsubmit = (e) => {
-        e.preventDefault(); const f = e.target.elements;
-        const body = { username: u.username, name: f.name.value, plate: f.plate.value };
-        if (mi.style) { body.avatar = f.avatar.value; body.hue = f.hue.value === '' ? null : Number(f.hue.value); body.frame = f.frame.value; }
-        if (!u.self) body.role = f.role.value;
-        if (f.pin.value) body.pin = f.pin.value;
-        window.Cloud.admin('POST', '/update', body).then((r) => { if (!r.ok) { dm(r.error || 'Không lưu được.', true); return; } d.close(); msg('Đã lưu @' + u.username + '.'); load(); });
-      };
-      const del = d.querySelector('[data-adm-del]');
-      if (del) del.onclick = () => { if (!window.confirm('Xoá hẳn tài khoản @' + u.username + ' cùng toàn bộ dữ liệu học? Không hoàn tác được.')) return; window.Cloud.admin('POST', '/delete', { username: u.username }).then((r) => { if (!r.ok) { dm(r.error || 'Không xoá được.', true); return; } d.close(); load(); }); };
-    }
-    if (!window.__admBound) {
-      window.__admBound = true;
-      document.addEventListener('submit', (e) => {
-        const f = e.target.closest && e.target.closest('[data-adm-new]'); if (!f) return;
-        e.preventDefault();
-        window.Cloud.admin('POST', '/create', { role: f.elements.role.value, name: f.elements.name.value, username: f.elements.username.value, pin: f.elements.pin.value }).then((r) => {
-          if (!r.ok) { msg(r.error || 'Không tạo được.', true); return; }
-          msg('Đã tạo tài khoản @' + f.elements.username.value.toLowerCase() + '. Gửi tên đăng nhập và mật khẩu cho người đó để đăng nhập bằng ☁.'); f.reset(); window.__admReload && window.__admReload();
-        });
-      });
-      document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-adm-edit]'); if (b && window.__admEdit) window.__admEdit(b.dataset.admEdit); });
-      document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('[data-adm-q]') && window.__admQ) window.__admQ(e.target.value); });
-    }
-    window.__admReload = load; window.__admEdit = edit; window.__admQ = (v) => { q = v.trim().toLowerCase(); draw(); };
-    load();
-  }
 
   function renderShop() {
     setView('lessons', 'Cửa hàng xu | EduVerse');
@@ -1208,21 +1121,19 @@
     if ((OFF.rank && parts[0] === 'xep-hang') || (OFF.contest && parts[0] === 'cuoc-thi')) { try { window.history.replaceState(null, '', '#/'); } catch (e) { /* bỏ qua */ } parts.length = 0; }
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
+    if (window.TaiKhoan.render(parts, { app: $app, nav: navHTML, toast: toast })) { setView('lessons', 'Tài khoản | EduVerse'); return; }
+    if (/^(nhom|bai-nhom|hoc-lieu)$/.test(parts[0] || '')) { try { window.history.replaceState(null, '', '#/toi'); } catch (e) { /* bỏ qua */ } parts[0] = 'toi'; }
     if (parts[0] === 'thi-nghiem') { renderLabs(parts[1]); return; }
     if (parts[0] === 'kiem-tra-sgk') { show('Kiểm tra đường dẫn SGK', window.KemSach.kiemTra()); return; }
     if (parts[0] === 'toi') { show('Tôi', window.Gd.me()); return; }
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
     if (parts[0] === 'xep-hang') { renderRank(); return; }
-    if (parts[0] === 'quan-tri') { renderAdmin(); return; }
-    if ((parts[0] === 'nguoi-dung' || parts[0] === 'ban-be' || parts[0] === 'nhan-tin') && window.Friends) { setView('lessons', (parts[0] === 'nhan-tin' ? 'Nhắn tin' : parts[0] === 'ban-be' ? 'Bạn bè' : 'Hồ sơ') + ' | EduVerse'); window.Friends.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
-    if ((parts[0] === 'nhom' || parts[0] === 'bai-nhom') && window.Groups) { setView('lessons', 'Nhóm học | EduVerse'); window.Groups.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'giao-tiep' && window.Talk) { setView('lessons', 'Giao tiếp trong lớp | EduVerse'); window.Talk.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'nguon-hoc-lieu' && window.Sources) { setView('lessons', 'Nguồn học liệu | EduVerse'); window.Sources.render(parts, { app: $app, nav: navHTML }); return; }
     if (parts[0] === 'so-tu' && window.Notebook) { setView('lessons', 'Sổ từ vựng | EduVerse'); window.Notebook.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tu-vung-toan' && window.Vocab) { setView('lessons', 'Từ vựng Toán | EduVerse'); window.Vocab.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (parts[0] === 'tai-khoan' && window.Profile) { setView('lessons', 'Tài khoản | EduVerse'); window.Profile.render({ app: $app, nav: navHTML, toast: toast }); return; }
-    if ((parts[0] === 'cuoc-thi' || parts[0] === 'dien-dan' || parts[0] === 'hoc-lieu') && window.Social) { setView('lessons', (parts[0] === 'cuoc-thi' ? 'Cuộc thi' : parts[0] === 'hoc-lieu' ? 'Học liệu' : 'Diễn đàn') + ' | EduVerse'); window.Social.render(parts, { app: $app, nav: navHTML, toast: toast, esc: esc }); return; }
     if (!parts.length || parts[0] === 'nv-9') { renderHome(); return; }
     const grp = window.Levels && window.Levels.group(parts[0]);
     if (grp) { renderLevel(grp); return; }
@@ -1366,9 +1277,6 @@
   });
   window.addEventListener('hashchange', route);
 
-  document.addEventListener('click', (e) => {
-    if (e.target.closest && e.target.closest('[data-dsb-login]')) { const c = document.querySelector('.cloudbtn'); if (c) c.click(); }
-  });
   /* Vẽ lại thanh mục khi đổi trang, đăng nhập xong hoặc đổi vai trò. */
   window.addEventListener('hashchange', window.Gd.tabbar);
   window.addEventListener('eduverse-profile', () => { const t = $('.gd-top'); if (t) t.outerHTML = navHTML(); });
@@ -1382,7 +1290,7 @@
     applyScale();
     $$('[data-ico]').forEach((el) => { el.innerHTML = ICON[el.dataset.ico] || ''; });
     const help = $('#help');
-    if (help) help.addEventListener('click', (e) => { if (e.target === help) help.close(); });
+    if (help) help.addEventListener('click', (e) => { if (e.target === help || e.target.closest('a')) help.close(); });
     route();
   }
 

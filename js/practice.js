@@ -44,6 +44,7 @@
     return { nick: '', xp: 0, days: [], best: {} };
   }
   let prog = load();
+  window.addEventListener('eduverse-dong-bo', () => { prog = load(); });      // vừa gộp kết quả từ máy khác
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) { /* bỏ qua */ } }
   const level = () => Math.floor(prog.xp / 100) + 1;
   /* Báo kết quả của một thuật ngữ cho bộ ôn từ thông minh (review.js). Không có review.js thì bỏ qua. */
@@ -432,10 +433,10 @@
     const key = qs.map((q, i) => (i + 1) + '. ' + L.charAt(q.answer)).join('  ·  ');
     const vocab = keys.map((k) => '<tr><td lang="en">' + esc(wordOf(k)) + '</td><td>' + esc(GLOSS[k].ipa || '') + '</td><td></td></tr>').join('');
     const w = window.open('', '_blank'); if (!w) { alert('Trình duyệt đang chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên rồi thử lại.'); return; }
-    w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Worksheet</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:2px;margin-top:22px}.f{display:flex;gap:24px;margin:14px 0}.f span{flex:1;border-bottom:1px solid #111;padding-bottom:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 8px;text-align:left}ol{padding-left:22px}li p{margin:8px 0 2px;font-weight:600}li ol{font-weight:400}.k{page-break-before:always}button{padding:6px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button onclick="window.print()">🖨️ Print</button><h1>Worksheet: ' + esc(title) + '</h1><div class="f"><span>Name:</span><span>Class:</span><span>Date:</span></div>' +
+    w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Worksheet</title><style>body{font:14px/1.5 Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px;margin:0}h2{font-size:15px;border-bottom:2px solid #111;padding-bottom:2px;margin-top:22px}.f{display:flex;gap:24px;margin:14px 0}.f span{flex:1;border-bottom:1px solid #111;padding-bottom:14px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:5px 8px;text-align:left}ol{padding-left:22px}li p{margin:8px 0 2px;font-weight:600}li ol{font-weight:400}.k{page-break-before:always}button{padding:6px 14px;margin-bottom:10px}@media print{button{display:none}}</style></head><body><button>🖨️ Print</button><h1>Worksheet: ' + esc(title) + '</h1><div class="f"><span>Name:</span><span>Class:</span><span>Date:</span></div>' +
       (vocab ? '<h2>Part A. Key vocabulary — write the Vietnamese meaning</h2><table><tr><th>English</th><th>Pronunciation</th><th>Vietnamese</th></tr>' + vocab + '</table>' : '') +
       (body ? '<h2>Part B. Choose the best answer</h2><ol>' + body + '</ol>' : '') + '<div class="k"><h2>Answer key (teacher)</h2><p>' + key + '</p></div></body></html>');
-    w.document.close();
+    w.document.close(); w.document.querySelector('button').onclick = () => w.print();
   }
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-ws-en]') && hubCtx) worksheet(hubCtx); });
   function hub(g, meta, content, key, ws, mode) {

@@ -237,7 +237,7 @@
       '<p class="prac__intro">Học sinh làm xong sẽ nhận một <b>mã kết quả</b> (bắt đầu bằng KQ1.). Dán các mã vào ô dưới, mỗi mã một dòng.</p>' +
       '<textarea rows="4" data-paste class="tarea" placeholder="KQ1.eyJ2Ijox…" aria-label="Dán mã kết quả của học sinh"></textarea>' +
       '<div class="tbtns"><button type="button" class="btn btn--primary" data-add>Ghi nhận kết quả</button><button type="button" class="btn btn--ghost btn--sm" data-csv>Xuất CSV (Excel)</button><button type="button" class="btn btn--ghost btn--sm" data-clear>Xoá danh sách</button></div>' +
-      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + (window.AI ? window.AI.panel(first) : '') + (window.Phrases ? window.Phrases.panel() : '') + '</section>';
+      '<p class="prac__msg" data-msg aria-live="polite"></p><div data-results>' + resultHTML('') + '</div></div>' + (window.AI && !(window.MayChu && window.MayChu.co()) ? window.AI.panel(first) : '') + (window.Phrases ? window.Phrases.panel() : '') + '</section>';
   }
   function mountDashboard(root) {
     if (!$('.tdash', root)) return;

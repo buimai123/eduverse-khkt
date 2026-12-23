@@ -96,3 +96,15 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 ## 23/12/2026 — Phiên bản 2.0
 
 **Giáo viên hướng dẫn quyết định:** giữ linh vật màu xanh; dùng phông Nunito; mỗi lần sửa ra một phiên bản hoàn chỉnh và đẩy lên GitHub.
+
+## 23/12/2026 — Phiên bản 2.1: tài khoản, bảo mật, đồng bộ
+
+**Góp ý của chuyên gia:** ưu tiên bảo mật, quản lí dữ liệu người dùng và đồng bộ.
+
+**Giáo viên hướng dẫn quyết định:** nâng cấp theo từng giai đoạn; không thu họ tên học sinh; phải có đồng ý của phụ huynh.
+
+**AI hỗ trợ (Claude):** viết lại mã máy chủ, đồng bộ, màn hình tài khoản, lớp, quản trị; bộ kiểm thử bằng dữ liệu mẫu; bản nháp phiếu đồng ý và hướng dẫn mở máy chủ.
+
+**Chờ nhà trường:** duyệt phiếu đồng ý, chọn hạn lưu, mở tài khoản Cloudflare.
+
+**Việc của nhóm học sinh:** thử đăng nhập bằng dữ liệu mẫu, tìm chỗ khó hiểu, ghi vào đây.
