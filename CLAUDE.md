@@ -13,7 +13,7 @@
 > - Câu lời thầy cô tối đa 12 từ, có nghĩa, nghe thường, nghe chậm, câu trả lời gợi ý.
 > - Bài chưa duyệt vẫn hiện nhưng ghi nhãn "bản nháp". Chỉ giáo viên thật được đổi `duyet`.
 > - Cấp 3 làm sau cùng, ở khu riêng, tách khỏi phần dự thi.
-> - Giáo viên hướng dẫn yêu cầu (23/12/2026): mỗi lần sửa thì làm hoàn chỉnh, kiểm tra đạt, tăng số phiên bản (`package.json`, `BAN` trong `js/giao-dien.js`, `PHIEN_BAN.md`), gắn nhãn `vX.Y` rồi đẩy thẳng lên `main`. Tài liệu lưu hành nội bộ không đưa vào repo công khai.
+> - Giáo viên hướng dẫn yêu cầu (23/12/2026): mỗi lần sửa thì làm hoàn chỉnh, kiểm tra đạt, tăng số phiên bản (`package.json`, `BAN` trong `js/giao-dien.js`, `PHIEN_BAN.md`), đẩy lên `main` và lưu thêm nhánh `phien-ban-X.Y`. Tài liệu lưu hành nội bộ không đưa vào repo công khai.
 > - Linh vật đã chọn: cá heo **xanh** 3D (bản cam trắng đã bỏ). Phông chữ: **Nunito**.
 
 ```text

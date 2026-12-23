@@ -1,6 +1,6 @@
 # Các phiên bản EduVerse
 
-Mỗi phiên bản có một nhãn (tag) trên GitHub để xem lại hoặc quay về khi cần.
+Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
 ## 2.0 — 23/12/2026
 
