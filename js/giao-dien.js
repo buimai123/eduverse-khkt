@@ -20,31 +20,9 @@
   const en = (s) => '<span class="gd-en" lang="en">' + esc(s) + '</span>';
 
   /* ---------- Hình vẽ ---------- */
-  /* Cá heo tạm để dựng bố cục. Nhóm thay bằng linh vật tự vẽ: sửa đúng hàm này. */
-  const DOLPHIN = '<svg class="gd-fish" viewBox="0 0 220 170" aria-hidden="true">' +
-    '<path fill="#1c86c7" d="M46 116C32 105 17 106 7 114c13 2 21 8 26 17-3 11 0 22 11 30 1-13 6-23 14-32z"/>' +
-    '<path fill="#1c86c7" d="M92 50C90 31 79 19 63 15c7 13 7 26 6 43z"/>' +
-    '<path fill="#2b9bdc" d="M42 126C48 76 84 40 132 40c26 0 42 11 50 27 11 0 23 4 26 10 2 7-6 12-18 12-10 14-30 19-54 17-34-2-60 4-80 27z"/>' +
-    '<path fill="#e6f6ff" d="M190 89c-10 14-30 19-54 17-29-2-52 2-71 18 17-23 42-34 73-33 20 1 37 1 52-2z"/>' +
-    '<path fill="#1c86c7" d="M124 97c2 18-6 31-22 37 3-13 0-24 2-37z"/>' +
-    '<circle cx="164" cy="67" r="6" fill="#12304a"/><circle cx="166" cy="65" r="2" fill="#fff"/>' +
-    '<path d="M201 84c-11 3-21 1-28-5" fill="none" stroke="#12304a" stroke-width="3" stroke-linecap="round"/>' +
-    '<ellipse cx="157" cy="81" rx="6" ry="3.600" fill="#ff9d8a" opacity=".8"/></svg>';
-
-  /* Hình nhỏ cho từng nhóm thí nghiệm: vẽ dụng cụ thật, không dùng emoji. */
-  const ART = {
-    dien: '<path d="M14 62h16M66 62h16V24H14v38" /><path d="M30 54v16M37 48v28M44 54v16M51 48v28M58 54v16M66 48v28" class="b"/><circle cx="48" cy="24" r="12" class="f"/><path d="m40 16 16 16m0-16L40 32"/>',
-    tu: '<path d="M20 22v26a28 28 0 0 0 56 0V22H60v26a12 12 0 0 1-24 0V22z" class="f"/><path d="M20 34h16M60 34h16"/><path d="M12 14l4-6M84 14l-4-6M48 10V4" class="b"/>',
-    quang: '<path d="M48 14 80 72H16z" class="f"/><path d="M2 54l28-9"/><path d="m64 44 28 2M66 49l26 9M69 54l23 16" class="b"/>',
-    nangluong: '<path d="M12 74h72M14 22c12 0 14 44 34 44S70 40 82 40" /><circle cx="22" cy="21" r="9" class="f"/><path d="M82 40v34" class="b"/>',
-    hoa: '<path d="M38 10h20M42 10v24L20 70a6 6 0 0 0 5 9h46a6 6 0 0 0 5-9L54 34V10"/><path d="M31 54h34l11 16a6 6 0 0 1-5 9H25a6 6 0 0 1-5-9z" class="f"/><circle cx="42" cy="64" r="3"/><circle cx="54" cy="70" r="2"/>',
-    phantu: '<path d="M30 46 50 32l22 14M50 32V14M30 46v20" class="b"/><circle cx="50" cy="34" r="11" class="f"/><circle cx="28" cy="50" r="9"/><circle cx="74" cy="50" r="9"/><circle cx="50" cy="12" r="6"/><circle cx="28" cy="72" r="6"/>',
-    trai: '<circle cx="48" cy="44" r="32" class="f"/><path d="M18 34c14 8 20-6 32 2s10 16 28 12M22 62c12-8 22 2 34-2"/>',
-    sinh: '<path d="M32 6c0 22 32 22 32 40S32 64 32 84M64 6c0 22-32 22-32 40s32 18 32 38"/><path d="M36 14h24M36 34h24M36 56h24M36 76h24" class="b"/>',
-    toan: '<path d="M14 8v70h72"/><path d="M20 70C40 70 44 18 80 16" class="b"/><circle cx="47" cy="47" r="6" class="f"/>',
-    tin: '<rect x="12" y="14" width="72" height="58" rx="6"/><path d="M12 32h72M36 14v58M60 14v58M12 52h72"/><path d="M36 32h24v20H36z" class="f"/>'
-  };
-  const art = (k) => '<svg class="gd-art gd-art--' + k + '" viewBox="0 0 96 88" aria-hidden="true">' + (ART[k] || ART.hoa) + '</svg>';
+  /* Hình cá heo và dụng cụ: js/hinh-ve.js. Nhóm muốn thay linh vật thì sửa hàm heo() ở đó. */
+  const dolphin = () => window.HinhVe.canh('linhvat', 'gd-fish');
+  const art = (k) => window.HinhVe.mon(k);
   const IC = {
     hoc: 'M4 5.500C7 4.500 10 5 12 6.500c2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6.500v13', lab: 'M9 3h6M10 3v6l-5.500 9A2 2 0 0 0 6.200 21h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 14.500h9',
     noi: 'M4 5h16v11H11l-5 4v-4H4zM8.500 9.500h7M8.500 12.500h4', toi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.500 20.500c.6-4 3.600-6 7.500-6s6.900 2 7.500 6',
@@ -101,7 +79,7 @@
       '<a class="gd-btn gd-btn--sun" href="#/' + g.slug + '/' + l.slug + '">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</a>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
     return '<main id="main" class="gd-page">' +
-      '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + DOLPHIN +
+      '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + dolphin() +
       '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' +
       '<section class="gd-sec"><div class="gd-h"><h2>Môn học</h2>' + gradeSwitch() + '</div>' +
       (grades.length ? '<ul class="gd-subs">' + grades.map((x) => { const p = progress(x), s = sub(x); return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã xong ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul>'

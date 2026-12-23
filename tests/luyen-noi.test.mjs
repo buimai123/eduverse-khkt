@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
 const kho = {}; const w = { localStorage: { getItem: (k) => kho[k] || null, setItem: (k, v) => { kho[k] = v; } }, addEventListener() {} }; w.window = w; w.document = { addEventListener() {} };
 const c = vm.createContext(w);
-['js/phrases.js', 'js/data/cau-lop.js', 'js/talk.js'].forEach((f) => vm.runInContext(fs.readFileSync(f, 'utf8'), c));
+['js/hinh-ve.js', 'js/phrases.js', 'js/data/cau-lop.js', 'js/talk.js'].forEach((f) => vm.runInContext(fs.readFileSync(f, 'utf8'), c));
 const T = w.Talk.tabs(), moi = ['em', 'thay'].flatMap((t) => T[t].g.flatMap((g) => g.items));
 test('Mỗi lúc trong tiết có đúng 6 câu dùng ngay', () => T.thay.g.forEach((g) => assert.equal(g.ngay, 6, g.id)));
 test('Từ 200 câu, câu nào cũng có nghĩa và cách đọc', () => {
@@ -20,4 +20,7 @@ test('Tìm bằng tiếng Việt, có dấu hoặc không', () => {
   const dau = (t, q) => w.Talk.search(t, q).slice(0, 3).map((r) => r.x.en);
   assert.ok(dau('thay', 'trat tu').includes('Be quiet, please.')); assert.ok(dau('thay', 'mở sách').includes('Open your books to page 10.'));
   assert.ok(dau('em', 'xin phép ra ngoài').includes('May I go out?')); assert.ok(dau('thay', 'khen gioi').some((e) => /Good job|Well done|Excellent/.test(e))); assert.equal(w.Talk.search('thay', 'zzz').length, 0);
+});
+test('Nhóm câu nào cũng có hình riêng, không trùng', () => {
+  const h = ['em', 'thay'].flatMap((t) => T[t].g.map((g) => g.hinh)); assert.equal(new Set(h).size, h.length); h.forEach((k) => { const s = w.HinhVe.canh(k); assert.ok(s.startsWith('<svg') && !/undefined|NaN/.test(s), k); });
 });

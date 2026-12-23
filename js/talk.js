@@ -142,16 +142,18 @@
   const C = window.CauLop;
   const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
   /* Mỗi câu nhớ khoá tiến độ gốc (nhóm + số thứ tự), nên sắp xếp lại không mất phần đã thuộc. */
+  const HINH = { chao: ['em-chao', 205], 'xin-phep': ['xin-phep', 32], 'hoi-gv': ['hoi-gv', 265], 'tra-loi': ['tra-loi', 150], nhom: ['em-nhom', 48], tin: ['tin', 225], toan: ['toan', 350], khtn: ['khtn', 170], 'cam-on': ['cam-on', 335], 'suc-khoe': ['suc-khoe', 190], 'ra-choi': ['ra-choi', 100] };
+  const ve = (k, cls) => (window.HinhVe ? window.HinhVe.canh(k, cls) : '');
   let CACHE = null;
   function tabs() {
     if (CACHE) return CACHE;
-    const P = (window.Phrases && window.Phrases.groups) || [], seen = {}, G = C.luc.map((l) => ({ id: l[0], vi: l[1], ico: l[2], mau: l[3], cu: l[4], items: [], ngay: 0 }));
+    const P = (window.Phrases && window.Phrases.groups) || [], seen = {}, G = C.luc.map((l) => ({ id: l[0], vi: l[1], ico: l[2], hinh: l[0], mau: l[3], cu: l[4], items: [], ngay: 0 }));
     const make = (g, it, i) => ({ en: it[0], vi: it[1], keys: ['thay.' + g.id + '.' + i], lv: window.Phrases.levelOf(it) });
     const all = []; G.forEach((m) => P.filter((g) => m.cu.indexOf(g.id) >= 0).forEach((g) => g.items.forEach((it, i) => all.push([m, make(g, it, i)]))));
     const put = (m, x) => { const n = norm(x.en); if (seen[n]) { if (seen[n] !== x) seen[n].keys = seen[n].keys.concat(x.keys); return; } seen[n] = x; m.items.push(x); };
     C.luc.forEach((l, k) => { l[5].forEach((en) => { const f = all.find((a) => a[0] === G[k] && a[1].en === en) || all.find((a) => a[1].en === en); if (f) put(G[k], f[1]); }); G[k].ngay = G[k].items.length; });
     ['A2', 'B1', 'B2'].forEach((lv) => all.forEach((a) => { if (a[1].lv.lv === lv) put(a[0], a[1]); }));
-    CACHE = { em: { vi: 'Em nói', g: STUDENT.map((g) => ({ id: g.id, vi: g.vi, ico: g.ico, items: g.items.map((it, i) => ({ en: it[0], vi: it[1], keys: ['em.' + g.id + '.' + i] })) })) }, thay: { vi: 'Thầy cô nói', g: G } };
+    CACHE = { em: { vi: 'Em nói', g: STUDENT.map((g) => ({ id: g.id, vi: g.vi, ico: g.ico, hinh: HINH[g.id][0], mau: HINH[g.id][1], items: g.items.map((it, i) => ({ en: it[0], vi: it[1], keys: ['em.' + g.id + '.' + i] })) })) }, thay: { vi: 'Thầy cô nói', g: G } };
     return CACHE;
   }
   const findG = (tab, gid) => tabs()[tab].g.find((x) => x.id === gid || (x.cu && x.cu.indexOf(gid) >= 0));
@@ -224,11 +226,11 @@
       '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha><h2 class="tk__h2">' + (thay ? 'Hay dùng' : 'Câu cứu nguy khi em chưa hiểu') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
       '<h2 class="tk__h2">' + (thay ? 'Thầy cô đang ở lúc nào?' : 'Chọn tình huống') + '</h2>' +
-      '<div class="tk__grid' + (thay ? ' tk__grid--thay' : '') + '">' + G.map((g) => '<a class="tk__c"' + (thay ? ' style="--h:' + g.mau + '"' : '') + ' href="#/giao-tiep/' + tab + '/' + g.id + '"><span class="tk__ci" aria-hidden="true">' + g.ico + '</span><b>' + esc(g.vi) + '</b>' + (thay ? '' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
+      '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
       (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Làm 8 câu đố ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
     wire(tab, () => home(tab));
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
-    $('.cn-tim').oninput = (e) => { const q = e.target.value.trim(), rs = search(tab, q); nha.hidden = !!q; kq.innerHTML = !q ? '' : rs.length ? list(tab, rs) : '<p class="tk__s">Chưa có câu này. Thử từ ngắn hơn, ví dụ “sách”, “nhóm”, “khen”.</p>'; };
+    $('.cn-tim').oninput = (e) => { const q = e.target.value.trim(), rs = search(tab, q); nha.hidden = !!q; kq.innerHTML = !q ? '' : rs.length ? list(tab, rs) : ve('hoi-gv', 'hv hv--to') + '<p class="tk__s">Chưa có câu này. Thử từ ngắn hơn, ví dụ “sách”, “nhóm”, “khen”.</p>'; };
   }
 
   function group(tab, gid) {
@@ -239,7 +241,7 @@
       const more = rs.slice(g.ngay), fold = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<details class="cn-them"><summary>' + t + ' <small>' + a.length + ' câu, mức ' + lv + '</small></summary>' + list(tab, a) + '</details>' : ''; };
       body = '<h2 class="tk__h2">Dùng ngay</h2>' + list(tab, rs.slice(0, g.ngay)) + fold('A2', 'Thêm câu ngắn') + fold('B1', 'Câu dài hơn') + fold('B2', 'Câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Luyện 6 câu trước giờ dạy</a></div>';
     } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Làm câu đố</a></div>';
-    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t"><span aria-hidden="true">' + g.ico + '</span> ' + esc(g.vi) + '</h1></header>' + (tab === 'em' ? '<p class="tk__s">Đã thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</p>' : '') + opts(tab) + body);
+    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + (tab === 'em' ? '<p class="tk__s">Đã thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</p>' : '') + opts(tab) + body);
     wire(tab, () => group(tab, gid));
   }
 
@@ -289,7 +291,7 @@
     const all = q.length === 0; if (all) q = src;
     q = shuffle(q); const n = q.length; let pos = 0, fl = false;
     const draw = () => {
-      if (pos >= n) { shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Xong rồi!</h1></header><section class="tk__res"><p class="tk__big">🎉</p><p>Bạn đã xem hết ' + n + ' thẻ.</p><p><a class="btn btn--primary" href="#/giao-tiep/' + tab + '/' + gid + '/quiz">Làm câu đố</a> <a class="btn" href="#/giao-tiep/' + tab + '/' + gid + '">Về danh sách</a></p></section>'); if (window.Fx && window.Fx.confetti) window.Fx.confetti(); return; }
+      if (pos >= n) { shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Xong rồi!</h1></header><section class="tk__res">' + ve('chuc-mung', 'hv hv--to') + '<p>Bạn đã xem hết ' + n + ' thẻ.</p><p><a class="btn btn--primary" href="#/giao-tiep/' + tab + '/' + gid + '/quiz">Làm câu đố</a> <a class="btn" href="#/giao-tiep/' + tab + '/' + gid + '">Về danh sách</a></p></section>'); if (window.Fx && window.Fx.confetti) window.Fx.confetti(); return; }
       const c = q[pos];
       shell('<header class="tk__h"><a class="tk__back" href="#/giao-tiep/' + tab + '/' + gid + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Học bằng thẻ</h1><p class="tk__s">' + (pos + 1) + '/' + n + (all ? ', ôn lại' : '') + '</p>' + ring(pos, n) + '</header>' +
         '<button type="button" class="tk__card' + (fl ? ' is-flip' : '') + '" data-flip aria-label="Bấm để lật thẻ">' +
@@ -339,7 +341,7 @@
         if (o.d !== today && window.Coins && window.Coins.addBonus) { o.d = today; save(o); window.Coins.addBonus(5); bonus = ''; }
         if (window.Fx && window.Fx.confetti) window.Fx.confetti();
       }
-      shell('<header class="tk__h"><a class="tk__back" href="' + back + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Kết quả</h1></header><section class="tk__res"><p class="tk__big">' + (score === qs.length ? '🏆' : score >= qs.length * 0.6 ? '👍' : '💪') + '</p><p class="tk__score">' + score + '/' + qs.length + '</p>' + bonus +
+      shell('<header class="tk__h"><a class="tk__back" href="' + back + '" aria-label="Quay lại">‹</a><h1 class="tk__t">Kết quả</h1></header><section class="tk__res">' + ve(score >= qs.length * 0.6 ? 'chuc-mung' : 'co-gang', 'hv hv--to') + '<p>' + (score === qs.length ? 'Tuyệt vời, đúng hết!' : score >= qs.length * 0.6 ? 'Em làm tốt lắm!' : 'Cố lên, làm lại một lượt nhé!') + '</p><p class="tk__score">' + score + '/' + qs.length + '</p>' + bonus +
         '<p><button type="button" class="btn btn--primary" data-again>Làm lại</button> <a class="btn" href="' + back + '">Xong</a></p></section>');
       $('[data-again]').onclick = () => quiz(tab, gid);
     }

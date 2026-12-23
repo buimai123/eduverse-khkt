@@ -33,3 +33,7 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 | esbuild (chỉ dùng khi đóng gói, không chạy trên máy học sinh) | Evan Wallace | https://esbuild.github.io | MIT |
 
 Dịch vụ: Cloudflare Pages + D1 (máy chủ), Google Gemini API (trợ lí giải thích, chỉ khi nhà trường bật).
+
+## Bộ hình cá heo và dụng cụ (js/hinh-ve.js)
+
+Hình SVG vẽ riêng cho EduVerse ngày 23/12/2026, do AI (Claude) vẽ bằng mã theo yêu cầu của giáo viên hướng dẫn; bản nháp để nhóm học sinh sửa hoặc vẽ lại. Không lấy từ app hay kho hình nào.

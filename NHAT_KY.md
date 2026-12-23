@@ -70,3 +70,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Chờ giáo viên Tiếng Anh duyệt:** cách đọc bằng chữ Việt, câu đáp, mức A2/B1/B2 của các câu ngoài phụ lục.
 
 **Chưa làm:** chấm phát âm, trợ lý AI, nói tiếng Việt để tìm câu (các việc này gửi giọng nói hoặc chữ ra ngoài máy).
+
+## 23/12/2026 — Bộ hình mới (nhánh hinh-ve)
+
+**Giáo viên hướng dẫn góp ý:** biểu tượng chưa đẹp, học sinh cần hình bắt mắt.
+
+**AI hỗ trợ (Claude):** vẽ cá heo diễn các tình huống trong mục Luyện nói và 10 hình dụng cụ cho môn học, thí nghiệm; thay emoji và nét vẽ tạm ở các chỗ đó.
+
+**Việc của nhóm học sinh:** chọn, sửa hoặc tự vẽ lại linh vật, rồi ghi vào đây nhóm đã quyết định gì.
