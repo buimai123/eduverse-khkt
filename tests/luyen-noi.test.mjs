@@ -26,3 +26,7 @@ test('Nhóm câu nào cũng có hình riêng, không trùng', () => {
   const h = ['em', 'thay'].flatMap((t) => T[t].g.map((g) => g.hinh)); assert.equal(new Set(h).size, h.length); h.forEach((k) => { assert.ok(w.HinhVe.canh(k), k); });
   let nang = 0; [...w.HinhVe.ds, ...w.HinhVe.dsMon.map((k) => 'd-' + k)].forEach((k) => { const n = fs.statSync('img/hinh/' + k + '.webp').size; nang += n; assert.ok(n < 60000, k + ' ' + n); }); assert.ok(nang < 1200000, String(nang));
 });
+test('Số phiên bản khớp nhau; phông chữ có đủ tệp', () => {
+  const v = JSON.parse(fs.readFileSync('package.json', 'utf8')).version.replace(/\.0$/, ''); assert.ok(fs.readFileSync('js/giao-dien.js', 'utf8').includes("BAN = '" + v + ' ')); assert.ok(fs.readFileSync('PHIEN_BAN.md', 'utf8').includes('## ' + v + ' '));
+  const css = fs.readFileSync('css/styles.css', 'utf8'); [...css.matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)].forEach((m) => assert.ok(fs.existsSync(m[1]), m[1])); assert.ok(!/fonts\.googleapis/.test(fs.readFileSync('index.html', 'utf8')));
+});

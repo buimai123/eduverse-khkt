@@ -8,6 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
+  const BAN = '2.0 (23/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -194,7 +195,7 @@
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
       row('Lưu lên máy chủ', 'Để học tiếp trên máy khác', '<div class="gd-seg"><button type="button" data-dsb-login>Mở</button></div>') +
       row('Cách dùng', '', '<div class="gd-seg"><button type="button" data-open-help>Xem</button></div>') +
-      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + (u && u.admin ? go('Quản trị', '', '#/quan-tri') : '') + '</ul></section></main>';
+      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + (u && u.admin ? go('Quản trị', '', '#/quan-tri') : '') + '</ul><p class="gd-ban">EduVerse phiên bản ' + BAN + '</p></section></main>';
   }
 
   /* Bản gọn: không bật cửa sổ lên cấp, thành tích, xu giữa lúc học. Dữ liệu cũ vẫn giữ nguyên. */

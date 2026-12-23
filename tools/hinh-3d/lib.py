@@ -75,65 +75,57 @@ def text(t,m,c,size=1,e=(0,0,0),d=.12):
 def heo(o):
     """o: mat mo|cuoi|nham|len ; mieng ha|cuoi|o|meu ; L,R = góc nâng vây (độ, 0 ngang, 70 giơ cao, -50 buông); ao em|thay ; non; than"""
     o=dict(dict(mat='mo',mieng='ha',L=-35,R=-35,Ly=0,Ry=0,ao='em',non=True),**o)
-    skin=mat('da','#ff8f2e',.40,.35,.30,vc=True)
+    skin=mat('da','#2e9bf0',.38,.35,.35,vc=True)
     def fl(P,s,a,y):
         a=math.radians(a);d=V([s*math.cos(a),0,math.sin(a)]);y=math.radians(y);d=V([d[0]*math.cos(y),-math.sin(y)*1.0,d[2]]);d/=np.linalg.norm(d)
         b=V([s*.92,-.22,.90]);u=np.cross(d,[0,1,0]);u/=np.linalg.norm(u);w=np.cross(d,u);M=np.stack([d,w,u],1)
-        q=(P-(b+d*.36))@M;t=np.clip((q[...,0]+.45)/.95,0,1);q2=q.copy();q2[...,2]+=.16*(t**2)*(1 if a>-.2 else -1)
-        r=V([.46,.13,.28]);k0=np.linalg.norm(q2/r,axis=-1);k1=np.linalg.norm(q2/(r*r),axis=-1)+1e-9;return k0*(k0-1)/k1
+        q=(P-(b+d*.44))@M;t=np.clip((q[...,0]+.45)/.95,0,1);q2=q.copy();q2[...,2]+=.16*(t**2)*(1 if a>-.2 else -1)
+        r=V([.56,.13,.27]);k0=np.linalg.norm(q2/r,axis=-1);k1=np.linalg.norm(q2/(r*r),axis=-1)+1e-9;return k0*(k0-1)/k1
     def tail(P):
         d=cap(P,(.2,.75,.65),(.95,.95,.72),.42,.25);d=smin(d,cap(P,(.95,.95,.72),(1.42,.8,1.28),.25,.13),.18)
         a=ell(P,(1.24,.76,1.70),(.20,.12,.42),(0,-34,0));b=ell(P,(1.80,.76,1.42),(.20,.12,.42),(0,68,0));return smin(d,smin(a,b,.12),.14)
     def body(P):
-        d=ell(P,(0,0,.93),(.99,.91,.90));d=smin(d,ell(P,(0,-.05,1.32),(.98,.86,.80)),.3)
-        d=smin(d,ell(P,(0,-.96,.90),(.31,.33,.17),(-8,0,0)),.15)
-        if o['mieng'] in('ha','o'): d=smin(d,ell(P,(0,-.84,.60 if o['mieng']=='ha' else .66),(.25,.26,.10),(12,0,0)),.10)
-        else: d=smin(d,ell(P,(0,-.88,.77),(.27,.26,.11)),.05)
-        if o['mieng']=='ha': d=smax(d,-ell(P,(0,-.98,.735),(.255,.34,.105),(4,0,0)),.05)
-        if o['mieng']=='o': d=smax(d,-ell(P,(0,-1.05,.755),(.125,.34,.085)),.04)
+        d=ell(P,(0,0,1.0),(1.02,.92,.98));d=smin(d,ell(P,(0,-.05,1.35),(.86,.8,.72)),.3)
+        d=smin(d,ell(P,(0,-.93,.98),(.47,.42,.19),(-6,0,0)),.13)
+        if o['mieng'] in('ha','o'): d=smin(d,ell(P,(0,-.84,.62 if o['mieng']=='ha' else .69),(.34,.32,.12),(12,0,0)),.10)
+        else: d=smin(d,ell(P,(0,-.90,.82),(.40,.34,.13)),.05)
+        if o['mieng']=='ha': d=smax(d,-ell(P,(0,-1.0,.775),(.36,.42,.115),(4,0,0)),.05)
+        if o['mieng']=='o': d=smax(d,-ell(P,(0,-1.1,.80),(.17,.4,.1)),.04)
         f=smin(ell(P,(0,.42,2.0),(.11,.34,.42),(-28,0,0)),ell(P,(0,.72,2.24),(.07,.26,.16),(-15,0,0)),.12) if not o['non'] else 9
         d=smin(d,f,.16) if not o['non'] else d
         d=smin(d,tail(P),.18);d=smin(d,fl(P,-1,o['L'],o['Ly']),.10);return smin(d,fl(P,1,o['R'],o['Ry']),.10)
     def col(v):
-        x,y,z=v.T;top,bl,wh,pk=lin('#ff7a12'),lin('#ffa53d'),lin('#fffaf3'),lin('#ff6f7f')
-        c=bl+(top-bl)*ss(.8,1.9,z)[:,None]
-        # mặt trước trắng: bụng và má, dưới mõm
-        r=np.sqrt((x/.86)**2+((z-.42)/.60)**2);b=(1-ss(.80,1.02,r))*(y<-.2)
-        r2=np.sqrt((x/.40)**2+((z-.62)/.17)**2);b=np.maximum(b,(1-ss(.85,1.02,r2))*(y<-.6));b=b*(1-ss(.77,.82,z)*(y<-.86)*(np.abs(x)<.42))
-        # đầu vây, đầu đuôi, đỉnh vây lưng trắng
-        
-        for s,a,yy in((-1,o['L'],o['Ly']),(1,o['R'],o['Ry'])):
-            a=math.radians(a);d=V([s*math.cos(a),0,math.sin(a)]);t=(v-V([s*.92,-.22,.90]))@d;q=np.linalg.norm(v-V([s*.92,-.22,.90])-t[:,None]*d,axis=1);b=np.maximum(b,ss(.60,.70,t)*(q<.5)*(y<.35))
-        for q in((1.02,.76,2.0),(2.12,.76,1.55)): b=np.maximum(b,1-ss(.16,.30,np.linalg.norm(v-V(q),axis=1)))
-        if not o['non']: b=np.maximum(b,ss(2.28,2.40,z))
+        x,y,z=v.T;top,bl,wh,pk=lin('#0f6fd8'),lin('#2ba3f5'),lin('#fffaf2'),lin('#ff8f9c')
+        c=bl+(top-bl)*ss(.9,2.1,z)[:,None]
+        # bụng trắng: mặt trước, dưới mõm
+        r=np.sqrt((x/.80)**2+((z-.42)/.55)**2);b=(1-ss(.80,1.02,r))*(y<-.25)
+        r2=np.sqrt((x/.46)**2+((z-.72)/.20)**2);b=np.maximum(b,(1-ss(.85,1.02,r2))*(y<-.6))
         c=c+(wh-c)*b[:,None]
         for s in(-1,1):
-            d=np.sqrt((x-s*.70)**2+(z-.84)**2*1.6);k=(1-ss(.03,.23,d))*(y<-.2)*.85;c=c+(pk-c)*k[:,None]
+            d=np.sqrt((x-s*.68)**2+(z-.98)**2*1.5);k=(1-ss(.04,.24,d))*(y<-.2)*.85;c=c+(pk-c)*k[:,None]
         if o['mieng'] in('ha','o'):
-            m=ell(v,(0,-.98,.735),(.255,.34,.105),(4,0,0)) if o['mieng']=='ha' else ell(v,(0,-1.05,.755),(.125,.34,.085));k=1-ss(.012,.035,m);c=c+(lin('#7d1f33')-c)*k[:,None]
+            m=ell(v,(0,-1.0,.775),(.36,.42,.115),(4,0,0)) if o['mieng']=='ha' else ell(v,(0,-1.1,.80),(.17,.4,.1));k=1-ss(.012,.035,m);c=c+(lin('#7d1f33')-c)*k[:,None]
         return c
     mesh(body,(-2.0,-1.6,-.15),(2.4,1.5,2.75),.021,'than',skin,col)
-    if o['mieng']=='ha': sph((0,-.97,.665),.15,mat('luoi','#ff7f8f',.3,.3,.5),(1.05,1.0,.45),(-6,0,0))
+    if o['mieng']=='ha': sph((0,-1.0,.69),.2,mat('luoi','#ff7f8f',.3,.3,.5),(1.05,1.0,.42),(-6,0,0))
     ink=mat('muc','#0c1626',.2,0,.8)
-    if o['mieng']=='cuoi': tube([(-.25,-1.10,.85),(-.15,-1.19,.795),(0,-1.225,.78),(.15,-1.19,.795),(.25,-1.10,.85)],.018,mat('m1','#8a3410',.4))
-    if o['mieng']=='meu': tube([(-.14,-1.14,.765),(-.06,-1.18,.80),(.06,-1.18,.80),(.14,-1.14,.765)],.018,mat('m1','#8a3410',.4))
+    if o['mieng']=='cuoi': tube([(-.33,-1.17,.93),(-.2,-1.29,.86),(0,-1.335,.84),(.2,-1.29,.86),(.33,-1.17,.93)],.018,mat('m1','#0f4f8f',.4))
+    if o['mieng']=='meu': tube([(-.2,-1.26,.83),(-.08,-1.33,.875),(.08,-1.33,.875),(.2,-1.26,.83)],.018,mat('m1','#0f4f8f',.4))
     # mắt
     for s in(-1,1):
-        c=V([s*.425,-.585,1.32]);R=.385
+        c=V([s*.415,-.60,1.36]);R=.325
         if o['mat'] in('mo','len'):
             white=mat('w','#ffffff',.12,.1,1);sph(c,R,white)
             g=V([-s*.10,-1,.10 if o['mat']=='mo' else .42]);g/=np.linalg.norm(g)
             def disc(g,ang,off,m,cc=c,RR=R):
                 h=math.cos(ang);rot=Vector(g).to_track_quat('Z','Y').to_euler();r0=RR*math.sin(ang);bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=64,location=cc);ob=bpy.context.object;ob.scale=[RR+off]*3;ob.rotation_euler=rot
                 import bmesh;bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,h),plane_no=(0,0,1),clear_inner=True);bm.to_mesh(ob.data);bm.free();ob.data.materials.append(m);ob.data.shade_smooth()
-            disc(g,1.02,.006,mat('iris2','#4cc3f5',.12,0,1));disc(g,.90,.010,mat('iris','#1558b8',.12,0,1));disc(g,.64,.014,mat('pup','#060b16',.08,0,1))
+            disc(g,1.02,.006,mat('iris2','#4cc3f5',.12,0,1));disc(g,.86,.010,mat('iris','#1558b8',.12,0,1));disc(g,.64,.014,mat('pup','#060b16',.08,0,1))
             glow=mat('sang','#ffffff',.2,0,0,emit=2.2)
-            for (dx,dz,q) in((-.13,.16,.098),(.13,-.13,.05),(.02,-.22,.026)):
+            for (dx,dz,q) in((-.13,.14,.075),(.12,-.12,.036)):
                 n=V([dx+g[0]*R,g[1]*R,dz+g[2]*R]);n=n/np.linalg.norm(n)*(R+.012);sph(c+n,q,glow,(1,1,1.05))
         else:
-            k=1 if o['mat']=='cuoi' else -1;tube([(c[0]+a,-.955+.50*(c[0]+a)**2,1.28+k*(.20*(1-(a/.27)**2)-.05)) for a in np.linspace(-.27,.27,7)],.045,ink)
-    for s in(-1,1):
-        if not o['non']: tube([(s*(.42+a),-.80+.45*a*a+.02,1.80+.035*(1-(a/.13)**2)+(0.03*-a if o['mat']=='mo' else 0)) for a in(-.13,-.05,.05,.13)],.028,mat('may','#c2500a',.5))
+            k=1 if o['mat']=='cuoi' else -1;tube([(c[0]+a,-.945+.62*(c[0]+a)**2,1.34+k*(.17*(1-(a/.24)**2)-.04)) for a in np.linspace(-.24,.24,7)],.042,ink)
     if o['ao']=='em':
         red=mat('khan','#e8231f',.55,.1,.1)
         def kh(P):
@@ -142,25 +134,25 @@ def heo(o):
         sph((0,-.98,.30),.125,red,(1.15,.8,1));
         for s in(-1,1): poly([(-.09,.05),(.09,.05),(.21,-.32),(0,-.24),(-.13,-.30)] if s>0 else [(-.09,.05),(.09,.05),(.13,-.30),(0,-.24),(-.21,-.32)],.035,red,(s*.07,-1.0,.25),(-24,s*-20,s*8),.03)
     if o['non']:
-        T=Matrix.Translation((.20,.02,1.92))@Euler((math.radians(-5),math.radians(o.get('nghieng',16)),0)).to_matrix().to_4x4()
+        T=Matrix.Translation((.03,-.02,1.76))@Euler((math.radians(-7),math.radians(o.get('nghieng',9)),0)).to_matrix().to_4x4()
         straw=mat('non','#f3d79a',.6,.1,.1);n=straw.node_tree;b=next(x for x in n.nodes if x.type=='BSDF_PRINCIPLED')
         N=180;prof=[(0.0,.74),(.05,.735),(.12,.66)]+[(.12+1.0*t,.66-.62*t+.045*math.sin(math.pi*t)) for t in np.linspace(.03,1,60)]
         prof=[(r+.0,z+.010*abs(math.sin(i*math.pi/7.5)) ) for i,(r,z) in enumerate(prof)]
         prof+=[(1.135,.03),(1.12,.005),(1.09,.01)]+[(.12+.97*t-.02,.61-.60*t+.045*math.sin(math.pi*t)) for t in np.linspace(.97,.0,20)]
-        vs=[(0.74*r*math.cos(2*math.pi*j/N),0.74*r*math.sin(2*math.pi*j/N),z*1.05-.05) for r,z in prof for j in range(N)];fs=[(i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j) for i in range(len(prof)-1) for j in range(N)]
+        vs=[(1.04*r*math.cos(2*math.pi*j/N),1.04*r*math.sin(2*math.pi*j/N),z*1.32-.06) for r,z in prof for j in range(N)];fs=[(i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j) for i in range(len(prof)-1) for j in range(N)]
         me=bpy.data.meshes.new('non');me.from_pydata(vs,[],fs);me.update();ob=bpy.data.objects.new('non',me);bpy.context.collection.objects.link(ob);me.materials.append(straw);me.shade_smooth();ob.matrix_world=T
         # vân lá toả tròn
-        a=me.color_attributes.new('c','FLOAT_COLOR','POINT');A,B=lin('#ffeab8'),lin('#dcae5c');C=[]
+        a=me.color_attributes.new('c','FLOAT_COLOR','POINT');A,B=lin('#f2cf86'),lin('#cf943c');C=[]
         for i,(r,z) in enumerate(prof):
             for j in range(N): k=.5+.5*math.sin(j*2*math.pi/N*45);w=.55*k+.35*(i%8<1);C+=[*(A+(B-A)*min(1,w)),1]
         a.data.foreach_set('color',C);at=n.nodes.new('ShaderNodeVertexColor');at.layer_name='c';n.links.new(at.outputs['Color'],b.inputs['Base Color'])
     if o['ao']=='thay':
-        gold=mat('kinh','#1d4f91',.25,0,.8)
+        gold=mat('kinh','#5b2d91',.25,0,.8)
         for s in(-1,1):
-            bpy.ops.mesh.primitive_torus_add(major_radius=.425,minor_radius=.034,major_segments=96,minor_segments=24,location=(s*.44,-.93,1.31),rotation=(math.radians(82),0,math.radians(s*17)));add(gold).data.shade_smooth()
-            tube([(s*.84,-.78,1.36),(s*1.0,-.4,1.42),(s*1.0,0,1.42)],.03,gold)
-        tube([(-.05,-1.03,1.38),(0,-1.05,1.41),(.05,-1.03,1.38)],.03,gold)
-        bow=mat('no','#1f7fe0',.4,.1,.4)
+            bpy.ops.mesh.primitive_torus_add(major_radius=.36,minor_radius=.034,major_segments=96,minor_segments=24,location=(s*.425,-.88,1.35),rotation=(math.radians(82),0,math.radians(s*17)));add(gold).data.shade_smooth()
+            tube([(s*.77,-.76,1.38),(s*.92,-.4,1.42),(s*.95,0,1.42)],.03,gold)
+        tube([(-.075,-.98,1.40),(0,-1.0,1.44),(.075,-.98,1.40)],.03,gold)
+        bow=mat('no','#ffb21f',.4,.1,.4)
         for s in(-1,1): sph((s*.19,-.97,.36),.16,bow,(1.15,.5,.8),(0,s*-14,0))
         sph((0,-1.0,.36),.075,bow)
 

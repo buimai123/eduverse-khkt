@@ -339,3 +339,4 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 .tk .tk__grid--hinh .tk__c:active { transform: translateY(5px); box-shadow: 0 1px 0 hsl(var(--h) 48% 68%) !important; } .tk__grid--hinh { gap: 18px 12px; } .tk__h2 small { color: var(--xam); font-size: 1rem; font-weight: 400; } .cn-tuy { gap: 10px; margin: 16px 0 18px; } .nz__n { gap: 12px; } .nz__c { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 .gd-quick, .ks-mo__a { background: linear-gradient(180deg, #2389d6, #0a62a6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 6px 0 #07477a; } .gd-quick:active, .ks-mo__a:active { transform: translateY(4px); box-shadow: 0 2px 0 #07477a; }
 @media (prefers-reduced-motion: reduce) { :is(.gd-btn, .btn, .nz__b, .tk__c, .cn-h):active { transition: none; } }
+.gd-ban { margin: 18px 0 0; color: var(--xam); text-align: center; }

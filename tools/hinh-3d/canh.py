@@ -58,7 +58,7 @@ def spark(cs,col):
 H=heo
 C={
  'chao':lambda:(H(dict(ao='thay',non=False,L=42)),sun((1.45,.3,2.75),.75)),
- 'trat-tu':lambda:(H(dict(ao='thay',non=False,mieng='o',L=-40,R=-40)),bubble((1.34,.1,2.66),.76,'#8b5cf6'),text('Shh',M('sh','#ffffff',rough=.3),(1.34,-.14,2.68),.58,(0,0,0),.03)),
+ 'trat-tu':lambda:(H(dict(ao='thay',non=False,mieng='o',L=-40,R=-40)),bubble((1.42,.1,2.70),.80,'#8b5cf6'),text('Shh',M('sh','#ffffff',rough=.3),(1.42,-.14,2.72),.62,(0,0,0),.03)),
  'mo-sach':lambda:(H(dict(ao='thay',non=False,L=-25,R=-25,mieng='cuoi',mat='cuoi')),book((0,-1.62,.22),.92)),
  'hoi':lambda:(H(dict(ao='thay',non=False,mat='len',mieng='cuoi',L=35)),bubble((1.35,.1,2.72),.72,'#ffc21a'),hoi((1.35,-.12,2.68),.50,'#8a3b00')),
  'khen-ngoi':lambda:(H(dict(ao='thay',non=False,mat='cuoi',L=42,R=-35)),star((1.32,-.1,2.62),.48,(0,-12,0)),spark([((-1.5,0,2.35),(-1.72,0,2.6)),((-.95,0,2.65),(-1.02,0,2.95)),((-1.75,0,1.9),(-2.02,0,1.98))],'#25b877')),
@@ -69,16 +69,16 @@ C={
  'hoi-gv':lambda:(H(dict(mat='len',mieng='meu',L=-35)),hoi((1.5,0,2.52),.82,'#8b5cf6')),
  'tra-loi':lambda:(H(dict(L=20)),bubble((1.5,.1,2.62),.66,'#23b877',tick=True)),
  'tin':lambda:(H(dict(L=-30,R=-30,mieng='cuoi')),laptop((0,-1.66,.32),.92)),
- 'toan':lambda:(H(dict(L=20,mieng='cuoi')),setsq((1.00,-1.2,.52),.78,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.68,0,2.62),1.1),text('÷',M('mot','#8b5cf6',rough=.25,coat=.6),(-1.62,0,2.35),1.0,(0,-10,0))),
+ 'toan':lambda:(H(dict(L=20,mieng='cuoi')),setsq((1.12,-1.15,.52),.78,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.68,0,2.62),1.1),text('÷',M('mot','#8b5cf6',rough=.25,coat=.6),(-1.62,0,2.35),1.0,(0,-10,0))),
  'khtn':lambda:(H(dict(L=-30,R=-30)),flask((1.16,-1.25,-.12),.95,'#8b5cf6'),kinhbh(),[sph((1.16+a,-1.2,b-.06),r,M('bb%d'%i,'#b79bff',rough=.1,coat=1,sss=.2)) for i,(a,b,r) in enumerate(((.06,1.32,.10),(.24,1.62,.075),(.02,1.86,.055)))]),
  'cam-on':lambda:(H(dict(mat='nham',mieng='cuoi',L=-28,R=-28)),heart((0,-1.55,.34),.62),heart((1.65,0,2.55),.30,(0,14,0),'#ff8fa0'),heart((-1.7,0,2.35),.22,(0,-14,0),'#ff8fa0')),
- 'suc-khoe':lambda:(H(dict(non=False,mat='nham',mieng='meu',L=-45,R=-45)),tube([(.10,-1.16,.80),(.66,-1.62,.94)],.055,M('nk','#ffffff',rough=.2,coat=.8)),tube([(.56,-1.54,.915),(.70,-1.655,.95)],.066,M('nkd','#ff3030',rough=.2,coat=.8)),sph((-.05,-.34,2.10),.5,M('tui','#bfeaff',rough=.15,sss=.2,coat=1),(1.15,.75,.42),(38,0,0)),sph((-.05,-.14,2.38),.13,M('nap','#ff5a5a',rough=.3,coat=.5)),[sph((x,-.2,z),q,M('gi%d'%i,'#6fd0ff',rough=.05,coat=1),(.8,.8,1.2)) for i,(x,z,q) in enumerate(((1.35,2.15,.12),(-1.32,1.95,.10)))]),
+ 'suc-khoe':lambda:(H(dict(non=False,mat='nham',mieng='meu',L=-45,R=-45)),tube([(.12,-1.28,.86),(.72,-1.75,1.02)],.055,M('nk','#ffffff',rough=.2,coat=.8)),tube([(.60,-1.66,.99),(.74,-1.77,1.025)],.066,M('nkd','#ff3030',rough=.2,coat=.8)),sph((-.05,-.42,2.02),.5,M('tui','#bfeaff',rough=.15,sss=.2,coat=1),(1.15,.75,.42),(38,0,0)),sph((-.05,-.22,2.30),.13,M('nap','#ff5a5a',rough=.3,coat=.5)),[sph((x,-.2,z),q,M('gi%d'%i,'#6fd0ff',rough=.05,coat=1),(.8,.8,1.2)) for i,(x,z,q) in enumerate(((1.35,2.15,.12),(-1.32,1.95,.10)))]),
  'ra-choi':lambda:(H(dict(mat='cuoi',L=42)),ball((1.18,-1.2,.16),.46)),
  'chuc-mung':lambda:(H(dict(mat='cuoi',L=48,R=-30)),star((1.36,0,2.60),.46,(0,12,0)),spark([((-1.55,0,2.2),(-1.8,0,2.3)),((-1.05,0,2.72),(-1.1,0,2.98))],'#25b877')),
  'co-gang':lambda:(H(dict(L=40,mieng='cuoi')),heart((1.6,0,2.55),.42,(0,12,0))),
- 'gv-toan':lambda:(H(dict(ao='thay',non=False,L=30,mieng='cuoi')),setsq((1.00,-1.2,.50),.76,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.62,0,2.55),1.0),text('÷',M('chia','#8b5cf6',rough=.25,coat=.6),(-1.45,0,2.5),.95,(0,-10,0))),
- 'gv-khtn':lambda:(H(dict(ao='thay',non=False,L=42,R=-30)),flask((1.16,-1.25,-.12),.95,'#23c07c'),[sph((1.16+a,-1.2,b),rr,M('bg%d'%i,'#7fe8b8',rough=.1,coat=1,sss=.2)) for i,(a,b,rr) in enumerate(((.06,1.26,.10),(.24,1.56,.075),(.02,1.80,.055)))]),
- 'gv-tin':lambda:(H(dict(ao='thay',non=False,L=-30,R=-30,mieng='cuoi')),laptop((0,-1.62,.26),.88)),
+ 'gv-toan':lambda:(H(dict(ao='thay',non=False,L=30,mieng='cuoi')),setsq((1.05,-1.2,.50),.76,(0,8,0)),text('+',M('cong','#ff3b57',rough=.25,coat=.6),(1.50,0,2.62),1.0),text('÷',M('chia','#8b5cf6',rough=.25,coat=.6),(-1.42,0,2.5),.95,(0,-10,0))),
+ 'gv-khtn':lambda:(H(dict(ao='thay',non=False,L=42,R=-30)),flask((1.12,-1.25,-.12),.95,'#23c07c'),[sph((1.12+a,-1.2,b),rr,M('bg%d'%i,'#7fe8b8',rough=.1,coat=1,sss=.2)) for i,(a,b,rr) in enumerate(((.06,1.26,.10),(.24,1.56,.075),(.02,1.80,.055)))]),
+ 'gv-tin':lambda:(H(dict(ao='thay',non=False,L=-30,R=-30,mieng='cuoi')),laptop((0,-1.66,.30),.90)),
  'nhom':lambda:(doi(),bubble((-.75,.6,2.62),.46,'#ffc21a'),bubble((.42,.6,2.72),.46,'#23b877')),
  'em-nhom':lambda:(doi('ha'),star((-.62,.4,2.62),.42,(0,-10,0)),spark([((-1.25,.4,2.6),(-1.5,.4,2.72)),((-.02,.4,2.68),(.2,.4,2.84))],'#ff6a8a')),
  'linhvat':lambda:(H(dict(L=42)),),
@@ -89,10 +89,10 @@ def dat(f,p,k,yaw=0):
 def doi(m='cuoi'):
     dat(lambda:heo(dict(L=-35,R=-35,mieng='ha')),(-.74,-.5,.0),.68,14);dat(lambda:heo(dict(non=False,mat='cuoi',mieng=m,L=-20,R=40)),(.78,.35,.42),.68,-14)
 def kinhbh():
-    m=M('gong','#12a594',rough=.3,coat=.6);g=M('trong','#c9f3ff',rough=.02,coat=1,trans=.97);P=[]
+    m=M('gong','#ff8a1f',rough=.3,coat=.6);g=M('trong','#c9f3ff',rough=.02,coat=1,trans=.97);P=[]
     for (x,z,a0) in((.58,.12,0),(-.58,.12,90),(-.58,-.12,180),(.58,-.12,270)):
         for k in range(9): a=math.radians(a0+k*90/8);P.append((x+.24*math.cos(a),z+.24*math.sin(a)))
-    f=lambda q:(q[0]*1.10,-1.10+.42*q[0]**2,1.32+q[1]*1.22);
+    f=lambda q:(q[0],-1.06+.55*q[0]**2,1.36+q[1]);
     tube([f(q) for q in P]+[f(P[0])],.06,m)
 def DUO(em):
     pass
@@ -149,5 +149,5 @@ if __name__=='__main__':
     for k in sys.argv[3:]:
         t=time.time();reset()
         if k.startswith('d-'): D[k[2:]]();canh_may(px,spp,cam=(0,-9.2,2.2),look=(0,0,{'d-nangluong':.95,'d-quang':1.0,'d-tu':1.4,'d-hoa':1.0}.get(k,1.12)),lens={'d-nangluong':84,'d-quang':100,'d-tu':86}.get(k,92))
-        else: C[k]();canh_may(px,spp,cam=(-.9,-9.6,1.85),look={'mo-sach':(.02,0,1.16),'tin':(.02,0,1.18),'gv-tin':(.02,0,1.14),'nhom':(.10,0,1.42),'em-nhom':(.10,0,1.42),'ve':(.02,0,1.48),'xin-phep':(-.10,0,1.40),'khen-ngoi':(-.02,0,1.40)}.get(k,(.02,0,1.36)),lens=82 if k in('nhom','em-nhom') else 79 if k in('chuc-mung','khen-ngoi','toan','tra-loi','ve','xin-phep') else 86)
+        else: C[k]();canh_may(px,spp,cam=(-.9,-9.6,1.85),look={'mo-sach':(.02,0,1.16),'tin':(.02,0,1.18),'gv-tin':(.02,0,1.16),'nhom':(.10,0,1.42),'em-nhom':(.10,0,1.42),'ve':(.02,0,1.48),'xin-phep':(-.10,0,1.40),'khen-ngoi':(-.10,0,1.40)}.get(k,(.02,0,1.36)),lens=80 if k in('nhom','em-nhom') else 79 if k in('khen-ngoi','xin-phep') else 84)
         chup(f'cuoi/{k}.png');print(k,round(time.time()-t),flush=True)

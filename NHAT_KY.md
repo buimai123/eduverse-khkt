@@ -92,3 +92,7 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** 11 nhóm học sinh, mỗi nhóm 20 câu; 10 nhóm giáo viên, mỗi nhóm từ 21 câu, tách riêng giờ Toán, KHTN, Tin học; bỏ mục gập; gộp câu gần trùng; làm lại nút và linh vật.
 
 **Chờ giáo viên duyệt:** câu mới viết, cách đọc bằng chữ Việt, các câu an toàn trong giờ KHTN.
+
+## 23/12/2026 — Phiên bản 2.0
+
+**Giáo viên hướng dẫn quyết định:** giữ linh vật màu xanh; dùng phông Nunito; mỗi lần sửa ra một phiên bản hoàn chỉnh và đẩy lên GitHub.
