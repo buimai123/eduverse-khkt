@@ -9,6 +9,7 @@ Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ba
 - Luyện tập Bài 11: hỏi tiếng Anh trước, chưa đúng thì hỏi lại ý đó bằng tiếng Việt. Vướng tiếng Anh không mất điểm môn học. Có nút Làm bộ câu khác.
 - Trang Bám chương trình cho giáo viên: xem từng câu, Duyệt hoặc Cần sửa kèm lí do; hiểu sai hay gặp và hoạt động sửa 5 phút.
 - Máy chủ: quản trị giao giáo viên duyệt câu hỏi (tệp `0002_duyet_hoc_lieu.sql`).
+- Người đã từng mở app luôn nhận đúng kiểu dáng mới sau mỗi lần cập nhật.
 - Sửa 6 câu cũ thiếu dữ kiện; 3 câu chuyển sang Mở rộng. Chi tiết: `docs/RA_SOAT_KHTN9_DIEN.md`.
 
 ## 2.1 — 23/12/2026

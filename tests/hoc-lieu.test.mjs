@@ -53,3 +53,7 @@ test('Hỏi lại bằng tiếng Việt: mọi đáp án đổi chỗ, không m�
 test('Đúng khi hỏi lại bằng tiếng Việt vẫn đủ điểm môn học', () => {
   const q = [{ mon: 'hoc', dung: 0 }, { mon: 'hoc', dung: 0 }, { mon: 'anh', dung: 0 }]; assert.deepEqual([...w.KemSach.diem(q, [1, 1, 1], [0, 2]).hoc], [1, 2]); assert.deepEqual([...w.KemSach.diem(q, [1, 1, 1], [0, 2, 0]).anh], [0, 1]);
 });
+test('Tệp kiểu dáng trong index.html mang đúng dấu nội dung hiện tại', async () => {
+  const fs = await import('node:fs'), { createHash } = await import('node:crypto'), l = [...fs.readFileSync('index.html', 'utf8').matchAll(/href="(css\/[^"?]+)\?v=([0-9a-f]{8})"/g)];
+  assert.equal(l.length, 4); l.forEach((m) => assert.equal(createHash('sha1').update(fs.readFileSync(m[1])).digest('hex').slice(0, 8), m[2], m[1] + ': cần dựng lại app'));
+});
