@@ -343,3 +343,9 @@ html[data-theme="dark"] :is(.cn-tuy button, .ks-chon button, .ks-pa button, .ks-
 
 /* Nút mở SGK ở đầu mỗi bài (2.3) */
 .gd-sgk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 16px; } .gd-sgk span { color: var(--ink-2); font-size: 1rem; }
+
+/* Khối lệnh Scratch (2.4): màu theo nhóm lệnh, chữ trắng tương phản từ 4,5:1 */
+.scr { margin: 18px 0; } .scr__l { margin: 0; padding: 0; list-style: none; } .scr__k { width: fit-content; max-width: 100%; margin: 0 0 3px; padding: 8px 14px; border-radius: 6px; color: #fff; line-height: 1.35; overflow-wrap: anywhere; } .scr__k b { display: block; font-size: 1rem; font-weight: 700; } .scr .scr__k .en { display: block; color: #fff; font-size: .95rem; }
+.scr__k--su-kien { border-radius: 18px 18px 6px 6px; background: #8a5a00; } .scr__k--cam-bien { background: #1a6f96; } .scr__k--dieu-khien { background: #a34d00; } .scr__k--bien { background: #b5430f; } .scr__k--hien-thi { background: #5b3fb0; } .scr figcaption { margin-top: 8px; color: var(--ink-2); }
+.scr figcaption .en, .codeblk__cap .en { display: block; }
+@media (max-width: 600px) { .codeblk__pre { white-space: pre-wrap; } .codeblk__pre code { white-space: inherit; } }

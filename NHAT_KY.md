@@ -132,3 +132,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** đối chiếu mục lục 5 cuốn sách trên taphuan.nxbgd.vn, lập bảng trang đầu của 105 bài, gắn nút. Phát hiện số trang trong app sai ở Tin học 9 Bài 14–17 và Toán 8; phát hiện mục lục KHTN 9 ghi Bài 39 ở trang 169 trong khi bài bắt đầu ở trang 170.
 
 **Chưa kiểm tra:** chưa mở tận trang từng bài ở những bài mà app và mục lục đã khớp nhau; chưa thử trên điện thoại thật.
+
+## 23/12/2026 — Bản 2.4: đối chiếu nội dung với SGK
+
+**Người dùng quyết định:** sửa luôn Tin học 9 Bài 14–17 và Toán 8.
+
+**AI hỗ trợ (Claude):** đọc SGK, soạn lại bốn bài Tin học, chỉnh Toán 8, vẽ lại năm hình, viết kiểm thử chạy từng khối lệnh Scratch và thay số vào các đáp án Toán 8.
+
+**Cần người thật:** giáo viên Tin học và Toán duyệt; ghép thử hai chương trình trên Scratch thật.

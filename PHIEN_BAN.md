@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.4 — 23/12/2026
+
+- Tin học 9 Bài 14, 15, 16, 17: soạn lại theo mục tiêu, trình tự và thuật ngữ của SGK; ví dụ và hình do dự án tự soạn. Bài 16 dùng Scratch như SGK, thay cho Python.
+- Toán 8 chương I: chuyển phép nhân hai đơn thức sang Bài 4 như SGK, thêm trường hợp không chia hết, đơn thức 0, đơn thức cùng bậc nhưng không đồng dạng.
+- Bài tập của app ở Toán 8 ghi "Câu 1, 2, 3", không còn đánh số 1.1, 1.2 giống SGK để tránh nhầm.
+- Chi tiết: `docs/DOI_CHIEU_TIN9_TOAN8.md`. Tất cả chờ giáo viên bộ môn duyệt.
+
 ## 2.3 — 23/12/2026
 
 - Cả 105 bài đang có (KHTN 9, Toán 9, Tin học 9, Toán 8) đều có nút Mở SGK, mở đúng trang đầu của bài.

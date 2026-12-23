@@ -266,6 +266,11 @@
       '<pre class="codeblk__pre" tabindex="0"><code>' + esc(b.text) + '</code></pre>' +
       (b.cap ? '<p class="codeblk__cap">' + spans(b.cap.vi, b.cap.en) + '</p>' : '') + '</figure>',
 
+    /* Khối lệnh Scratch. rows: [loại, độ lùi, tên khối tiếng Việt, tên khối tiếng Anh] */
+    scratch: (b) =>
+      '<figure class="scr"><ol class="scr__l">' + b.rows.map((r) => '<li class="scr__k scr__k--' + r[0] + '" style="margin-left:' + r[1] * 22 + 'px"><b>' + esc(r[2]) + '</b><span class="en" lang="en">' + esc(r[3]) + '</span></li>').join('') + '</ol>' +
+      (b.cap ? '<figcaption>' + spans(b.cap.vi, b.cap.en) + '</figcaption>' : '') + '</figure>',
+
     /* Hộp hồng có bóng đèn: ghi nhớ */
     tip: (b) =>
       '<aside class="tip' + (b.items.length === 1 ? ' tip--one' : '') + '">' + mas('bulb') + '<ul class="tip__list">' +
