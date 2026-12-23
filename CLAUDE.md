@@ -9,6 +9,7 @@
 > - Nội dung dựng lại trước đây: không soạn thêm, không xoá; để ở mục phụ "Tóm tắt trong app", nhãn "chưa đối chiếu".
 > - Mỗi bài **4 phần**: Sách, Từ và câu, Thí nghiệm (Dự đoán, Quan sát, Giải thích), Luyện tập (hai điểm riêng). Khuôn dữ liệu: `js/data/kem-khtn9-bai11.js`; giao diện: `js/kem-sach.js`. Thay cho "7 bước" ở mục 3.
 > - Học sinh chỉ có **một nút**: Nhiều / Ít tiếng Việt. Thay cho thang 4 bậc ở mục 4. Mức 1–4 là của **giáo viên**, mặc định Mức 1; Mức 4 chỉ mở khi bài đã được duyệt.
+> - **Phân cấp chữ** (cuối `css/kem-sach.css`): trọng tâm tiếng Anh to nhất, đậm, xanh; nghĩa Việt cỡ vừa, đen; phiên âm và chú thích xám, nét thường; ví dụ và giải thích có nhãn, vạch bên trái. Không đặt hai vai trò cùng cỡ và cùng màu.
 > - Câu lời thầy cô tối đa 12 từ, có nghĩa, nghe thường, nghe chậm, câu trả lời gợi ý.
 > - Bài chưa duyệt vẫn hiện nhưng ghi nhãn "bản nháp". Chỉ giáo viên thật được đổi `duyet`.
 > - Cấp 3 làm sau cùng, ở khu riêng, tách khỏi phần dự thi.

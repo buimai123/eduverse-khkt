@@ -54,3 +54,9 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Kết quả thử:** `npm test`, `tests/e2e-giao-dien.mjs` đều đạt. Đã mở SGK KHTN 9 trang 53–57 trên web để đối chiếu số trang và Bảng 11.2.
 
 **Chưa thử:** 15 sách còn lại đúng số trang chưa; điện thoại và máy chiếu thật; giọng đọc trên từng máy; dạy thật trên lớp.
+
+## 23/12/2026 — Phân cấp chữ Bài 11 (nhánh bai-11-phan-cap-chu)
+
+**Góp ý của giáo viên hướng dẫn sau khi dùng thử:** giao diện thân thiện, dễ dùng hơn; nhưng chữ Anh, Việt, phiên âm, giải thích gần cùng cỡ và màu, chưa rõ đâu là trọng tâm.
+
+**AI hỗ trợ (Claude):** đặt bốn vai trò chữ khác nhau về cỡ, độ đậm, màu, vị trí; áp dụng cho bài học, luyện tập, lời thầy cô và màn chiếu.

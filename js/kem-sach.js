@@ -67,10 +67,12 @@
   const cau = (m, i) => { const pk = (st.mau || {})[i] || 0; return m.en.map((x) => (Array.isArray(x) ? x[pk] : x)).join(''); };
   function mauHTML(m, i) {
     const pk = (st.mau || {})[i] || 0, ch = m.en.find(Array.isArray);
-    return '<li class="ks-mau" data-mau="' + i + '"><p class="ks-mau__c">' + m.en.map((x) => (Array.isArray(x) ? '<u>' + esc(x[pk]) + '</u>' : esc(x))).join('') + '</p>' + nghe(cau(m, i)) + VI(m.vi) +
-      '<div class="ks-chon">' + ch.map((c, j) => '<button type="button" lang="en" data-ks-mau="' + i + ',' + j + '" aria-pressed="' + (j === pk) + '">' + esc(c) + '</button>').join('') + '</div></li>';
+    return '<li class="ks-mau" data-mau="' + i + '"><p class="ks-mau__c">' + m.en.map((x) => (Array.isArray(x) ? '<u>' + esc(x[pk]) + '</u>' : esc(x))).join('') + '</p>' + VI(m.vi) +
+      '<div class="ks-chon">' + nghe(cau(m, i)) + ch.map((c, j) => '<button type="button" lang="en" data-ks-mau="' + i + ',' + j + '" aria-pressed="' + (j === pk) + '">' + esc(c) + '</button>').join('') + '</div></li>';
   }
-  const tuHTML = (t) => '<li class="ks-tu"><span class="ks-kh" aria-hidden="true">' + kh(t.kh) + '</span><div><p><b lang="en">' + esc(t.w) + '</b> <span class="ipa">' + esc(t.ipa) + ' ' + t.loai + '</span></p>' + VI(t.vi) + '<p class="ks-vd">' + EN(t.ex.en) + '</p></div>' + nghe(t.w) + '</li>';
+  /* Tô đậm từ đang học trong câu ví dụ (không phân biệt hoa thường). */
+  const dam = (s, w) => { const i = s.toLowerCase().indexOf(w.toLowerCase()); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<b>' + esc(s.slice(i, i + w.length)) + '</b>' + esc(s.slice(i + w.length)); };
+  const tuHTML = (t) => '<li class="ks-tu"><span class="ks-kh" aria-hidden="true">' + kh(t.kh) + '</span><div><p><b lang="en">' + esc(t.w) + '</b> <span class="ipa">' + esc(t.ipa) + ' ' + t.loai + '</span></p>' + VI(t.vi) + '<p class="ks-vd"><i>Ví dụ</i> <span lang="en">' + dam(t.ex.en, t.w) + '</span></p></div>' + nghe(t.w) + '</li>';
   function pTu() {
     const k = cur.k;
     return nhanh() + '<h2>' + k.tu.length + ' từ cần nhớ</h2><ul class="ks-ds">' + k.tu.map((x, i) => tuHTML(term(i))).join('') + '</ul>' +
@@ -79,8 +81,8 @@
   }
 
   /* ---------- 3. Thí nghiệm: Dự đoán, Quan sát, Giải thích ---------- */
-  const nut = (ds, sel, dung, act, khoa) => '<div class="ks-pa">' + ds.map((c, i) => '<button type="button" data-ks-' + act + '="' + i + '"' + (khoa ? ' disabled' : '') + ' class="' + (sel === i ? 'is-sel' : '') + (khoa && i === dung ? ' is-dung' : '') + (khoa && sel === i && i !== dung ? ' is-sai' : '') + '">' +
-    (c[1] ? '<b lang="en">' + esc(c[1]) + '</b><small>' + esc(c[0]) + '</small>' : '<b>' + esc(c[0]) + '</b>') + '</button>').join('') + '</div>';
+  const nut = (ds, sel, dung, act, khoa, vietChinh) => '<div class="ks-pa">' + ds.map((c, i) => '<button type="button" data-ks-' + act + '="' + i + '"' + (khoa ? ' disabled' : '') + ' class="' + (sel === i ? 'is-sel' : '') + (khoa && i === dung ? ' is-dung' : '') + (khoa && sel === i && i !== dung ? ' is-sai' : '') + '">' +
+    (c[1] ? (vietChinh ? '<b>' + esc(c[0]) + '</b><small lang="en">' + esc(c[1]) + '</small>' : '<b lang="en">' + esc(c[1]) + '</b><small>' + esc(c[0]) + '</small>') : '<b' + (vietChinh === false ? ' lang="en"' : '') + '>' + esc(c[0]) + '</b>') + '</button>').join('') + '</div>';
   function dongHo(U, I, max) {
     const a = I == null ? 0 : Math.min(I / max, 1), g = (-60 + a * 120) * Math.PI / 180, x = 100 + 46 * Math.sin(g), y = 104 - 46 * Math.cos(g);
     let v = ''; for (let i = 0; i <= 5; i++) { const t = (-60 + i * 24) * Math.PI / 180, s = Math.sin(t), c = Math.cos(t); v += '<path d="M' + (100 + 74 * s).toFixed(1) + ' ' + (104 - 74 * c).toFixed(1) + 'L' + (100 + 84 * s).toFixed(1) + ' ' + (104 - 84 * c).toFixed(1) + '"/><text x="' + (100 + 60 * s).toFixed(1) + '" y="' + (108 - 60 * c).toFixed(1) + '">' + so(max / 5 * i) + '</text>'; }
@@ -101,14 +103,14 @@
   }
   function ketLuan(t) {
     const m = 'We observed that the current increases when the voltage increases.';
-    return '<div class="ks-kl"><b>Kết luận em có thể nói</b><p class="ks-kl__c" lang="en">' + m + ' ' + 'This happens because the resistance stays the same.</p>' + nghe(m + ' This happens because the resistance stays the same.') + VI('Chúng em quan sát thấy khi hiệu điện thế tăng thì dòng điện tăng. Điều này xảy ra vì điện trở không đổi.') + '<p>' + esc(t.giaiThich.ro[0]) + '</p></div>';
+    return '<div class="ks-kl"><b>Kết luận em có thể nói</b><p class="ks-kl__c" lang="en">' + m + ' ' + 'This happens because the resistance stays the same.</p>' + nghe(m + ' This happens because the resistance stays the same.') + VI('Chúng em quan sát thấy khi hiệu điện thế tăng thì dòng điện tăng. Điều này xảy ra vì điện trở không đổi.') + '<p class="ks-gt"><i>Giải thích</i> ' + esc(t.giaiThich.ro[0]) + '</p></div>';
   }
   function pTN() {
     const t = cur.k.thiNghiem, n = t.U.filter((u) => st.do[u]).length, xong = n >= 3;
     return nhanh() + '<h2>' + esc(t.ten[0]) + '</h2>' + EN(t.ten[1]) + '<p class="ks-note">Ứng với thí nghiệm ở ' + moSach(t.trang, '') + 'SGK trang ' + t.trang + '</a>.</p>' +
-      '<ol class="ks-buoc"><li><h3>Dự đoán ' + EN('Predict') + '</h3>' + '<p>' + EN(t.duDoan.en) + VI(t.duDoan.vi) + '</p>' + nut(t.duDoan.chon, st.doan, t.duDoan.dung, 'doan', false) + (st.doan != null ? '<p class="ks-noi">' + EN('I predict that the current will ' + t.duDoan.chon[st.doan][1] + '.') + nghe('I predict that the current will ' + t.duDoan.chon[st.doan][1] + '.') + '</p>' : '') + '</li>' +
+      '<ol class="ks-buoc"><li><h3>Dự đoán ' + EN('Predict') + '</h3>' + '<p>' + EN(t.duDoan.en, 'ks-en--to') + VI(t.duDoan.vi) + '</p>' + nut(t.duDoan.chon, st.doan, t.duDoan.dung, 'doan', false) + (st.doan != null ? '<p class="ks-noi">' + EN('I predict that the current will ' + t.duDoan.chon[st.doan][1] + '.') + nghe('I predict that the current will ' + t.duDoan.chon[st.doan][1] + '.') + '</p>' : '') + '</li>' +
       (st.doan == null ? '<li class="is-cho"><h3>Quan sát ' + EN('Observe') + '</h3><p>Em chọn dự đoán trước đã nhé.</p></li>' : '<li><h3>Quan sát ' + EN('Observe') + '</h3>' + '<p>Bấm từng hiệu điện thế và đọc ampe kế. ' + (xong ? 'Em đã đo ' + n + ' lần.' : 'Đo ít nhất 3 lần.') + '</p>' + doHTML() + '</li>') +
-      (st.doan != null && xong ? '<li><h3>Giải thích ' + EN('Explain') + '</h3>' + '<p>' + EN(t.giaiThich.en) + VI(t.giaiThich.vi) + '</p>' + nut(t.giaiThich.chon, st.giai, t.giaiThich.dung, 'giai', st.giai != null) + (st.giai != null ? '<p class="ks-pd">' + (st.giai === t.giaiThich.dung ? 'Đúng rồi. ' : 'Chưa đúng. ') + 'Dự đoán của em ' + (st.doan === t.duDoan.dung ? 'khớp' : 'khác') + ' với kết quả đo.</p>' + ketLuan(t) : '') + '</li>' : '<li class="is-cho"><h3>Giải thích ' + EN('Explain') + '</h3><p>Mở ra khi em đo đủ 3 lần.</p></li>') + '</ol>' +
+      (st.doan != null && xong ? '<li><h3>Giải thích ' + EN('Explain') + '</h3>' + '<p>' + EN(t.giaiThich.en, 'ks-en--to') + VI(t.giaiThich.vi) + '</p>' + nut(t.giaiThich.chon, st.giai, t.giaiThich.dung, 'giai', st.giai != null) + (st.giai != null ? '<p class="ks-pd">' + (st.giai === t.giaiThich.dung ? 'Đúng rồi. ' : 'Chưa đúng. ') + 'Dự đoán của em ' + (st.doan === t.duDoan.dung ? 'khớp' : 'khác') + ' với kết quả đo.</p>' + ketLuan(t) : '') + '</li>' : '<li class="is-cho"><h3>Giải thích ' + EN('Explain') + '</h3><p>Mở ra khi em đo đủ 3 lần.</p></li>') + '</ol>' +
       '<p class="ks-at"><b>An toàn</b> ' + esc(t.anToan[0]) + EN(t.anToan[1]) + '</p>' +
       '<h2>Tự lắp mạch và thí nghiệm khác</h2><ul class="gd-list">' + t.them.map((id) => { const x = window.Gd.labById(id); return x ? '<li><a class="gd-row" href="#/thi-nghiem/' + id + '"><span><b>' + esc(x.vi) + '</b>' + EN(x.en) + '</span><small>Trang ' + x.page + '</small></a></li>' : ''; }).join('') + '</ul>' + tiep('luyen-tap', 'Luyện tập');
   }
@@ -116,7 +118,7 @@
   /* ---------- 4. Luyện tập: từng câu một, hai điểm riêng ---------- */
   function cauHTML(q, i, khoa) {
     const a = st.ans[i];
-    return '<p class="ks-hoi">' + (it() && q.en ? EN(q.en, 'ks-en--to') + VI(q.vi) : '<b>' + esc(q.vi) + '</b>' + (q.en ? EN(q.en) : '')) + '</p>' + nut(q.chon.map((c) => [c[0], c[1]]), a, q.dung, 'tl', khoa);
+    return '<p class="ks-hoi">' + (it() && q.en ? EN(q.en, 'ks-en--to') + VI(q.vi) : '<b>' + esc(q.vi) + '</b>' + (q.en ? EN(q.en) : '')) + '</p>' + nut(q.chon.map((c) => [c[0], c[1]]), a, q.dung, 'tl', khoa, q.mon === 'anh' ? false : !it());
   }
   function pLT() {
     const qs = cur.k.cauHoi;
@@ -164,7 +166,7 @@
     if (b.kieu === 'do') return doHTML(true);
     if (b.kieu === 'giai') return '<div class="kd-hoi"><p class="kd-mau" lang="en">We observed that the current increases when the voltage increases.</p><p class="kd-vi">Hiệu điện thế tăng thì cường độ dòng điện tăng.</p><h1 lang="en">' + esc(t.giaiThich.en) + '</h1>' + nut(t.giaiThich.chon, st.giai, t.giaiThich.dung, 'giai', st.giai != null) + (st.giai != null ? '<p class="kd-ct"><strong>I = U/R</strong> <span lang="en">The current is proportional to the voltage.</span></p>' : '') + '</div>';
     const q = k.cauHoi[b.hoi], a = st.ans[b.hoi];
-    return '<div class="kd-hoi">' + (q.en ? '<h1 lang="en">' + esc(q.en) + '</h1><p class="kd-vi">' + esc(q.vi) + '</p>' : '<h1>' + esc(q.vi) + '</h1>') + nut(q.chon, a, q.dung, 'day-tl', a != null) + (a != null ? '<p class="kd-ct">' + esc(q.vi2) + '</p>' : '') + '</div>';
+    return '<div class="kd-hoi">' + (q.en ? '<h1 lang="en">' + esc(q.en) + '</h1><p class="kd-vi">' + esc(q.vi) + '</p>' : '<h1>' + esc(q.vi) + '</h1>') + nut(q.chon, a, q.dung, 'day-tl', a != null, q.mon === 'anh' ? false : undefined) + (a != null ? '<p class="kd-ct">' + esc(q.vi2) + '</p>' : '') + '</div>';
   }
   const mmss = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   const loi = (b) => '<aside class="kd-loi" aria-label="Lời thầy cô"><h2>Lời thầy cô</h2><ol>' + b.gv.map((g) => '<li><div><p class="kd-loi__e" lang="en">' + esc(g[0]) + '</p><p>' + esc(g[1]) + '</p></div>' + nghe(g[0].replace(/hiệu điện thế|cường độ dòng điện/g, '')) + (g[2] ? '<p class="kd-loi__t"><span>Học sinh có thể nói</span><b lang="en">' + esc(g[2]) + '</b><small>' + esc(g[3]) + '</small></p>' : '') + '</li>').join('') + '</ol></aside>';
