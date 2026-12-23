@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.1 (23/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.2 (23/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -199,7 +199,7 @@
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
       (u && u.cloud && u.role === 'student' ? go('Lưu kết quả', '<span data-mc-tt="' + mc().trangThai() + '">' + esc(mc().loi()) + '</span>', '#/tai-khoan') : u && u.cloud ? '' : go('Chuyển kết quả học', 'Mang kết quả sang máy khác hoặc bản có tài khoản', '#/chuyen-ket-qua')) +
       row('Cách dùng', '', '<div class="gd-seg"><button type="button" data-open-help>Xem</button></div>') +
-      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + '' + '</ul><p class="gd-ban">EduVerse phiên bản ' + BAN + '</p></section></main>';
+      (teacher() ? go('Bám chương trình', 'Yêu cầu cần đạt, duyệt câu hỏi, hiểu sai hay gặp', '#/chuong-trinh') + go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + '' + '</ul><p class="gd-ban">EduVerse phiên bản ' + BAN + '</p></section></main>';
   }
 
   /* Bản gọn: không bật cửa sổ lên cấp, thành tích, xu giữa lúc học. Dữ liệu cũ vẫn giữ nguyên. */

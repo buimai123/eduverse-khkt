@@ -1,5 +1,5 @@
 /* Giai đoạn 1: quyền truy cập, đồng ý, đồng bộ, xoá sạch, sao lưu. Toàn bộ là dữ liệu mẫu. */
-import test from 'node:test'; import assert from 'node:assert/strict';
+import fs2 from 'node:fs'; import test from 'node:test'; import assert from 'node:assert/strict';
 import { truongMau, taoEnv, may, totpNow, KHOA_MAU, d1, vaoHaiLop } from './_may-chu.mjs';
 const T = await truongMau(); let dem = 0;
 const op = (k, r, v) => ({ id: (++dem).toString(16).padStart(24, '0'), k, r, v });
@@ -128,4 +128,21 @@ test('Không cột nào dành cho họ tên, ngày sinh, liên hệ của học 
   const { LUOC_DO } = await import('./_may-chu.mjs'); T.env.DB.raw.exec(LUOC_DO); assert.ok((await T.g1.get('/classes')).lop.length);
   const cot = T.env.DB.raw.prepare('PRAGMA table_info(ev_users)').all().map((x) => x.name); assert.ok(!cot.some((c) => /name$|birth|phone|email|photo|avatar/.test(c) && c !== 'username'));
   assert.throws(() => T.env.DB.raw.prepare("INSERT INTO ev_users (username, role, label, salt, pw_hash, created_at) VALUES ('9a9-01','hs','Tên thật','x','x',1)").run());
+});
+test('Duyệt câu hỏi: chỉ giáo viên được giao mới duyệt, lưu người duyệt; quyền mất ngay khi thôi giao', async () => {
+  const T = await truongMau(), id = (await T.qt.get('/admin')).gv.find((x) => x.ma === 'gv-mot').id, g = { mon: 'khtn', cau: 'D01a', hash: 'a'.repeat(16), trangThai: 'duyet' };
+  assert.equal((await T.g1.post('/review', g)).status, 403); assert.equal((await T.g1.post('/admin/reviewer', { id, mon: 'khtn', giao: true })).status, 403); assert.equal((await T.qt.post('/review', g)).status, 403);
+  const em = await T.vao(T.e1[0]); assert.equal((await em.post('/review', g)).status, 403); assert.equal((await em.get('/reviews')).status, 403);
+  assert.equal((await T.qt.post('/admin/reviewer', { id, mon: 'khtn', giao: true })).status, 200); assert.equal((await T.qt.post('/admin/reviewer', { id, mon: 'su', giao: true })).status, 400);
+  assert.equal((await T.g1.post('/review', g)).status, 200); assert.equal((await T.g2.post('/review', g)).status, 403);
+  let r = await T.g2.get('/reviews'); assert.deepEqual(r.duoc, []); assert.equal(r.ds[0].ai, 'Cô Mẫu'); assert.equal(r.ds[0].tt, 'duyet'); assert.ok(r.ds[0].luc > 0);
+  assert.equal((await T.g1.post('/review', { ...g, trangThai: 'tra' })).status, 400); assert.equal((await T.g1.post('/review', { ...g, trangThai: 'tra', ly: 'Sai đơn vị ở đáp án 2' })).status, 200);
+  for (const x of [{ hash: 'zz' }, { cau: "x' OR 1" }, { trangThai: 'approved' }]) assert.equal((await T.g1.post('/review', { ...g, ...x })).status, 400);
+  r = await T.g1.get('/reviews'); assert.equal(r.ds.length, 1); assert.equal(r.ds[0].tt, 'tra');
+  await T.qt.post('/admin/reviewer', { id, mon: 'khtn', giao: false }); assert.equal((await T.g1.post('/review', g)).status, 403);
+});
+test('Tệp 0002 chạy lại không hỏng, quay lại không mất tài khoản, thiếu bảng thì báo rõ', async () => {
+  const T = await truongMau(), doc = (f) => fs2.readFileSync('db/migrations/' + f, 'utf8'), n = () => T.env.DB.raw.prepare('SELECT count(*) AS n FROM ev_users').get().n, a = n();
+  T.env.DB.raw.exec(doc('0002_duyet_hoc_lieu.sql')); T.env.DB.raw.exec(doc('0002_quay_lai.sql')); T.env.DB.raw.exec(doc('0002_quay_lai.sql')); assert.equal(n(), a);
+  assert.equal((await T.g1.get('/reviews')).ma, 'chua-nang-cap'); T.env.DB.raw.exec(doc('0002_duyet_hoc_lieu.sql')); assert.equal((await T.g1.get('/reviews')).status, 200);
 });

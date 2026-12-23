@@ -112,3 +112,9 @@ html[data-theme="dark"] .ks-buoc .ks-pa .is-dung, html[data-theme="dark"] .ks-pa
 .kd-man h1[lang], .kd-mau, .kd-doc span[lang], .kd-tu b { color: var(--anh); } .kd-man .kd-vi { color: var(--ink-2); font-weight: 400; } .kd-tu b { font-size: 2.35em; font-weight: 800; } .kd-tu .ipa { color: var(--xam); font-size: .85em; } .kd-man .kd-tu .kd-vi { color: var(--ink); font-size: 1.3em; font-weight: 600; } .kd-doc strong { color: var(--ink); font-weight: 800; } .kd-doc span[lang] { font-size: 1.45em; font-weight: 700; } .kd-bia .kd-en { color: var(--anh); } .kd-hoi .ks-pa b { font-size: 1.15em; } .kd-hoi .ks-pa small { font-size: .85em; } .kd-ct { font-size: .95em; }
 @media (max-width: 600px) { .ks-tu > div > p:first-child b { font-size: 1.6rem; } .ks-doc .ks-en--to { font-size: 1.25rem; } .kd-tu b { font-size: 1.6em; } .ks-chon .ks-nghe { flex: 1 1 100%; } }
 .ks-tu .ipa { display: block; margin: 2px 0; } .ks .gd-row > small { flex: none; white-space: nowrap; }
+
+/* Luyện tập hỏi Anh trước, hỏi lại bằng tiếng Việt (2.2) */
+.ks-hoi .ks-hoi__en { display: block; color: var(--anh); } .ks-goi { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; color: var(--ink-2); font-size: 1.05rem; } .ks-goi b { color: var(--anh); }
+.ks-xin { margin: 14px 0; } .ks-on { margin: 10px 0 0; } .ks-pd .ks-nut { margin: 12px 0 0; }
+.ks-nut { display: flex; flex-wrap: wrap; gap: 10px; } .ks-kq .ks-nut { margin-top: 16px; } .ks-viec { margin: 20px 0; } .ks-viec h3 { margin: 0 0 10px; font-size: 1.25rem; } .ks-viec ul { margin: 0 0 12px; padding: 0; list-style: none; } .ks-viec li { padding: 12px 0; border-bottom: 1px solid var(--line); } .ks-viec li b { color: var(--anh); font-size: 1.1rem; } .ks-viec li span { display: block; }
+.ks-pd + .ks-hoi { margin-top: 20px; } .ks .ks-kq h2 { margin-top: 0; padding-top: 0; } .ks-on button, .ks-viec li button { margin: 6px 6px 0 0; vertical-align: middle; }

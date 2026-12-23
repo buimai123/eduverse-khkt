@@ -16,6 +16,7 @@ Chưa đủ ba việc này thì chỉ dùng **dữ liệu mẫu**.
 1. Vào **D1 SQL database**, chọn **Create Database**, đặt tên `eduverse-truong`, chọn **Create**.
 2. Mở cơ sở dữ liệu, chọn **Console**.
 3. Mở tệp `db/migrations/0001_nen_2_1.sql` trên GitHub, chép toàn bộ, dán vào, chọn **Execute**.
+4. Làm như vậy với `db/migrations/0002_duyet_hoc_lieu.sql` (từ bản 2.2). Đang dùng bản 2.1 thì tải bản sao lưu trước, chạy tệp này, rồi mới triển khai bản 2.2.
 
 Tạo thêm một cơ sở dữ liệu `eduverse-thu` theo đúng cách trên để thử.
 
@@ -49,7 +50,7 @@ Dùng trình tạo mật khẩu của trình duyệt hoặc phần mềm quản 
 1. Mở địa chỉ trang, thêm `#/mo-may` ở cuối.
 2. Nhập `SETUP_CODE`, đặt mã quản trị, ví dụ `qt-truong`. Ghi lại mật khẩu dùng một lần.
 3. Đăng nhập, đặt mật khẩu mới, bật mã 6 số, cất mã dự phòng.
-4. Thêm giáo viên và phát thẻ. Giáo viên đăng nhập, tạo lớp, tạo mã, in thẻ, ghi nhận phiếu.
+4. Thêm giáo viên và phát thẻ. Với giáo viên KHTN được phân công duyệt câu hỏi, bấm **Giao duyệt KHTN**. Giáo viên đăng nhập, tạo lớp, tạo mã, in thẻ, ghi nhận phiếu.
 
 Kiểm tra nhanh: mở địa chỉ trang, thêm `/db/migrations/0001_nen_2_1.sql`. Phải **không** thấy nội dung tệp.
 

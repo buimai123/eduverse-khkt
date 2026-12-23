@@ -1,7 +1,7 @@
 /* Giả lập D1 bằng SQLite trong bộ nhớ, gọi thẳng mã máy chủ. Mọi dữ liệu ở đây là DỮ LIỆU MẪU. */
 import fs from 'node:fs'; import path from 'node:path'; import { DatabaseSync } from 'node:sqlite'; import { root } from './_load.mjs';
 import { xuLi } from '../server/duong-goi.js'; import { maTotp } from '../server/ma-hoa.js';
-export const LUOC_DO = fs.readFileSync(path.join(root, 'db/migrations/0001_nen_2_1.sql'), 'utf8');
+export const LUOC_DO = ['0001_nen_2_1', '0002_duyet_hoc_lieu'].map((f) => fs.readFileSync(path.join(root, 'db/migrations/' + f + '.sql'), 'utf8')).join('\n');
 export function d1(file = ':memory:') {
   const db = new DatabaseSync(file); db.exec(LUOC_DO);
   const chay = (sql, a, kieu) => { const p = db.prepare(sql); if (kieu === 'all') return { results: p.all(...a).map((x) => ({ ...x })) }; if (kieu === 'first') { const r = p.get(...a); return r ? { ...r } : null; } const r = p.run(...a); return { meta: { changes: Number(r.changes) } }; };

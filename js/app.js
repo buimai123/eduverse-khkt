@@ -1121,6 +1121,7 @@
     if ((OFF.rank && parts[0] === 'xep-hang') || (OFF.contest && parts[0] === 'cuoc-thi')) { try { window.history.replaceState(null, '', '#/'); } catch (e) { /* bỏ qua */ } parts.length = 0; }
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
+    if (window.ChuongTrinh.render(parts, { app: $app, nav: navHTML, toast: toast })) { setView('lessons', 'Bám chương trình | EduVerse'); return; }
     if (window.TaiKhoan.render(parts, { app: $app, nav: navHTML, toast: toast })) { setView('lessons', 'Tài khoản | EduVerse'); return; }
     if (/^(nhom|bai-nhom|hoc-lieu)$/.test(parts[0] || '')) { try { window.history.replaceState(null, '', '#/toi'); } catch (e) { /* bỏ qua */ } parts[0] = 'toi'; }
     if (parts[0] === 'thi-nghiem') { renderLabs(parts[1]); return; }

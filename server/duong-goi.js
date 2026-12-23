@@ -1,4 +1,4 @@
-/* Các đường gọi /api của EduVerse 2.1.
+/* Các đường gọi /api của EduVerse 2.2.
    Quy tắc: mọi đường gọi trừ ping, login, setup, restore đều kiểm tra phiên ở máy chủ; quyền xét theo cơ sở dữ liệu,
    không theo thứ trình duyệt gửi lên. Học sinh chỉ chạm được dữ liệu của mình; giáo viên chỉ lớp mình dạy;
    quản trị quản lí tài khoản, không xem được kết quả học. */
@@ -84,8 +84,8 @@ const ngayGiu = (v) => { const t = Number(v), now = Date.now(); if (!(t > now &&
 /* Xoá sạch một nhóm tài khoản ở MỌI bảng. Nhật kí giữ việc đã làm nhưng bỏ dấu vết người. */
 function xoaNguoi(env, ids) {
   const j = JSON.stringify(ids), co = '(SELECT value FROM json_each(?))';
-  return [...['ev_data', 'ev_ops', 'ev_consents', 'ev_sessions', 'ev_recovery', 'ev_requests', 'ev_class_teachers'].map((t) => q(env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)),
-    q(env, 'UPDATE ev_consents SET by_user = NULL WHERE by_user IN ' + co, j), q(env, 'UPDATE ev_audit SET actor = NULL WHERE actor IN ' + co, j), q(env, 'UPDATE ev_audit SET target = NULL WHERE target IN ' + co, j),
+  return [...['ev_data', 'ev_ops', 'ev_consents', 'ev_sessions', 'ev_recovery', 'ev_requests', 'ev_class_teachers', 'ev_reviewers'].map((t) => q(env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)),
+    q(env, 'UPDATE ev_reviews SET user_id = NULL WHERE user_id IN ' + co, j), q(env, 'UPDATE ev_consents SET by_user = NULL WHERE by_user IN ' + co, j), q(env, 'UPDATE ev_audit SET actor = NULL WHERE actor IN ' + co, j), q(env, 'UPDATE ev_audit SET target = NULL WHERE target IN ' + co, j),
     q(env, 'DELETE FROM ev_users WHERE id IN ' + co, j)];
 }
 
@@ -94,8 +94,10 @@ const BANG = {
   ev_classes: ['id', 'code', 'keep_until', 'created_at'],
   ev_users: ['id', 'username', 'role', 'label', 'class_id', 'stt', 'pw_kind', 'salt', 'pw_hash', 'pw_exp', 'totp', 'totp_on', 'totp_step', 'consent', 'off', 'created_at', 'last_login'],
   ev_recovery: ['user_id', 'hash'], ev_class_teachers: ['class_id', 'user_id'], ev_consents: ['id', 'user_id', 'version', 'status', 'at', 'by_user'],
+  ev_reviewers: ['user_id', 'mon'], ev_reviews: ['item', 'hash', 'status', 'note', 'user_id', 'at'],
   ev_requests: ['user_id', 'kind', 'at'], ev_audit: ['id', 'at', 'actor', 'action', 'class_id', 'target', 'note'], ev_ops: ['user_id', 'op', 'rev', 'at'], ev_data: ['user_id', 'key', 'value', 'rev', 'op', 'at']
 };
+const MON_DUYET = ['khtn'];
 const TEN_BANG = Object.keys(BANG), TRANG = (t) => (t === 'ev_data' ? 4 : 400);
 const duKhoa = (env) => String(env.PEPPER || '').length >= 32 && String(env.BACKUP_KEY || '').length >= 32 && env.PEPPER !== env.BACKUP_KEY;
 async function maMoMay(env, request, ma) {
@@ -107,7 +109,7 @@ async function maMoMay(env, request, ma) {
 export const routes = {
   async 'GET /ping'({ env }) {
     const r = await one(env, "SELECT count(*) AS n FROM ev_users WHERE role = 'qt'");
-    return json({ ok: true, ban: '2.1', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
+    return json({ ok: true, ban: '2.2', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
   },
 
   /* ----- Mở máy lần đầu ----- */
@@ -300,11 +302,25 @@ export const routes = {
     return json({ ok: true });
   },
 
+  /* ----- Duyệt câu hỏi: giáo viên nào cũng xem được, chỉ người được quản trị giao mới duyệt được ----- */
+  async 'GET /reviews'(ctx) {
+    const u = await vai(ctx, 'gv');
+    return json({ ok: true, duoc: (await all(ctx.env, 'SELECT mon FROM ev_reviewers WHERE user_id = ?', u.id)).map((x) => x.mon), ds: await all(ctx.env, "SELECT r.item AS cau, r.hash, r.status AS tt, r.note AS ly, r.at AS luc, COALESCE(u.label,'đã xoá') AS ai FROM ev_reviews r LEFT JOIN ev_users u ON u.id = r.user_id") });
+  },
+  async 'POST /review'(ctx) {
+    const u = await vai(ctx, 'gv'), b = await than(ctx.request), ly = String(b.ly || '').trim().slice(0, 500);
+    if (!(await one(ctx.env, 'SELECT 1 AS x FROM ev_reviewers WHERE user_id = ? AND mon = ?', u.id, String(b.mon || '')))) return loi(403, 'khong-quyen', 'Thầy cô chưa được giao duyệt môn này.');
+    if (!/^[A-Za-z0-9.-]{2,40}$/.test(b.cau || '') || !/^[a-f0-9]{16}$/.test(b.hash || '') || ['duyet', 'tra'].indexOf(b.trangThai) < 0) return loi(400, 'sai-dang', 'Yêu cầu duyệt không đúng dạng.');
+    if (b.trangThai === 'tra' && ly.length < 5) return loi(400, 'thieu-ly-do', 'Hãy ghi rõ cần sửa gì.');
+    await ctx.env.DB.batch([q(ctx.env, 'INSERT INTO ev_reviews (item, hash, status, note, user_id, at) VALUES (?,?,?,?,?,?) ON CONFLICT(item) DO UPDATE SET hash = excluded.hash, status = excluded.status, note = excluded.note, user_id = excluded.user_id, at = excluded.at', b.cau, b.hash, b.trangThai, ly, u.id, Date.now()), nhatKi(ctx.env, u.id, b.trangThai === 'duyet' ? 'duyet-cau' : 'tra-cau', { ghi: b.cau })]);
+    return json({ ok: true });
+  },
+
   /* ----- Quản trị: tài khoản giáo viên, sao lưu, nhật kí. Không có đường nào trả về kết quả học. ----- */
   async 'GET /admin'(ctx) {
     await vai(ctx, 'qt'); const s = await one(ctx.env, "SELECT v FROM ev_meta WHERE k = 'sao_luu'");
     return json({ ok: true, saoLuu: s ? Number(s.v) : null,
-      gv: (await all(ctx.env, "SELECT id, username AS ma, label AS goi, off AS khoa, totp_on AS haiLop, last_login AS vao FROM ev_users WHERE role = 'gv' ORDER BY username")),
+      gv: (await all(ctx.env, "SELECT id, username AS ma, label AS goi, off AS khoa, EXISTS (SELECT 1 FROM ev_reviewers r WHERE r.user_id = ev_users.id AND r.mon = 'khtn') AS duyet, totp_on AS haiLop, last_login AS vao FROM ev_users WHERE role = 'gv' ORDER BY username")),
       lop: await all(ctx.env, "SELECT c.id, c.code AS ma, c.keep_until AS giu, (SELECT count(*) FROM ev_users WHERE class_id = c.id) AS n, (SELECT count(*) FROM ev_requests r JOIN ev_users x ON x.id = r.user_id WHERE x.class_id = c.id) AS yeuCau, (SELECT t.user_id FROM ev_class_teachers t WHERE t.class_id = c.id LIMIT 1) AS gv FROM ev_classes c ORDER BY c.code") });
   },
   async 'POST /admin/teacher'(ctx) {
@@ -332,6 +348,13 @@ export const routes = {
     const u = await vai(ctx, 'qt'), b = await than(ctx.request), c = await one(ctx.env, 'SELECT id FROM ev_classes WHERE id = ?', Number(b.lop) | 0), t = await one(ctx.env, "SELECT id FROM ev_users WHERE id = ? AND role = 'gv' AND off = 0", Number(b.gv) | 0);
     if (!c || !t) return loi(404, 'khong-co', 'Không tìm thấy lớp hoặc giáo viên.');
     await ctx.env.DB.batch([q(ctx.env, 'DELETE FROM ev_class_teachers WHERE class_id = ?', c.id), q(ctx.env, 'INSERT INTO ev_class_teachers (class_id, user_id) VALUES (?,?)', c.id, t.id), nhatKi(ctx.env, u.id, 'chuyen-lop', { lop: c.id, ai: t.id })]);
+    return json({ ok: true });
+  },
+  /* Giao hoặc thôi giao việc duyệt câu hỏi một môn cho giáo viên. */
+  async 'POST /admin/reviewer'(ctx) {
+    const u = await vai(ctx, 'qt'), b = await than(ctx.request), t = await one(ctx.env, "SELECT id FROM ev_users WHERE id = ? AND role = 'gv'", Number(b.id) | 0);
+    if (!t) return loi(404, 'khong-co', 'Không có giáo viên này.'); if (MON_DUYET.indexOf(b.mon) < 0) return loi(400, 'sai-mon', 'Môn này chưa mở phần duyệt.');
+    await ctx.env.DB.batch([b.giao ? q(ctx.env, 'INSERT OR IGNORE INTO ev_reviewers (user_id, mon) VALUES (?,?)', t.id, b.mon) : q(ctx.env, 'DELETE FROM ev_reviewers WHERE user_id = ? AND mon = ?', t.id, b.mon), nhatKi(ctx.env, u.id, b.giao ? 'giao-duyet' : 'thoi-duyet', { ai: t.id, ghi: b.mon })]);
     return json({ ok: true });
   },
   async 'GET /admin/audit'(ctx) {
@@ -384,6 +407,7 @@ export async function xuLi(context) {
     return await fn({ request, env, url });
   } catch (e) {
     if (e instanceof Dung) return e.res;
+    if (/no such table: ev_review/i.test(String(e && e.message))) return loi(503, 'chua-nang-cap', 'Cơ sở dữ liệu chưa chạy đủ các tệp trong db/migrations. Báo quản trị.');
     const ma = randHex(4); console.error('EduVerse ' + ma, e && e.stack || e);      // chi tiết chỉ nằm trong nhật kí Cloudflare
     return loi(500, 'may-chu', 'Máy chủ gặp lỗi. Hãy thử lại; nếu còn lỗi, báo quản trị mã ' + ma + '.');
   }

@@ -108,3 +108,19 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Chờ nhà trường:** duyệt phiếu đồng ý, chọn hạn lưu, mở tài khoản Cloudflare.
 
 **Việc của nhóm học sinh:** thử đăng nhập bằng dữ liệu mẫu, tìm chỗ khó hiểu, ghi vào đây.
+
+## 23/12/2026 — Bản 2.2: học liệu chủ đề Điện KHTN 9
+
+**Người dùng quyết định**
+- Giao AI tự tìm văn bản chương trình và làm giai đoạn 2.
+
+**AI hỗ trợ (Claude)**
+- Tìm và đọc chương trình môn KHTN (Thông tư 32/2018/TT-BGDĐT), chép 11 yêu cầu cần đạt, trang 61–62.
+- Soạn 39 câu, gắn nhãn câu cũ, làm vòng hỏi lại bằng tiếng Việt và trang duyệt.
+
+**Kết quả thử**
+- `npm test`, `tests/e2e-giao-dien.mjs`, `tests/e2e-tai-khoan.mjs`: đạt hết.
+
+**Cần người thật**
+- Giáo viên KHTN đối chiếu 11 yêu cầu với bản chương trình của trường và duyệt câu hỏi.
+- Chưa thử với học sinh, chưa thử trên điện thoại thật, chưa thử trên Cloudflare thật.

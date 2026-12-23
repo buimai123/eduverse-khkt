@@ -40,6 +40,12 @@ await T.p.pdf({ path: ANH + '/the.pdf', format: 'A4' }); const lop = /lop\/(\d+)
 await go(T, 'lop/' + lop + '/dong-y'); await T.p.waitForSelector('.mc-luoi input'); ok('không đánh dấu sẵn', !(await T.p.$$eval('[data-mc-f=dong-y] input', (a) => a.some((x) => x.checked)))); for (let i = 0; i < 6; i++) await T.p.locator('.mc-luoi input').nth(i).check(); await gui(T, 'dong-y'); await T.p.waitForTimeout(200); ok('phải xác nhận giữ phiếu giấy', /xác nhận/.test(await T.p.innerText('.mc-loi'))); await T.p.check('[name=nhan]'); await chup(T, 'ghi-nhan'); await gui(T, 'dong-y'); await T.p.waitForSelector('.mc-ds'); await chup(T, 'lop');
 await go(T, 'phieu-dong-y'); await chup(T, 'phieu'); await T.p.pdf({ path: ANH + '/phieu.pdf', format: 'A4', margin: { top: '15mm', bottom: '15mm', left: '15mm', right: '15mm' } });
 
+/* Duyệt câu hỏi: chưa được giao thì chỉ xem; quản trị giao thì duyệt được, ghi người duyệt */
+await go(T, 'chuong-trinh/duyet/D06c'); await T.p.waitForSelector('.ct-cau'); ok('chưa được giao: chỉ xem', !(await T.p.$('[data-ct-f]')) && /chưa được giao/.test(await chu(T)));
+await go(Q, 'quan-tri'); await Q.p.waitForSelector('[data-mc-gvduyet]'); await Q.p.click('[data-mc-gvduyet]'); await Q.p.waitForSelector('[data-giao="0"]'); await chup(Q, 'giao-duyet');
+await T.p.reload(); await go(T, 'chuong-trinh/duyet/D06c'); await T.p.waitForSelector('[data-ct-f]'); await T.p.click('button[value=duyet]'); await T.p.waitForTimeout(500); await T.p.reload(); await go(T, 'chuong-trinh/duyet/D06c'); await T.p.waitForSelector('.ct-cau'); ok('duyệt lưu ở máy chủ kèm người duyệt', /Đã duyệt[\s\S]*Cô Mẫu/.test(await chu(T))); await chup(T, 'duyet-cau');
+ok('câu đã duyệt được nhận, câu khác thì không', await T.p.evaluate(() => window.ChuongTrinh.daDuyet('D06c') && !window.ChuongTrinh.daDuyet('D06b')));
+
 /* Học sinh: chưa có phiếu thì không vào; có phiếu thì vào, hai máy cùng học khi mất mạng */
 const A = await may(); await dangNhap(A, em[8].ma, em[8].mk); await A.p.waitForTimeout(500); ok('chưa có phiếu: không vào', /phiếu đồng ý/.test(await A.p.innerText('.mc-loi')));
 await dangNhap(A, em[0].ma, em[0].mk); await Promise.all([A.p.waitForNavigation({ waitUntil: 'load' }).catch(() => {}), datMk(A, 'cahoc2026')]); await A.p.waitForSelector('.gd-hero'); ok('chào bằng mã, không có tên', /9A2-01/.test(await chu(A)));

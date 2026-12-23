@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.2 — 23/12/2026
+
+- Chủ đề Điện KHTN 9 (Bài 11, 12, 13) bám 11 yêu cầu cần đạt, chép nguyên văn từ chương trình ban hành kèm Thông tư 32/2018/TT-BGDĐT, ghi số trang.
+- 39 câu hỏi mới. Mỗi câu gắn yêu cầu cần đạt, mức độ và hiểu sai của từng đáp án nhiễu. Tất cả là bản nháp, chờ giáo viên duyệt.
+- Luyện tập Bài 11: hỏi tiếng Anh trước, chưa đúng thì hỏi lại ý đó bằng tiếng Việt. Vướng tiếng Anh không mất điểm môn học. Có nút Làm bộ câu khác.
+- Trang Bám chương trình cho giáo viên: xem từng câu, Duyệt hoặc Cần sửa kèm lí do; hiểu sai hay gặp và hoạt động sửa 5 phút.
+- Máy chủ: quản trị giao giáo viên duyệt câu hỏi (tệp `0002_duyet_hoc_lieu.sql`).
+- Sửa 6 câu cũ thiếu dữ kiện; 3 câu chuyển sang Mở rộng. Chi tiết: `docs/RA_SOAT_KHTN9_DIEN.md`.
+
 ## 2.1 — 23/12/2026
 
 - Tài khoản bằng mã lớp (ví dụ 9A2-07), không thu họ tên; thẻ đăng nhập dùng một lần; giáo viên và quản trị có thêm mã 6 số.

@@ -13,7 +13,7 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   await p.goto(B); await p.waitForSelector('.gd-hero');
   const go = async (r) => { errs = []; await p.evaluate((x) => { location.hash = '#/' + x; }, r); await p.waitForTimeout(110); };
   const over = () => p.evaluate(() => { const W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > W + 1) { const e = [...document.querySelectorAll('main *')].filter((x) => x.getBoundingClientRect().right > W + 1).pop(); return 'tràn ' + (document.documentElement.scrollWidth - W) + 'px: ' + (e ? e.tagName + '.' + (e.className.baseVal ?? e.className) : ''); } return ''; });
-  const routes = await p.evaluate(() => { const o = ['', 'thi-nghiem', 'toi', 'giao-tiep', 'giao-tiep/em/chao', 'giao-tiep/em/hoi-gv/cau/1', 'giao-tiep/thay', 'giao-tiep/thay/khen-ngoi', 'giao-tiep/thay/pl-nv', 'giao-tiep/thay/chao/cau/2', 'giao-tiep/thay/mo-sach/the', 'so-tu', 'tu-vung-toan', 'nguon-hoc-lieu', 'tai-khoan', 'nhom', 'hoc-lieu'];
+  const routes = await p.evaluate(() => { const o = ['', 'thi-nghiem', 'toi', 'giao-tiep', 'giao-tiep/em/chao', 'giao-tiep/em/hoi-gv/cau/1', 'giao-tiep/thay', 'giao-tiep/thay/khen-ngoi', 'giao-tiep/thay/pl-nv', 'giao-tiep/thay/chao/cau/2', 'giao-tiep/thay/mo-sach/the', 'so-tu', 'tu-vung-toan', 'nguon-hoc-lieu', 'tai-khoan', 'nhom', 'hoc-lieu', 'chuong-trinh'];
     window.Gd.labs().forEach((x) => o.push('thi-nghiem/' + x.id));
     window.TEXTBOOK.grades.filter((g) => g.available && g.slug !== 'nv-9').forEach((g) => { o.push(g.slug, g.slug + '/luyen-tap'); g.topics.forEach((t) => t.lessons.forEach((l) => { const c = window.TEXTBOOK.lessons[l.content]; if (!c) return; const r = g.slug + '/' + l.slug; o.push(r + '/luyen-tap', r + '/thi-nghiem', r + '/the-nho', r + '/giao-vien'); if (window.KemSach.has(l.content)) { o.push(r, r + '/tu-va-cau', r + '/phieu', r + '/day'); [[1, 5], [2, 6]].forEach((m) => { for (let i = 1; i <= m[1]; i++) o.push(r + '/day/' + m[0] + '/' + i); }); } c.pages.forEach((q) => o.push(r + '/' + q.number)); })); }); return o; });
   for (const r of routes) {
@@ -36,8 +36,18 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   await go('khtn-9/bai-11/thi-nghiem'); ok(w + ' phải dự đoán trước khi đo', !(await p.$('[data-ks-u]')));
   await p.click('[data-ks-doan="1"]'); for (const u of [3, 6, 12]) await p.click(`[data-ks-u="${u}"]`); ok(w + ' đọc ampe kế ở 12 V', /I = 2 A/.test(await p.innerText('.ks-do__m')));
   await p.click('[data-ks-giai="0"]'); ok(w + ' kết luận tiếng Anh', /We observed that/.test(await p.innerText('.ks-kl')) && /khác/.test(await p.innerText('.ks-buoc')));
-  errs = []; await go('khtn-9/bai-11/luyen-tap'); for (let i = 0; i < 8; i++) { const d = await p.evaluate((n) => { const q = window.KEM['khtn9-bai11'].cauHoi[n]; return q.mon === 'anh' ? (q.dung + 1) % 3 : q.dung; }, i); await p.click(`[data-ks-tl="${d}"]`); await p.click('[data-ks-sau]'); }
-  ok(w + ' hai điểm tính riêng', /5\/5[\s\S]*0\/3/.test(await p.innerText('.ks-kq')) && !errs.length, errs[0]);
+  /* Luyện tập: hỏi tiếng Anh trước; sai thì hỏi lại tiếng Việt, chưa lộ đáp án; đúng lần hai vẫn đủ điểm môn học */
+  errs = []; await go('khtn-9/bai-11/luyen-tap');
+  const cau = (i) => p.evaluate((n) => { const q = window.KEM['khtn9-bai11'].cauHoi[n]; return { mon: q.mon, dung: q.dung, sai: (q.dung + 1) % 3, vi: q.vi }; }, i);
+  for (let i = 0; i < 8; i++) { const q = await cau(i);
+    if (i === 0) { const t = await p.innerText('main'); ok(w + ' hỏi tiếng Anh trước', !t.includes(q.vi)); const v1 = await p.$$eval('[data-ks-tl]', (x) => x.map((e) => e.dataset.ksTl).join());
+      await p.click(`[data-ks-tl="${q.sai}"]`); ok(w + ' sai thì hỏi lại tiếng Việt, chưa lộ đáp án', (await p.innerText('main')).includes(q.vi) && !(await p.$('.is-dung')) && !(await p.$('[data-ks-sau]'))); ok(w + ' đáp án đổi chỗ', v1 !== await p.$$eval('[data-ks-tl2]', (x) => x.map((e) => e.dataset.ksTl2).join())); { const o = await over(); ok(w + ' hỏi lại không tràn', !o, o); } await p.click(`[data-ks-tl2="${q.dung}"]`); ok(w + ' đúng lần hai', /nắm được bài/.test(await p.innerText('.ks-pd'))); }
+    else if (i === 2) { await p.click('[data-ks-mo]'); await p.click(`[data-ks-tl2="${q.sai}"]`); ok(w + ' vẫn sai thì chỉ chỗ xem lại', !!(await p.$('.ks-pd a[href*="#page="]')) && !!(await p.$('.is-dung'))); }
+    else await p.click(`[data-ks-tl="${q.mon === 'anh' ? q.sai : q.dung}"]`);
+    await p.click('[data-ks-sau]'); }
+  { const t = await p.innerText('main'); ok(w + ' hai điểm tính riêng', /4\/5[\s\S]*0\/3/.test(t) && !errs.length, errs[0]); ok(w + ' học sinh không thấy nhãn suy đoán', !/chưa hiểu bài|vướng tiếng Anh thôi|hiểu sai/i.test(t)); const o = await over(); ok(w + ' trang kết quả', !o, o); }
+  for (let v = 0; v < 4; v++) { await p.click('[data-ks-khac]'); for (let i = 0; i < 8; i++) { ok(w + ' bộ khác: không lọt kí hiệu', !/\$|\\[a-z]/i.test(await p.innerText('main'))); await (await p.$('[data-ks-tl]')).click(); if (await p.$('[data-ks-tl2]')) await (await p.$('[data-ks-tl2]')).click(); const o = await over(); ok(w + ' bộ khác', !o, o); await p.click('[data-ks-sau]'); } }
+  ok(w + ' bộ khác chạy hết', !errs.length && !!(await p.$('.ks-kq')), errs[0]);
   await go('khtn-9'); ok(w + ' đánh dấu đã xong', !!(await p.$('.gd-les.is-done a[href="#/khtn-9/bai-11"]')));
   await go('khtn-9/bai-11/tu-va-cau'); await p.click('[data-ks-viet="it"]'); ok(w + ' ít tiếng Việt: nghĩa ẩn', !(await p.$$eval('.ks-tu .ks-vi', (x) => x.some((e) => e.checkVisibility())))); await p.click('.ks-tu [data-ks-nghia]'); ok(w + ' bấm thì hiện nghĩa', await p.$eval('.ks-tu .ks-vi', (e) => e.checkVisibility()));
   await go('khtn-9/bai-11/day/2/1'); await p.keyboard.press('PageDown'); await p.waitForTimeout(150); ok(w + ' bút trình chiếu chuyển bước', /day\/2\/2$/.test(p.url()));
@@ -45,7 +55,13 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   await go('khtn-9/bai-11/53'); ok(w + ' tóm tắt cũ có nhãn', /chưa đối chiếu/i.test(await p.innerText('.ks-cu')));
   /* Trang giáo viên và bài luyện nhanh */
   await p.evaluate(() => localStorage.setItem('sgk.role', 'teacher')); await p.reload(); await go('khtn-9/bai-11/giao-vien'); await p.waitForTimeout(400); { const o = await over(); ok(w + ' trang giáo viên', !o && !!(await p.$('.tcard')), o); }
-  await p.evaluate(() => localStorage.setItem('sgk.role', 'student')); await p.reload(); await go('khtn-9/bai-11/hoc-nhanh'); await p.waitForTimeout(300); ok(w + ' luyện nhanh không còn tim', !!(await p.$('.duo')) && !(await p.$('.duo__hearts')));
+  /* Bám chương trình: mọi yêu cầu, mọi câu mở được; ý kiến trên máy không gọi là "Đã duyệt" */
+  for (const r of await p.evaluate(() => ['chuong-trinh', ...window.YCCD['khtn9-dien'].ds.map((y) => 'chuong-trinh/' + y.ma), ...window.ChuongTrinh.ds().map((q) => 'chuong-trinh/duyet/' + q.id)])) { await go(r); const o = await over(), t = await p.innerText('main'); ok(w + ' ' + r, !o && !errs.length && t.length > 80 && !/\$|undefined/.test(t), o || errs[0]); }
+  await go('chuong-trinh'); await p.click('text=Xem câu tiếp theo'); await p.click('button[value="tra"]'); ok(w + ' trả lại phải ghi lí do', /ghi rõ/.test(await p.innerText('.mc-loi')));
+  await p.fill('textarea', 'Cần thêm đơn vị'); await p.click('button[value="tra"]'); await p.waitForTimeout(150); await p.click('button[value="duyet"]'); await p.waitForTimeout(150); await go('chuong-trinh');
+  { const t = await p.innerText('main'); ok(w + ' đếm ý kiến trên máy', /1\/\d+ câu đã đánh dấu đạt, 1 câu cần sửa/.test(t.replace(/\s+/g, ' ')) && !/câu đã duyệt/.test(t)); }
+  await go('khtn-9/bai-11/day'); ok(w + ' trang dạy có hiểu sai hay gặp', (await p.$$('.ct-sua')).length === 3);
+  await p.evaluate(() => localStorage.setItem('sgk.role', 'student')); await p.reload(); await go('chuong-trinh'); ok(w + ' học sinh không vào trang duyệt', /dành cho giáo viên/.test(await p.innerText('main'))); await go('khtn-9/bai-11/hoc-nhanh'); await p.waitForTimeout(300); ok(w + ' luyện nhanh không còn tim', !!(await p.$('.duo')) && !(await p.$('.duo__hearts')));
   await go('khtn-9/bai-11/luyen-tap'); ok(w + ' rời luyện nhanh thì hộp đóng', !(await p.$('.duo')));
   await p.close();
 }
