@@ -14,6 +14,7 @@ test('Hay dùng, cứu nguy, câu đáp, từ tìm đều trỏ tới câu có t
 });
 test('Không câu nào lặp trong phần thầy cô; không câu cũ nào bị rơi', () => {
   const k = T.thay.g.flatMap((g) => g.items.flatMap((x) => x.keys)); assert.equal(new Set(k).size, k.length); assert.equal(k.length, w.Phrases.total());
+  [...T.em.g, ...T.thay.g].forEach((g) => { assert.ok(g.items.length >= 20, g.id + ' ' + g.items.length); const n = g.items.map((x) => x.en.toLowerCase()); assert.equal(new Set(n).size, n.length, g.id); });
   assert.equal(T.em.g[0].items[7].keys[0], 'em.chao.7'); assert.equal(T.em.g[0].items[7].en, 'See you tomorrow, teacher.');
 });
 test('Tìm bằng tiếng Việt, có dấu hoặc không', () => {

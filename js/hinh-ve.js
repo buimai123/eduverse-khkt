@@ -6,7 +6,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const CANH = ['linhvat', 'chao', 'trat-tu', 'mo-sach', 'nhom', 'hoi', 'khen-ngoi', 'mon-hoc', 've', 'em-chao', 'xin-phep', 'hoi-gv', 'tra-loi', 'em-nhom', 'tin', 'toan', 'khtn', 'cam-on', 'suc-khoe', 'ra-choi', 'chuc-mung', 'co-gang'];
+  const CANH = ['linhvat', 'chao', 'trat-tu', 'mo-sach', 'nhom', 'hoi', 'khen-ngoi', 'gv-toan', 'gv-khtn', 'gv-tin', 've', 'em-chao', 'xin-phep', 'hoi-gv', 'tra-loi', 'em-nhom', 'tin', 'toan', 'khtn', 'cam-on', 'suc-khoe', 'ra-choi', 'chuc-mung', 'co-gang'];
   const MON = ['dien', 'tu', 'quang', 'nangluong', 'hoa', 'phantu', 'trai', 'sinh', 'toan', 'tin'];
   const img = (t, cls, n) => '<img class="' + cls + '" src="img/hinh/' + t + '.webp" alt="" width="' + n + '" height="' + n + '" decoding="async" draggable="false">';
   window.HinhVe = {

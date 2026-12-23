@@ -132,7 +132,13 @@
       ['Your homework is...', 'Bài tập về nhà là...'],
       ['See you next time.', 'Hẹn gặp lại các em.'],
       ['Goodbye, class!', 'Chào cả lớp!'],
-      ['Have a nice day!', 'Chúc các em một ngày vui!']
+      ['Have a nice day!', 'Chúc các em một ngày vui!'],
+      ['What did we learn today?', 'Hôm nay chúng ta đã học gì?'],
+      ['Write down your homework, please.', 'Các em ghi bài tập về nhà nhé.'],
+      ['Hand in your worksheets, please.', 'Các em nộp phiếu bài tập nhé.'],
+      ['Put your books in your bag.', 'Các em cất sách vào cặp.'],
+      ['Please tidy up the classroom.', 'Các em dọn lớp gọn gàng nhé.'],
+      ['You worked very hard today.', 'Hôm nay các em học rất chăm.']
     ] }
 ,
     { id: 'pl-mo', vi: 'Phụ lục · Mở đầu bài học (Opening the Lesson)', items: [
@@ -244,6 +250,67 @@
       ['Before next lesson, I\'d like you to think about...', 'Trước buổi học tới, thầy/cô muốn các em suy nghĩ về...', 'B2'],
       ['Next lesson, we\'ll continue with...', 'Buổi học sau chúng ta sẽ tiếp tục với...', 'B2'],
       ['Thank you for your participation today.', 'Cảm ơn các em đã tham gia tích cực trong buổi học hôm nay.', 'B2']
+    ] },
+    { id: 'gv-toan', vi: 'Giờ Toán', items: [
+      ['What is the first step?', 'Bước đầu tiên là gì?'],
+      ['Write the formula.', 'Các em viết công thức.'],
+      ['Use your calculator.', 'Các em dùng máy tính cầm tay.'],
+      ['How do we calculate it?', 'Ta tính nó thế nào?'],
+      ['Which operation should we do first?', 'Ta làm phép tính nào trước?'],
+      ['Read the equation aloud.', 'Em đọc to phương trình.'],
+      ['Simplify the expression.', 'Rút gọn biểu thức.'],
+      ['Compare the two numbers.', 'So sánh hai số.'],
+      ['Arrange the numbers in order.', 'Sắp xếp các số theo thứ tự.'],
+      ['Draw a triangle.', 'Các em vẽ một tam giác.'],
+      ['Measure the angle.', 'Các em đo góc.'],
+      ['Check both sides of the equation.', 'Kiểm tra hai vế của phương trình.'],
+      ['Round the answer to two decimal places.', 'Làm tròn đáp án đến hai chữ số thập phân.'],
+      ['Can you prove it?', 'Em chứng minh được không?'],
+      ['How do you know your answer is correct?', 'Làm sao em biết đáp án đúng?']
+    ] },
+    { id: 'gv-khtn', vi: 'Giờ Khoa học tự nhiên', items: [
+      ['Put on your safety goggles.', 'Các em đeo kính bảo hộ.'],
+      ['Do not touch the chemicals.', 'Không chạm tay vào hoá chất.'],
+      ['Do not taste anything.', 'Không nếm bất cứ thứ gì.'],
+      ['Do not point the test tube at anyone.', 'Không hướng miệng ống nghiệm vào người khác.'],
+      ['Be careful with the glass.', 'Cẩn thận với đồ thuỷ tinh.'],
+      ['What do you think will happen?', 'Các em nghĩ điều gì sẽ xảy ra?'],
+      ['Observe carefully.', 'Các em quan sát kỹ.'],
+      ['What did you see?', 'Các em đã thấy gì?'],
+      ['Write down your results.', 'Các em ghi lại kết quả.'],
+      ['Read the thermometer.', 'Các em đọc nhiệt kế.'],
+      ['Measure the temperature.', 'Các em đo nhiệt độ.'],
+      ['Heat the test tube gently.', 'Đun nhẹ ống nghiệm.'],
+      ['Connect the ammeter in series.', 'Mắc ampe kế nối tiếp.'],
+      ['Close the switch.', 'Đóng công tắc.'],
+      ['What materials did you use?', 'Các em đã dùng những dụng cụ nào?'],
+      ['How did you measure it?', 'Các em đã đo bằng cách nào?'],
+      ['Why did that happen?', 'Vì sao điều đó xảy ra?'],
+      ['What does this graph show?', 'Đồ thị này cho biết điều gì?'],
+      ['Compare your results with another group.', 'So sánh kết quả với nhóm khác.'],
+      ['Turn off the burner.', 'Tắt đèn đun.'],
+      ['Wash your hands, please.', 'Các em rửa tay nhé.']
+    ] },
+    { id: 'gv-tin', vi: 'Giờ Tin học', items: [
+      ['Turn on your computer.', 'Các em bật máy tính.'],
+      ['Look at the screen.', 'Các em nhìn lên màn hình.'],
+      ['Open the browser.', 'Các em mở trình duyệt.'],
+      ['Open the file.', 'Các em mở tệp.'],
+      ['Create a new folder.', 'Các em tạo thư mục mới.'],
+      ['Rename your file.', 'Các em đổi tên tệp.'],
+      ['Type your name here.', 'Các em gõ tên vào đây.'],
+      ['Click the left mouse button.', 'Nhấn nút trái chuột.'],
+      ['Double-click the icon.', 'Nháy đúp vào biểu tượng.'],
+      ['Copy and paste the text.', 'Sao chép và dán văn bản.'],
+      ['Save your work, please.', 'Các em lưu bài nhé.'],
+      ['Run your program.', 'Các em chạy chương trình.'],
+      ['Find the error in the code.', 'Tìm lỗi trong đoạn mã.'],
+      ['Check your code again.', 'Kiểm tra lại đoạn mã.'],
+      ['Do not click strange links.', 'Không bấm vào đường dẫn lạ.'],
+      ['Do not share your password.', 'Không chia sẻ mật khẩu.'],
+      ['Choose a strong password.', 'Chọn mật khẩu mạnh.'],
+      ['Log out before you leave.', 'Đăng xuất trước khi rời đi.'],
+      ['Shut down your computer.', 'Các em tắt máy tính.']
     ] }
   ];
 

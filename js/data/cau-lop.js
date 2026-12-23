@@ -2,12 +2,13 @@
    CÂU NÓI TRONG LỚP: cách sắp xếp và gợi ý đọc (dùng cho mục Luyện nói)
    Câu của thầy cô nằm ở js/phrases.js, câu của học sinh ở js/talk.js.
    Nguồn câu: Phụ lục Common Classroom English và bộ câu "Halo Class" do giáo
-   viên hướng dẫn cung cấp. Cách đọc và câu đáp: bản nháp, chờ giáo viên
+   viên hướng dẫn cung cấp; câu theo môn soạn thêm dựa trên tài liệu tập huấn Hoá học,
+   Toán, Tin học của nhà trường. Cách đọc và câu đáp: bản nháp, chờ giáo viên
    Tiếng Anh duyệt.
    ========================================================================== */
 (function () {
   'use strict';
-  /* 8 lúc trong một tiết: mã, tên, biểu tượng, sắc màu, nhóm câu lấy vào, 6 câu dùng ngay */
+  /* Các hoạt động trong một tiết: mã, tên, biểu tượng, sắc màu, nhóm câu lấy vào, 6 câu cơ bản, câu lấy thêm từ nhóm khác */
   const LUC = [
     ['chao', 'Vào lớp', '👋', 205, ['mo-dau', 'pl-mo'], ['Good morning, class!', 'Sit down, please.', 'How are you today?', 'Who\'s absent today?', 'Are you ready?', 'Let\'s start our lesson.']],
     ['trat-tu', 'Trật tự', '🤫', 265, ['quan-lop', 'pl-ql'], ['Be quiet, please.', 'Listen carefully.', 'Look at the board.', 'Eyes on me, please.', 'Hands down.', 'Please pay attention.']],
@@ -15,9 +16,13 @@
     ['nhom', 'Làm nhóm', '👥', 170, ['hoat-dong', 'pl-td'], ['Work in pairs.', 'Work in groups of four.', 'Check with your partner.', 'You have five minutes.', 'Do you need any help?', 'Time\'s up!']],
     ['hoi', 'Hỏi và đáp', '❓', 350, ['hoi-dap', 'pl-kt', 'pl-tl'], ['Any questions?', 'Do you understand?', 'Who can answer?', 'Raise your hand, please.', 'Come to the board, please.', 'Explain your answer.']],
     ['khen-ngoi', 'Khen, động viên', '👏', 48, ['khen', 'pl-nx', 'pl-kk'], ['Good job!', 'Well done!', 'That\'s correct.', 'Great idea!', 'Try again.', 'Don\'t worry.']],
-    ['mon-hoc', 'Toán, KHTN, Tin', '📐', 225, ['may-tinh'], ['Look at the example.', 'What\'s the answer?', 'Show me your work.', 'Draw a line.', 'Let\'s count together.', 'Check your answer.']],
+    ['gv-toan', 'Giờ Toán', '📐', 350, ['gv-toan'], ['Look at the example.', 'What is the first step?', 'Write the formula.', 'What\'s the answer?', 'Show me your work.', 'Use your calculator.'], ['Check your answer.', 'Draw a line.', 'Let\'s count together.', 'Let\'s solve this equation step by step.', 'Substitute the value of x into the formula.', 'Draw the graph on the coordinate plane.']],
+    ['gv-khtn', 'Giờ Khoa học tự nhiên', '🔬', 170, ['gv-khtn'], ['Put on your safety goggles.', 'Do not touch the chemicals.', 'What do you think will happen?', 'Observe carefully.', 'What did you see?', 'Write down your results.']],
+    ['gv-tin', 'Giờ Tin học', '💻', 225, ['gv-tin', 'may-tinh'], ['Turn on your computer.', 'Look at the screen.', 'Open the file.', 'Type your name here.', 'Save your work, please.', 'Shut down your computer.']],
     ['ve', 'Giao bài, kết thúc', '🏠', 130, ['ket-thuc', 'pl-kt2'], ['That\'s all for today.', 'Your homework is...', 'Don\'t forget your homework.', 'Thank you, everyone.', 'See you next time.', 'Goodbye, class!']]
   ];
+  /* Câu gần trùng → câu giữ lại */
+  const GOP = { 'Who is absent today?': 'Who\'s absent today?', 'Quiet, please.': 'Be quiet, please.', 'Please be quiet.': 'Be quiet, please.', 'Time is up!': 'Time\'s up!', 'Time is up.': 'Time\'s up!', 'Do you have any questions?': 'Any questions?', 'Listen and repeat after me.': 'Repeat after me.' };
   const HAY = ['Good morning, class!', 'Be quiet, please.', 'Open your books to page 10.', 'Work in pairs.', 'Good job!'];
   const CUU = ['I don\'t understand.', 'Can you say it again, please?', 'How do you say this in English?', 'Can you help me, please?'];
   /* Từ tìm thêm, không dấu: người dùng gõ gì thì ra câu nào */
@@ -48,6 +53,7 @@
   'raise rây-z|read ri-đ|ready re-đi|reasoning ri-zần-ning|record ri-co-đ|remember ri-mem-bờ|repeat ri-pi-t|respect ri-x-péc-t|responding ri-x-pon-đing|restroom re-x-t-rum|result ri-zâu-t|review ri-viu|reviewing ri-viu-ing|right rai-t|safety xây-ph-ti|save xây-v|say xây|school x-cu-l|seat xi-t|seats xi-t-x|see xi|send xen-đ|shall seo|share se|should sút-đ|show sâu|sick xích|sign xai-n|silently xai-lần-t-li|sit xít|slowly x-lâu-li|small x-mo-l|so xâu|solution xờ-lu-sần|solve xo-v|some xâm|something xâm-thing|sorry xo-ri|speak x-pi-k|spell x-peo|spreadsheet x-prét-đ-si-t|stand x-ten-đ|start x-ta-t|started x-ta-tịt-đ|step x-tép|steps x-tép-x|stop x-tóp|substitute xâp-x-ti-tiu-t|sure sua|swap x-wóp|' +
   'take tây-k|task ta-x-k|tasks ta-x-k-x|teacher ti-chờ|tell teo|ten ten|text téc-x-t|textbook téc-x-t-búc|than đen|thank thanh-k|that đét|that\'s đét-x|the đờ|them đem|there đe|think thinh-k|this đi-x|through thru|time tai-m|time\'s tai-m-z|tired tai-ờ-đ|to tu|today tu-đây|today\'s tu-đây-z|together tu-ghe-đờ|tomorrow tu-mo-râu|topic to-píc|track trách-k|try trai|trying trai-ing|turn tơ-n|two tu|type tai-p|underline ân-đờ-lai-n|underlined ân-đờ-lai-n-đ|understand ân-đờ-x-ten-đ|understands ân-đờ-x-ten-đ-z|up âp|us â-x|use iu-z|value ve-liu|very ve-ri|walk wo-k|wants won-t-x|warm-up wo-m-âp|was wo-z|water wo-tờ|way wây|we uy|we\'ll uy-l|wear we|website wép-xai-t|welcome weo-cầm|well weo|what wót|what\'s wót-x|when wen|which wích-ch|who hu|who\'s hu-z|whose hu-z|why wai|will wiu|window win-đâu|with wi-đ|won\'t wâu-n-t|word wớt-đ|words wớt-đ-z|work wớc|working wớc-king|worksheet wớc-si-t|worry wâ-ri|would wút-đ|write rai-t|writing rai-ting|x éc-x|year yia|yes ie-x|yesterday ie-x-tờ-đây|you iu|you\'re io|your io')
     .split('|').forEach((r) => { const i = r.indexOf(' '); DOC[r.slice(0, i)] = r.slice(i + 1); });
+  ("ammeter ém-mi-tờ|angle eng-gồ|angles eng-gồ-z|anything e-ni-thing|arrange ờ-rây-n-j|bag bég|better be-tờ|black bléc|boil boi-l|both bâu-th|broken brâu-cần|browser brao-zờ|bubbles bâ-bồ-z|burner bơ-nờ|calculate keo-kiu-lây-t|calculator keo-kiu-lây-tờ|can't ken-t|checked chéc-t|chemicals ke-mi-cồ-z|choose chu-z|classroom cla-x-rum|cleaned cli-n-đ|cold câu-l-đ|colour câ-lờ|connect cờ-néc-t|copy co-pi|create cri-ây-t|decimal đe-xi-mồ|did đít-đ|didn't đi-đần-t|door đo|double-click đâ-bồ-clíc|drew đru|drop đróp|equal i-kwồ|equals i-kwồ-z|excited ịch-xai-tịt-đ|explaining ịch-x-plên-ning|expression ịch-x-pre-sần|favourite phây-vờ-rịt|find phai-n-đ|first phớt-x-t|folder phâu-đờ|football phút-bo-l|found phao-n-đ|friend phren-đ|fun phân|gently j-en-t-li|glass gla-x|happened he-pần-đ|hard ha-đ|hear hia|heat hi-t|heated hi-tịt-đ|hello hờ-lâu|hungry hâng-gri|hurt hớt|icon ai-con|insert in-xớt|join j-oi-n|kind kai-n-đ|later lây-tờ|library lai-brờ-ri|links linh-k-x|log lóg|lot lót|luck lấc|lunch lân-ch|materials mờ-tia-ri-ồ-z|measure me-giờ|meet mi-t|minh minh|mouse mao-x|name nêm|nervous nơ-vợt-x|noise noi-z|notes nâu-t-x|numbers nâm-bờ-z|observe ợp-zơ-v|observed ợp-zơ-v-đ|off óp-ph|operation o-pờ-rây-sần|order o-đờ|password pa-x-wớt-đ|paste pây-x-t|phone phâu-n|photo phâu-tâu|places p-lây-xịt-z|point poi-n-t|predict pri-đíc-t|print prin-t|pronounce prờ-nao-n-x|proud prao-đ|prove pru-v|rename ri-nêm|rest re-x-t|results ri-zâu-t-x|round rao-n-đ|run rân|same xêm|saved xây-v-đ|science xai-ần-x|screen x-cri-n|search xớt-ch|series xia-ri-z|shows sâu-z|shut sớt|sides xai-đ-z|simplify xim-p-li-phai|stomachache x-tâ-mợc-cây-k|strange x-trên-j|strong x-trong|student x-tiu-đần-t|subject xấp-j-ịch-t|switch x-wích-ch|table tây-bồ|taste tây-x-t|teachers' ti-chờ-z|team ti-m|temperature tem-prờ-chờ|test te-x-t|thanks thanh-k-x|then đen|therefore đe-pho|thermometer thờ-mo-mi-tờ|thirsty thơ-x-ti|tidy tai-đi|too tu|toothache tu-th-ây-k|touch tấch-ch|triangle trai-eng-gồ|tube tiu-b|used iu-z-đ|vietnamese việt-nờ-mi-z|wait wây-t|waiting wây-ting|want won-t|wash wo-s|weekend uy-k-en-đ|where we|women's uy-min-z|worked wớc-t|worksheets wớc-si-t-x|worried wâ-rịt-đ|share se").split('|').forEach((r) => { const i = r.indexOf(' '); DOC[r.slice(0, i)] = r.slice(i + 1); });
   DOC['10'] = 'ten'; DOC.ask = 'a-x-k'; DOC.course = 'co-x'; DOC.b2 = 'bi tu'; DOC.play = 'plây'; DOC.finish = 'phi-ni-s';
   /* Trả '' khi có từ chưa có cách đọc, để không hiện nửa câu. */
   function doc(en) {
@@ -55,5 +61,5 @@
     const s = String(en).toLowerCase().replace(/’/g, '\'').replace(/\//g, ' / ').replace(/[a-z0-9][a-z0-9'-]*/g, (w) => { if (!DOC[w]) { ok = false; return w; } return DOC[w]; });
     return ok ? s.replace(/["“”]/g, '').trim() : '';
   }
-  window.CauLop = { luc: LUC, hay: HAY, cuu: CUU, tim: TIM, dap: DAP, doc: doc, chua: (en) => (String(en).toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter((w) => !DOC[w]) };
+  window.CauLop = { luc: LUC, gop: GOP, hay: HAY, cuu: CUU, tim: TIM, dap: DAP, doc: doc, chua: (en) => (String(en).toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter((w) => !DOC[w]) };
 })();

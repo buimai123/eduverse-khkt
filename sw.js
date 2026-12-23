@@ -1,10 +1,10 @@
 /* EduVerse service worker: mạng trước, mất mạng thì dùng bản đã lưu.
    Không lưu /api và không bao giờ giữ bản cũ khi có mạng, nên không gây lỗi trang trắng. */
-const CACHE = 'eduverse-v3';
+const CACHE = 'eduverse-v4';
 /* Lưu sẵn trang chính, kiểu dáng và mã ngay lần mở đầu, để bài đã mở vẫn dùng được khi mất mạng.
    Địa chỉ tính theo thư mục đặt app (chạy được cả ở gốc tên miền lẫn thư mục con của GitHub Pages). */
 /* Hình minh hoạ: lưu thêm sau, thiếu hình nào cũng không làm hỏng phần chính. */
-const HINH = 'linhvat chao trat-tu mo-sach nhom hoi khen-ngoi mon-hoc ve em-chao xin-phep hoi-gv tra-loi em-nhom tin toan khtn cam-on suc-khoe ra-choi chuc-mung co-gang d-dien d-tu d-quang d-nangluong d-hoa d-phantu d-trai d-sinh d-toan d-tin'.split(' ').map((x) => 'img/hinh/' + x + '.webp');
+const HINH = 'linhvat chao trat-tu mo-sach nhom hoi khen-ngoi gv-toan gv-khtn gv-tin ve em-chao xin-phep hoi-gv tra-loi em-nhom tin toan khtn cam-on suc-khoe ra-choi chuc-mung co-gang d-dien d-tu d-quang d-nangluong d-hoa d-phantu d-trai d-sinh d-toan d-tin'.split(' ').map((x) => 'img/hinh/' + x + '.webp');
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(fetch('./', { cache: 'no-cache' }).then((r) => r.text().then((t) => {

@@ -84,3 +84,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Giáo viên hướng dẫn quyết định:** đổi nhãn thành Học sinh, Giáo viên; linh vật theo phong cách 3D trong ảnh tham khảo.
 
 **AI hỗ trợ (Claude):** dựng cá heo 3D đội nón lá, quàng khăn đỏ (học sinh) và đeo kính, thắt nơ (giáo viên), 22 cảnh và 10 dụng cụ; thay bộ hình phẳng vẽ trước đó; chuẩn hoá cách gọi trong mục Luyện nói.
+
+## 23/12/2026 — Thêm mẫu câu, nút 3D, linh vật cam trắng (nhánh hinh-ve)
+
+**Giáo viên hướng dẫn quyết định:** mỗi nhóm khoảng 20 câu; nút 3D; linh vật màu cam pha trắng, đáng yêu hơn.
+
+**AI hỗ trợ (Claude):** 11 nhóm học sinh, mỗi nhóm 20 câu; 10 nhóm giáo viên, mỗi nhóm từ 21 câu, tách riêng giờ Toán, KHTN, Tin học; bỏ mục gập; gộp câu gần trùng; làm lại nút và linh vật.
+
+**Chờ giáo viên duyệt:** câu mới viết, cách đọc bằng chữ Việt, các câu an toàn trong giờ KHTN.

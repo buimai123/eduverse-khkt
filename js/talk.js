@@ -28,7 +28,17 @@
       ['I forgot my textbook.', 'Em quên sách giáo khoa ạ.'],
       ['See you tomorrow, teacher.', 'Hẹn gặp lại thầy/cô ngày mai ạ.'],
       ['I\'m fine, thank you. And you?', 'Em khoẻ ạ, em cảm ơn. Còn thầy/cô ạ?'],
-      ['Goodbye, teacher!', 'Em chào thầy/cô ạ!']
+      ['Goodbye, teacher!', 'Em chào thầy/cô ạ!'],
+      ['Good morning, everyone.', 'Chào cả lớp buổi sáng.'],
+      ['Hello, my name is Minh.', 'Xin chào, mình tên là Minh.'],
+      ['Nice to meet you.', 'Rất vui được gặp bạn.'],
+      ['How are you, teacher?', 'Thầy/cô có khoẻ không ạ?'],
+      ['Did we have any homework?', 'Hôm trước mình có bài tập về nhà không?'],
+      ['Here is my homework.', 'Bài tập về nhà của em đây ạ.'],
+      ['I\'m ready for the lesson.', 'Em sẵn sàng vào bài rồi ạ.'],
+      ['We have a new student today.', 'Hôm nay lớp mình có bạn mới.'],
+      ['Sorry, I forgot my homework.', 'Em xin lỗi, em quên bài tập về nhà ạ.'],
+      ['Have a nice weekend, teacher!', 'Chúc thầy/cô cuối tuần vui vẻ ạ!']
     ] },
     { id: 'xin-phep', ico: '🙋', vi: 'Xin phép', items: [
       ['May I go to the restroom?', 'Em xin phép đi vệ sinh ạ?'],
@@ -41,7 +51,16 @@
       ['May I turn on the fan?', 'Em bật quạt được không ạ?'],
       ['May I go out?', 'Em xin phép ra ngoài ạ?'],
       ['May I ask a question?', 'Em xin phép hỏi một câu ạ?'],
-      ['Can I borrow your pen?', 'Cho mình mượn bút của bạn được không?']
+      ['Can I borrow your pen?', 'Cho mình mượn bút của bạn được không?'],
+      ['May I sit here?', 'Em ngồi đây được không ạ?'],
+      ['May I close the door?', 'Em đóng cửa được không ạ?'],
+      ['May I clean the board?', 'Em lau bảng được không ạ?'],
+      ['May I use the calculator?', 'Em dùng máy tính cầm tay được không ạ?'],
+      ['May I use my phone to look up a word?', 'Em dùng điện thoại để tra từ được không ạ?'],
+      ['May I work with my partner?', 'Em làm cùng bạn bên cạnh được không ạ?'],
+      ['May I take a photo of the board?', 'Em chụp ảnh bảng được không ạ?'],
+      ['May I hand in my work later?', 'Em nộp bài sau được không ạ?'],
+      ['May I speak in Vietnamese?', 'Em nói bằng tiếng Việt được không ạ?']
     ] },
     { id: 'hoi-gv', ico: '❓', vi: 'Nhờ thầy cô giải thích', items: [
       ['Could you repeat that, please?', 'Thầy/cô nhắc lại giúp em được không ạ?'],
@@ -55,7 +74,15 @@
       ['Could you give us an example?', 'Thầy/cô cho chúng em một ví dụ được không ạ?'],
       ['Can you say it again, please?', 'Thầy/cô nói lại giúp em được không ạ?'],
       ['Can you help me, please?', 'Thầy/cô giúp em với được không ạ?'],
-      ['Can you speak slowly, please?', 'Thầy/cô nói chậm giúp em được không ạ?']
+      ['Can you speak slowly, please?', 'Thầy/cô nói chậm giúp em được không ạ?'],
+      ['Could you write it on the board, please?', 'Thầy/cô viết lên bảng giúp em được không ạ?'],
+      ['How do you read this formula?', 'Công thức này đọc thế nào ạ?'],
+      ['How do you pronounce this word?', 'Từ này phát âm thế nào ạ?'],
+      ['Is this correct?', 'Như thế này đúng chưa ạ?'],
+      ['What should we do now?', 'Bây giờ chúng em làm gì ạ?'],
+      ['Can you show me how to do it?', 'Thầy/cô chỉ em cách làm được không ạ?'],
+      ['Could you explain this step, please?', 'Thầy/cô giải thích bước này giúp em được không ạ?'],
+      ['I don\'t know this word.', 'Em chưa biết từ này ạ.']
     ] },
     { id: 'tra-loi', ico: '💬', vi: 'Trả lời câu hỏi', items: [
       ['I think the answer is B.', 'Em nghĩ đáp án là B ạ.'],
@@ -69,7 +96,15 @@
       ['Yes, I do.', 'Vâng, có ạ.'],
       ['No, I don\'t.', 'Không ạ.'],
       ['I\'m ready.', 'Em sẵn sàng rồi ạ.'],
-      ['I\'ve finished.', 'Em làm xong rồi ạ.']
+      ['I\'ve finished.', 'Em làm xong rồi ạ.'],
+      ['I know the answer.', 'Em biết đáp án ạ.'],
+      ['The answer is ten.', 'Đáp án là mười ạ.'],
+      ['I think so too.', 'Em cũng nghĩ vậy ạ.'],
+      ['I got the same answer.', 'Em cũng ra đáp án như vậy ạ.'],
+      ['Can I try again?', 'Em thử lại được không ạ?'],
+      ['Let me explain my answer.', 'Để em giải thích câu trả lời ạ.'],
+      ['I need more time, please.', 'Cho em thêm thời gian ạ.'],
+      ['Therefore, the answer is five.', 'Vì vậy, đáp án là năm ạ.']
     ] },
     { id: 'nhom', ico: '🤝', vi: 'Làm việc nhóm', items: [
       ['Let\'s work together.', 'Chúng ta cùng làm nhé.'],
@@ -80,7 +115,18 @@
       ['Shall we divide the tasks?', 'Chúng ta chia việc nhé?'],
       ['I\'ll present for our group.', 'Mình sẽ thuyết trình cho nhóm.'],
       ['Great idea!', 'Ý hay đấy!'],
-      ['Could you help me, please?', 'Bạn giúp mình với được không?']
+      ['Could you help me, please?', 'Bạn giúp mình với được không?'],
+      ['What do you think?', 'Bạn nghĩ sao?'],
+      ['I agree with you.', 'Mình đồng ý với bạn.'],
+      ['I have another idea.', 'Mình có ý khác.'],
+      ['Can you explain your idea?', 'Bạn giải thích ý của bạn được không?'],
+      ['Who will take notes?', 'Ai sẽ ghi chép?'],
+      ['I\'ll write and you speak.', 'Mình viết, bạn nói nhé.'],
+      ['Let\'s check our work.', 'Chúng ta kiểm tra lại bài nhé.'],
+      ['Are you done?', 'Bạn làm xong chưa?'],
+      ['We need five more minutes.', 'Nhóm em cần thêm năm phút ạ.'],
+      ['We have finished.', 'Nhóm em làm xong rồi ạ.'],
+      ['Good job, team!', 'Cả nhóm làm tốt lắm!']
     ] },
     { id: 'tin', ico: '💻', vi: 'Giờ Tin học', items: [
       ['My computer won\'t turn on.', 'Máy tính của em không bật lên được ạ.'],
@@ -90,7 +136,19 @@
       ['Could you check my code, please?', 'Thầy/cô xem giúp mã của em được không ạ?'],
       ['The Internet isn\'t working.', 'Mạng Internet không dùng được ạ.'],
       ['I got an error message.', 'Máy báo lỗi cho em ạ.'],
-      ['Which button should I click?', 'Em nên bấm nút nào ạ?']
+      ['Which button should I click?', 'Em nên bấm nút nào ạ?'],
+      ['May I turn on the computer?', 'Em bật máy tính được không ạ?'],
+      ['I can\'t log in.', 'Em không đăng nhập được ạ.'],
+      ['I forgot my password.', 'Em quên mật khẩu ạ.'],
+      ['I can\'t open this file.', 'Em không mở được tệp này ạ.'],
+      ['Where is my folder?', 'Thư mục của em ở đâu ạ?'],
+      ['The mouse is not working.', 'Chuột không hoạt động ạ.'],
+      ['My screen is black.', 'Màn hình của em bị đen ạ.'],
+      ['How do I print this page?', 'Em in trang này thế nào ạ?'],
+      ['How do I insert a picture?', 'Em chèn hình thế nào ạ?'],
+      ['Can I search on the Internet?', 'Em tìm trên Internet được không ạ?'],
+      ['I saved my file.', 'Em lưu tệp rồi ạ.'],
+      ['I found the error.', 'Em tìm ra lỗi rồi ạ.']
     ] },
     { id: 'toan', ico: '📐', vi: 'Giờ Toán', items: [
       ['Could you show us the steps?', 'Thầy/cô chỉ cho chúng em các bước được không ạ?'],
@@ -100,7 +158,19 @@
       ['Let me check my calculation.', 'Để em kiểm tra lại phép tính.'],
       ['What is the next step?', 'Bước tiếp theo là gì ạ?'],
       ['I made a mistake with the sign.', 'Em nhầm dấu ạ.'],
-      ['Could you draw the figure again?', 'Thầy/cô vẽ lại hình được không ạ?']
+      ['Could you draw the figure again?', 'Thầy/cô vẽ lại hình được không ạ?'],
+      ['First, we write the formula.', 'Đầu tiên, ta viết công thức.'],
+      ['Then we substitute the numbers.', 'Sau đó, ta thay số vào.'],
+      ['The answer is x equals two.', 'Đáp án là x bằng hai.'],
+      ['Both sides are equal.', 'Hai vế bằng nhau.'],
+      ['The two angles are equal.', 'Hai góc bằng nhau.'],
+      ['How do we calculate this?', 'Phép này tính thế nào ạ?'],
+      ['I used a calculator.', 'Em đã dùng máy tính cầm tay ạ.'],
+      ['I don\'t know how to start.', 'Em chưa biết bắt đầu từ đâu ạ.'],
+      ['Do we need to round the answer?', 'Có cần làm tròn đáp án không ạ?'],
+      ['I drew the graph.', 'Em vẽ đồ thị rồi ạ.'],
+      ['I checked my answer again.', 'Em kiểm tra lại đáp án rồi ạ.'],
+      ['Can we solve it in another way?', 'Có thể giải theo cách khác không ạ?']
     ] },
     { id: 'khtn', ico: '🔬', vi: 'Giờ Khoa học tự nhiên', items: [
       ['May I use the microscope?', 'Em dùng kính hiển vi được không ạ?'],
@@ -110,7 +180,19 @@
       ['Be careful, it is hot.', 'Cẩn thận, nó nóng đấy.'],
       ['I will write down the observation.', 'Em sẽ ghi lại quan sát.'],
       ['Can we repeat the experiment?', 'Chúng ta làm lại thí nghiệm được không ạ?'],
-      ['I need to wear safety goggles.', 'Em cần đeo kính bảo hộ.']
+      ['I need to wear safety goggles.', 'Em cần đeo kính bảo hộ.'],
+      ['I predict that the water will boil.', 'Em dự đoán nước sẽ sôi.'],
+      ['We observed a colour change.', 'Chúng em quan sát thấy sự đổi màu.'],
+      ['I see bubbles in the test tube.', 'Em thấy bọt khí trong ống nghiệm.'],
+      ['The temperature is going up.', 'Nhiệt độ đang tăng lên.'],
+      ['What materials do we need?', 'Chúng em cần những dụng cụ gì ạ?'],
+      ['How do we measure it?', 'Đo cái này thế nào ạ?'],
+      ['First, we heat the water.', 'Đầu tiên, chúng em đun nước.'],
+      ['Our results are different.', 'Kết quả của chúng em khác nhau.'],
+      ['This graph shows our results.', 'Đồ thị này cho thấy kết quả của chúng em.'],
+      ['This happened because it was heated.', 'Điều này xảy ra vì nó được đun nóng.'],
+      ['The glass is broken, teacher.', 'Thầy/cô ơi, cốc bị vỡ rồi ạ.'],
+      ['We have cleaned the table.', 'Chúng em dọn bàn xong rồi ạ.']
     ] },
     { id: 'cam-on', ico: '🙏', vi: 'Cảm ơn và xin lỗi', items: [
       ['Thank you for your help.', 'Cảm ơn thầy/cô/bạn đã giúp đỡ.'],
@@ -121,21 +203,62 @@
       ['No problem.', 'Không có gì.'],
       ['I\'m sorry. It won\'t happen again.', 'Em xin lỗi. Em sẽ không tái phạm ạ.'],
       ['You\'re welcome.', 'Không có gì đâu.'],
-      ['Here you are.', 'Của thầy/cô/bạn đây ạ.']
+      ['Here you are.', 'Của thầy/cô/bạn đây ạ.'],
+      ['Thanks a lot.', 'Cảm ơn nhiều nhé.'],
+      ['Thank you for waiting.', 'Cảm ơn thầy/cô/bạn đã chờ.'],
+      ['Thank you for your time.', 'Cảm ơn thầy/cô đã dành thời gian ạ.'],
+      ['Thank you for explaining.', 'Em cảm ơn thầy/cô đã giải thích ạ.'],
+      ['That\'s very kind of you.', 'Bạn tốt quá.'],
+      ['I\'m sorry, it was my mistake.', 'Em xin lỗi, đó là lỗi của em.'],
+      ['I\'m sorry for the noise.', 'Em xin lỗi vì đã làm ồn ạ.'],
+      ['I\'m sorry, I didn\'t hear you.', 'Xin lỗi, em chưa nghe rõ ạ.'],
+      ['That\'s OK.', 'Không sao đâu.'],
+      ['Don\'t worry about it.', 'Đừng bận tâm nhé.'],
+      ['After you.', 'Mời bạn trước.']
     ] },
     { id: 'suc-khoe', ico: '🌡️', vi: 'Cảm xúc và sức khoẻ', items: [
       ['I\'m happy.', 'Em vui ạ.'],
       ['I\'m tired.', 'Em mệt ạ.'],
       ['I feel sick.', 'Em thấy không khoẻ ạ.'],
       ['I have a headache.', 'Em bị đau đầu ạ.'],
-      ['Are you OK?', 'Bạn có ổn không?']
+      ['Are you OK?', 'Bạn có ổn không?'],
+      ['I\'m excited.', 'Em rất háo hức ạ.'],
+      ['I\'m nervous.', 'Em hồi hộp ạ.'],
+      ['I\'m worried about the test.', 'Em lo về bài kiểm tra ạ.'],
+      ['I\'m proud of our group.', 'Em tự hào về nhóm mình.'],
+      ['I\'m hungry.', 'Em đói ạ.'],
+      ['I\'m thirsty.', 'Em khát nước ạ.'],
+      ['I\'m cold.', 'Em lạnh ạ.'],
+      ['It\'s too hot in here.', 'Trong này nóng quá ạ.'],
+      ['I have a cold.', 'Em bị cảm ạ.'],
+      ['I have a stomachache.', 'Em bị đau bụng ạ.'],
+      ['I have a toothache.', 'Em bị đau răng ạ.'],
+      ['I hurt my hand.', 'Em bị đau tay ạ.'],
+      ['I need to take a rest.', 'Em cần nghỉ một chút ạ.'],
+      ['My friend is not well.', 'Bạn em không được khoẻ ạ.'],
+      ['I feel better now.', 'Em thấy đỡ hơn rồi ạ.']
     ] },
     { id: 'ra-choi', ico: '⚽', vi: 'Ra chơi và chúc mừng', items: [
       ['Let\'s play together.', 'Mình cùng chơi nhé.'],
       ['Whose turn is it?', 'Đến lượt ai rồi?'],
       ['Happy birthday!', 'Chúc mừng sinh nhật!'],
       ['Happy New Year!', 'Chúc mừng năm mới!'],
-      ['Congratulations!', 'Chúc mừng bạn!']
+      ['Congratulations!', 'Chúc mừng bạn!'],
+      ['Do you want to play?', 'Bạn muốn chơi không?'],
+      ['Can I join you?', 'Mình chơi cùng được không?'],
+      ['Let\'s play football.', 'Mình chơi đá bóng nhé.'],
+      ['Let\'s go to the library.', 'Mình đến thư viện nhé.'],
+      ['Let\'s have lunch together.', 'Mình cùng ăn trưa nhé.'],
+      ['Wait for me!', 'Chờ mình với!'],
+      ['What do you do after school?', 'Sau giờ học bạn làm gì?'],
+      ['What\'s your favourite subject?', 'Bạn thích môn nào nhất?'],
+      ['I like science.', 'Mình thích môn khoa học.'],
+      ['See you after school.', 'Hẹn gặp bạn sau giờ học.'],
+      ['Good luck!', 'Chúc may mắn!'],
+      ['You did a great job.', 'Bạn làm tuyệt lắm.'],
+      ['Have fun!', 'Chơi vui nhé!'],
+      ['Happy Teachers\' Day!', 'Chúc mừng Ngày Nhà giáo Việt Nam!'],
+      ['Happy Women\'s Day!', 'Chúc mừng ngày Phụ nữ!']
     ] }
   ];
 
@@ -152,7 +275,10 @@
     const all = []; G.forEach((m) => P.filter((g) => m.cu.indexOf(g.id) >= 0).forEach((g) => g.items.forEach((it, i) => all.push([m, make(g, it, i)]))));
     const put = (m, x) => { const n = norm(x.en); if (seen[n]) { if (seen[n] !== x) seen[n].keys = seen[n].keys.concat(x.keys); return; } seen[n] = x; m.items.push(x); };
     C.luc.forEach((l, k) => { l[5].forEach((en) => { const f = all.find((a) => a[0] === G[k] && a[1].en === en) || all.find((a) => a[1].en === en); if (f) put(G[k], f[1]); }); G[k].ngay = G[k].items.length; });
-    ['A2', 'B1', 'B2'].forEach((lv) => all.forEach((a) => { if (a[1].lv.lv === lv) put(a[0], a[1]); }));
+    /* Câu gần như trùng nhau: gộp khoá tiến độ vào câu chính, không hiện hai lần. */
+    Object.keys(C.gop).forEach((a) => { const m = seen[norm(C.gop[a])] || (all.find((f) => f[1].en === C.gop[a]) || [])[1], n = norm(a); if (!m) return; all.filter((f) => norm(f[1].en) === n).forEach((f) => { if (m.keys.indexOf(f[1].keys[0]) < 0) m.keys = m.keys.concat(f[1].keys); f[2] = 1; }); });
+    C.luc.forEach((l, k) => (l[6] || []).forEach((en) => { const f = all.find((a) => a[1].en === en); if (f && !f[2]) put(G[k], f[1]); }));
+    ['A2', 'B1', 'B2'].forEach((lv) => all.forEach((a) => { if (!a[2] && a[1].lv.lv === lv) put(a[0], a[1]); }));
     CACHE = { em: { vi: 'Học sinh', g: STUDENT.map((g) => ({ id: g.id, vi: g.vi, ico: g.ico, hinh: HINH[g.id][0], mau: HINH[g.id][1], items: g.items.map((it, i) => ({ en: it[0], vi: it[1], keys: ['em.' + g.id + '.' + i] })) })) }, thay: { vi: 'Giáo viên', g: G } };
     return CACHE;
   }
@@ -226,7 +352,7 @@
       '<input class="cn-tim" type="search" placeholder="' + (thay ? 'Tìm câu: trật tự, mở sách…' : 'Tìm câu: ra ngoài, không hiểu…') + '" aria-label="Tìm câu bằng tiếng Việt hoặc tiếng Anh" autocomplete="off"><div data-nc-kq aria-live="polite"></div>' +
       '<div data-nc-nha><h2 class="tk__h2">' + (thay ? 'Mẫu câu thường dùng' : 'Mẫu câu khi chưa hiểu bài') + '</h2><div class="cn-hay">' + hay(tab).map(chip).join('') + '</div>' +
       '<h2 class="tk__h2">' + (thay ? 'Chọn hoạt động trong tiết học' : 'Chọn tình huống giao tiếp') + '</h2>' +
-      '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
+      '<div class="tk__grid tk__grid--hinh">' + G.map((g) => '<a class="tk__c"' + ' style="--h:' + g.mau + '"' + ' href="#/giao-tiep/' + tab + '/' + g.id + '">' + (ve(g.hinh) || '<span class="tk__ci" aria-hidden="true">' + g.ico + '</span>') + '<b>' + esc(g.vi) + '</b>' + (thay ? '<small>' + g.items.length + ' câu</small>' : '<small>Thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</small>' + ring(countKnown(g), g.items.length)) + '</a>').join('') + '</div>' +
       (thay ? '' : '<p class="tk__mix"><a class="btn btn--primary" href="#/giao-tiep/em/tat-ca/quiz">Luyện tập 8 câu ngẫu nhiên</a></p><p class="tk__s">Em đã thuộc ' + tk + '/' + tt + ' câu</p>') + '</div>' + opts(tab));
     wire(tab, () => home(tab));
     const kq = $('[data-nc-kq]'), nha = $('[data-nc-nha]');
@@ -238,10 +364,10 @@
     const base = '#/giao-tiep/' + tab + '/' + g.id, rs = g.items.map((x, i) => ({ x: x, g: g, i: i }));
     let body;
     if (tab === 'thay') {
-      const more = rs.slice(g.ngay), fold = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<details class="cn-them"><summary>' + t + ' <small>' + a.length + ' câu, mức ' + lv + '</small></summary>' + list(tab, a) + '</details>' : ''; };
-      body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + fold('A2', 'Mẫu câu bổ sung') + fold('B1', 'Mẫu câu trung cấp') + fold('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 mẫu câu trước giờ dạy</a></div>';
+      const more = rs.slice(g.ngay), nhom = (lv, t) => { const a = more.filter((r) => r.x.lv.lv === lv); return a.length ? '<h2 class="tk__h2">' + t + ' <small>mức ' + lv + '</small></h2>' + list(tab, a) : ''; };
+      body = '<h2 class="tk__h2">Mẫu câu cơ bản</h2>' + list(tab, rs.slice(0, g.ngay)) + nhom('A2', 'Mẫu câu bổ sung') + nhom('B1', 'Mẫu câu trung cấp') + nhom('B2', 'Mẫu câu nâng cao') + '<div class="tk__bar tk__bar--1"><a class="btn btn--primary" href="' + base + '/the">Ôn 6 mẫu câu trước giờ dạy</a></div>';
     } else body = list(tab, rs) + '<div class="tk__bar"><a class="btn" href="' + base + '/the">Học bằng thẻ</a><a class="btn btn--primary" href="' + base + '/quiz">Luyện tập</a></div>';
-    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + (tab === 'em' ? '<p class="tk__s">Đã thuộc ' + countKnown(g) + '/' + g.items.length + ' câu</p>' : '') + opts(tab) + body);
+    shell('<header class="tk__h tk__h--g"><a class="tk__back" href="#/giao-tiep/' + tab + '" aria-label="Quay lại">‹</a><h1 class="tk__t">' + esc(g.vi) + '</h1>' + ve(g.hinh, 'hv hv--dau') + '</header>' + '<p class="tk__s">' + (tab === 'em' ? 'Đã thuộc ' + countKnown(g) + '/' : '') + g.items.length + ' câu</p>' + opts(tab) + body);
     wire(tab, () => group(tab, gid));
   }
 
@@ -250,9 +376,10 @@
   function zoom(tab, gid, n) {
     const g = findG(tab, gid), i = Math.max(0, Math.min((g ? g.items.length : 1) - 1, parseInt(n, 10) || 0)); if (!g) { window.location.hash = '#/giao-tiep/' + tab; return; }
     const x = g.items[i], dap = C.dap[x.en], base = '#/giao-tiep/' + tab + '/' + g.id;
-    const nut = (en) => '<button type="button" class="nz__b" data-say="' + esc(sayOf(en)) + '">' + SPK + 'Nghe</button><button type="button" class="nz__b" data-say="' + esc(sayOf(en)) + '" data-rate="0.6">Chậm</button>';
+    const MIC = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
+    const nut = (en) => '<button type="button" class="nz__b n3--xanh" data-say="' + esc(sayOf(en)) + '">' + SPK + 'Nghe</button><button type="button" class="nz__b n3--ngoc" data-say="' + esc(sayOf(en)) + '" data-rate="0.6">Chậm</button>';
     H.app.innerHTML = '<main id="main" class="nz tk' + (showDoc(tab) ? ' is-doc' : '') + '"><header class="nz__d"><a class="nz__b" href="' + base + '">Đóng</a><span>' + (i + 1) + '/' + g.items.length + '</span>' + (tab === 'em' ? '<button type="button" class="nz__b" data-ok aria-pressed="' + known(x) + '">Đã thuộc</button>' : '<button type="button" class="nz__b" data-nc-tuy="doc" aria-pressed="' + showDoc(tab) + '">Cách đọc</button>') + '</header>' +
-      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '<button type="button" class="nz__b" data-thu>Ghi âm</button><button type="button" class="nz__b" data-lai hidden>Nghe lại</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
+      '<section class="nz__g"><h1 lang="en">' + esc(x.en) + '</h1><p class="nz__vi">' + esc(x.vi) + '</p>' + docHTML(x.en) + '<p class="nz__n">' + nut(x.en) + '<button type="button" class="nz__b n3--do" data-thu>' + MIC + '<span>Ghi âm</span></button><button type="button" class="nz__b n3--tim" data-lai hidden>Nghe lại</button></p><p class="nz__tt" data-tt aria-live="polite"></p>' +
       (dap ? '<div class="nz__dap"><p>' + (tab === 'thay' ? 'Học sinh có thể đáp' : 'Người nghe có thể đáp') + '</p>' + dap.map((d) => '<div><span><b lang="en">' + esc(d[0]) + '</b><span class="cn__vi">' + esc(d[1]) + '</span>' + docHTML(d[0]) + '</span><button type="button" class="tk__b" data-say="' + esc(d[0]) + '" aria-label="Nghe: ' + esc(d[0]) + '">' + SPK + '</button></div>').join('') + '</div>' : '') + '</section>' +
       '<footer class="nz__c"><a class="nz__b"' + (i ? ' href="' + base + '/cau/' + (i - 1) + '"' : ' aria-disabled="true"') + '>Câu trước</a><a class="nz__b nz__b--ch"' + (i < g.items.length - 1 ? ' href="' + base + '/cau/' + (i + 1) + '"' : ' href="' + base + '"') + '>' + (i < g.items.length - 1 ? 'Câu tiếp' : 'Xong') + '</a></footer></main>';
     window.scrollTo(0, 0);
@@ -277,8 +404,8 @@
       const parts = [];
       try { rec = new window.MediaRecorder(stream); } catch (e) { off(); tt.textContent = 'Máy này không ghi âm được. Hãy nghe mẫu rồi nói theo.'; return; }
       rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
-      rec.onstop = () => { const type = rec.mimeType; off(); if (!alive) return; thu.textContent = 'Ghi lại'; thu.classList.remove('is-thu'); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(parts, { type: type })); au = new Audio(url); lai.hidden = false; tt.textContent = 'Nghe lại rồi so với câu mẫu. Bản ghi chỉ nằm trên máy này, tự xoá khi chuyển câu.'; };
-      rec.start(); thu.textContent = 'Dừng ghi'; thu.classList.add('is-thu'); tt.textContent = 'Đang ghi âm. Hãy đọc to câu trên.'; tm = window.setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 15000);
+      rec.onstop = () => { const type = rec.mimeType; off(); if (!alive) return; $('span', thu).textContent = 'Ghi lại'; thu.classList.remove('is-thu'); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(parts, { type: type })); au = new Audio(url); lai.hidden = false; tt.textContent = 'Nghe lại rồi so với câu mẫu. Bản ghi chỉ nằm trên máy này, tự xoá khi chuyển câu.'; };
+      rec.start(); $('span', thu).textContent = 'Dừng ghi'; thu.classList.add('is-thu'); tt.textContent = 'Đang ghi âm. Hãy đọc to câu trên.'; tm = window.setTimeout(() => { if (rec && rec.state === 'recording') rec.stop(); }, 15000);
     };
     lai.onclick = () => { if (au) { au.currentTime = 0; au.play(); } };
     dispose = () => { alive = false; dispose = null; document.removeEventListener('visibilitychange', wake); document.removeEventListener('keydown', key); if (lock) lock.release(); if (rec && rec.state === 'recording') rec.stop(); off(); if (au) au.pause(); if (url) URL.revokeObjectURL(url); };

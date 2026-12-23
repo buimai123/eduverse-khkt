@@ -37,3 +37,9 @@ Dịch vụ: Cloudflare Pages + D1 (máy chủ), Google Gemini API (trợ lí gi
 ## Bộ hình 3D cá heo và dụng cụ (img/hinh/)
 
 Dựng riêng cho EduVerse ngày 23/12/2026 bằng Blender, do AI (Claude) viết mã dựng hình (tools/hinh-3d/) theo yêu cầu của giáo viên hướng dẫn. Giáo viên gửi một ảnh nhân vật trên Pinterest để tham khảo phong cách 3D (thân tròn, mắt to, ánh sáng mềm); không dùng ảnh đó và không sao chép nhân vật trong ảnh.
+
+Bản màu cam pha trắng (tối 23/12/2026) thay bản màu xanh, theo ý giáo viên hướng dẫn.
+
+## Mẫu câu giao tiếp trong lớp
+
+Phụ lục Common Classroom English và bộ câu Halo Class do giáo viên hướng dẫn cung cấp. Câu theo môn do AI (Claude) viết mới, tham khảo cách dùng trong tài liệu tập huấn dạy Hoá học, Toán, Tin học bằng tiếng Anh; không chép nguyên tài liệu. Cách đọc bằng chữ Việt là bản nháp.
