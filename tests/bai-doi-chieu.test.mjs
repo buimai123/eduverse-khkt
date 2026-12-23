@@ -1,7 +1,7 @@
-/* Bài đã đối chiếu SGK ở bản 2.4: Tin học 9 Bài 14–17, Toán 8 chương I. */
+/* Bài đã đối chiếu SGK: Tin học 9 Bài 1–13a (bản 2.5), Bài 14–17 và Toán 8 chương I (bản 2.4). */
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { load } from './_load.mjs';
 const w = load([...fs.readFileSync('tools/index.template.html', 'utf8').matchAll(/src="(js\/(?:data\/|illustrations|interactive|icons)[^"]*)"/g)].map((m) => m[1])), T = w.TEXTBOOK;
-const TIN = [14, 15, 16, 17].map((n) => 'tin9-bai' + n), TOAN = Object.keys(T.lessons).filter((k) => /^toan8-/.test(k)), khoi = (id) => T.lessons[id].pages.flatMap((p) => p.blocks);
+const TIN = [1, 2, 3, 4, 5, 6, 7, 8, '9a', '10a', '11a', '12a', '13a', 14, 15, 16, 17].map((n) => 'tin9-bai' + n), TOAN = Object.keys(T.lessons).filter((k) => /^toan8-/.test(k)), khoi = (id) => T.lessons[id].pages.flatMap((p) => p.blocks);
 const gia = (n) => (n > 50 ? 50 * 500 + (n - 50) * 400 : n * 500), so = (s) => Number(String(s).replace(/[^\d-]/g, ''));
 test('Từ khoá, hình vẽ, câu hỏi: đủ và hợp lệ', () => {
   [...TIN, ...TOAN].forEach((id) => { const s = JSON.stringify(T.lessons[id]); [...s.matchAll(/\{([^{}|"$\\]+)\|([a-z-]+)\}/g)].forEach((m) => assert.ok(T.glossary[m[2]], id + ' thiếu từ ' + m[2]));
@@ -48,3 +48,21 @@ test('Toán 8: mỗi câu hỏi chỉ có một đáp án đúng khi thay số',
   assert.ok(n >= 14, String(n));
 });
 test('Toán 8: bài tập của app đánh số "Câu", không trùng kiểu số của SGK', () => { TOAN.forEach((id) => assert.doesNotMatch(JSON.stringify(T.lessons[id]), /\*\*\d\.\d+\.\*\*/, id)); });
+
+/* Bảng tính nhà bạn Khoa đi suốt Bài 9a–13a: tính lại từ dữ liệu gốc rồi so với mọi bảng kết quả */
+test('Bài 9a–13a: số lần, tổng tiền, tỉ lệ, còn lại khớp dữ liệu gốc', () => {
+  const bang = (id) => khoi('tin9-bai' + id).filter((b) => b.cls === 'vtbl--sheet').map((b) => b.rows.slice(1).map((r) => r.slice(1).map((c) => (c && c.vi) || c)));
+  const chi = bang('9a')[0].slice(2).map((r) => [r[1], Number(r[2])]), thu = bang('11a')[1].slice(1).map((r) => [r[1], Number(r[2])]);
+  assert.equal(chi.length, 8); const dem = (D, k) => D.filter((r) => r[0] === k).length, tong = (D, k) => D.filter((r) => k === undefined || r[0] === k).reduce((a, r) => a + r[1], 0);
+  const ds = bang('9a')[1].slice(1).map((r) => r[0]); chi.forEach((r) => assert.ok(ds.includes(r[0]), r[0]));
+  bang('10a')[0].slice(1).forEach((r) => assert.equal(Number(r[1]), dem(chi, r[0]), r[0]));
+  const so2 = (B, D) => B.slice(1).forEach((r) => { const k = r[0] === 'Tổng' ? undefined : r[0]; assert.equal(Number(r[1]), k ? dem(D, k) : D.length, r[0]); assert.equal(Number(r[2]), tong(D, k), r[0]); });
+  so2(bang('11a')[0], chi); so2(bang('13a')[0], thu);
+  const nhom = bang('12a')[0].slice(1, -1), tatCa = tong(chi); bang('12a')[1].slice(1).forEach(([n, t, p]) => { const v = nhom.filter((r) => r[2] === n).reduce((a, r) => a + tong(chi, r[0]), 0); assert.equal(Number(t), v); assert.equal(p, v / tatCa * 100 + '%'); });
+  const th = bang('13a')[1].slice(1).map((r) => r[1]); assert.equal(th.join(), [tong(thu), tatCa, tong(thu) - tatCa, 'Còn dư'].join());
+  const v8 = bang('8')[0].slice(1); v8.slice(0, 3).forEach((r) => assert.equal(r[1] * r[2], Number(r[3]))); assert.equal(v8.slice(0, 3).reduce((a, r) => a + Number(r[3]), 0), Number(v8[3][3]));
+});
+test('Tin học 9 Bài 1–13a: số trang trong app giữ nguyên để không mất tiến độ', () => {
+  const P = { 1: [5, 10], 2: [9, 12], 3: [12, 15], 4: [15, 20], 5: [20, 23], 6: [23, 27], 7: [27, 30], 8: [30, 34], '9a': [34, 41], '10a': [41, 45], '11a': [45, 47], '12a': [48, 51], '13a': [52, 55] };
+  Object.entries(P).forEach(([k, [a, b]]) => assert.equal(T.lessons['tin9-bai' + k].pages.map((p) => p.number).join(), Array.from({ length: b - a + 1 }, (_, i) => a + i).join(), k));
+});

@@ -6,7 +6,7 @@
 > **CẬP NHẬT 23/12/2026 — ưu tiên hơn phần bên dưới khi trái nhau** (repo `buimai123/eduverse-khkt`)
 >
 > - App **đi kèm SGK, không thay SGK**. Nút "Mở SGK trang N" mở thẻ mới tới taphuan.nxbgd.vn (`#page=N`). Không nhúng iframe, không vượt chặn, không chép chữ hay hình SGK. Đường dẫn chỉ ở `js/data/sgk-links.js`.
-> - Nội dung dựng lại trước đây (trừ Tin học 9 Bài 14–17 và Toán 8 chương I đã đối chiếu SGK ở bản 2.4): không soạn thêm, không xoá; để ở mục phụ "Tóm tắt trong app", nhãn "chưa đối chiếu".
+> - Nội dung dựng lại trước đây (trừ Tin học 9 Bài 1–17 và Toán 8 chương I đã đối chiếu SGK ở bản 2.4, 2.5): không soạn thêm, không xoá; để ở mục phụ "Tóm tắt trong app", nhãn "chưa đối chiếu".
 > - Mỗi bài **4 phần**: Sách, Từ và câu, Thí nghiệm (Dự đoán, Quan sát, Giải thích), Luyện tập (hai điểm riêng). Khuôn dữ liệu: `js/data/kem-khtn9-bai11.js`; giao diện: `js/kem-sach.js`. Thay cho "7 bước" ở mục 3.
 > - Học sinh chỉ có **một nút**: Nhiều / Ít tiếng Việt. Thay cho thang 4 bậc ở mục 4. Mức 1–4 là của **giáo viên**, mặc định Mức 1; Mức 4 chỉ mở khi bài đã được duyệt.
 > - **Phân cấp chữ** (cuối `css/kem-sach.css`): trọng tâm tiếng Anh to nhất, đậm, xanh; nghĩa Việt cỡ vừa, đen; phiên âm và chú thích xám, nét thường; ví dụ và giải thích có nhãn, vạch bên trái. Không đặt hai vai trò cùng cỡ và cùng màu.
@@ -14,7 +14,7 @@
 > - Bài chưa duyệt vẫn hiện nhưng ghi nhãn "bản nháp". Chỉ giáo viên thật được đổi `duyet`.
 > - Cấp 3 làm sau cùng, ở khu riêng, tách khỏi phần dự thi.
 > - Giáo viên hướng dẫn yêu cầu (23/12/2026): mỗi lần sửa thì làm hoàn chỉnh, kiểm tra đạt, tăng số phiên bản (`package.json`, `BAN` trong `js/giao-dien.js`, `PHIEN_BAN.md`), đẩy lên `main` và lưu thêm nhánh `phien-ban-X.Y`. Tài liệu lưu hành nội bộ không đưa vào repo công khai.
-> - **Mục tiêu từ 23/12/2026** (góp ý chuyên gia): giá trị thật cho người học và học liệu đúng chương trình; công cụ giáo viên; bảo mật, dữ liệu, đồng bộ. Không thêm chức năng ngoài ba việc này. Lộ trình: 2.1 dữ liệu và bảo mật (đã xong phần mã), 2.2 học liệu, 2.3 nút mở SGK cho mọi bài, 2.4 đối chiếu Tin học 9 Bài 14–17 và Toán 8 với SGK, 2.5 giao bài, 2.6 nhắc nhở, 2.7 phân tích năng lực, 3.0 dạy thử.
+> - **Mục tiêu từ 23/12/2026** (góp ý chuyên gia): giá trị thật cho người học và học liệu đúng chương trình; công cụ giáo viên; bảo mật, dữ liệu, đồng bộ. Không thêm chức năng ngoài ba việc này. Lộ trình: 2.1 dữ liệu và bảo mật (đã xong phần mã), 2.2 học liệu, 2.3 nút mở SGK cho mọi bài, 2.4 đối chiếu Tin học 9 Bài 14–17 và Toán 8 với SGK, 2.5 viết lại Tin học 9 Bài 1–13a, 2.6 giao bài, 2.7 nhắc nhở, 2.8 phân tích năng lực, 3.0 dạy thử.
 > - **Giá trị cốt lõi:** sai câu tiếng Anh thì hỏi lại ý đó bằng tiếng Việt (xáo đáp án, chưa lộ đáp án). Đúng: "có thể vướng tiếng Anh"; vẫn sai: "có thể chưa hiểu bài". Dưới 4 câu: "chưa đủ dữ liệu". Nhãn chỉ giáo viên thấy.
 > - **Học liệu:** nội dung yêu cầu cần đạt chỉ chép từ văn bản của Bộ do giáo viên cung cấp, ghi tên văn bản, số trang; không nhớ lại, không đoán. Chỉ câu đã duyệt được tính kết quả.
 > - **Dữ liệu học sinh:** không thu họ tên, ngày sinh, liên hệ, ảnh, giọng nói, vị trí. Chưa có đồng ý thì không gửi gì lên máy chủ. Máy chủ kiểm tra quyền ở mọi đường gọi. Không gửi dữ liệu học sinh cho AI. Dữ liệu thử là dữ liệu mẫu.
@@ -162,7 +162,7 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.4)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.5)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
@@ -172,4 +172,5 @@ Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đo
 - Tiến độ ở localStorage khoá `sgk.*`, có tiền tố theo tài khoản. Không đổi tên hay định dạng. Danh sách khoá được đồng bộ phải giống nhau ở `js/gop-du-lieu.js` và `server/duong-goi.js`. Tài khoản máy chủ luôn có dấu gạch nối nên không trùng tài khoản cũ trên máy.
 - Trang đầu của từng bài trong SGK: bảng `TRANG` ở `js/data/sgk-links.js` (`SGK.bai(id)`). Thêm bài mới thì thêm số trang ở đó; số trang trong địa chỉ `#/...` chỉ là của app, không đổi để giữ tiến độ.
 - Học liệu có gắn yêu cầu cần đạt: `js/data/yccd.js`, `js/data/cau-hoi-khtn9-dien.js`; trang duyệt `js/chuong-trinh.js` (`#/chuong-trinh`). Thêm hoặc sửa câu thì chạy `node tools/ra-soat.mjs > docs/RA_SOAT_KHTN9_DIEN.md`. Bài tính kết quả chỉ lấy câu qua `ChuongTrinh.tinhKetQua`.
+- Bài Tin học 9 Bài 1–13a soạn bằng khuôn `js/data/soan.js` (chuỗi "tiếng Việt || English"). Bảng tính Bài 9a–13a dùng chung một bộ số liệu; sửa một số thì kiểm thử sẽ báo mọi bảng lệch.
 - Kiểm thử: `npm test`; `tests/e2e-giao-dien.mjs` (mọi trang); `tests/e2e-tai-khoan.mjs` với `tools/may-chu-thu.mjs`.

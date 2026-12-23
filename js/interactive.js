@@ -532,7 +532,7 @@
     { lesson: 'toan9-bai7', page: 45, after: 'key', id: 'fntable' },
     { lesson: 'toan9-bai11', page: 68, after: 'key', id: 'trig' },
     { lesson: 'toan9-bai13', page: 85, after: 'key', id: 'circle' },
-    { lesson: 'tin9-bai10a', page: 44, after: 'fig', id: 'countif' },
+    { lesson: 'tin9-bai10a', page: 42, after: 'tip', id: 'countif' },
     { lesson: 'tin9-bai11a', page: 46, after: 'tip', id: 'sumif' },
     { lesson: 'khtn9-bai2', page: 17, after: 'key', id: 'energy' },
     { lesson: 'khtn9-bai3', page: 19, after: 'ex', id: 'fall' },

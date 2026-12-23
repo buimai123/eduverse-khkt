@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.5 — 24/12/2026
+
+- Tin học 9 Bài 1 đến 8 và Bài 9a đến 13a: đọc SGK trang 5–54 rồi viết lại cả 13 bài. Giữ mục tiêu, trình tự, thuật ngữ của SGK; tình huống, số liệu, bài tập và hình đều tự soạn.
+- Lí do: lời văn cũ gần giống nguyên văn SGK, trái với quy định "không chép chữ hay hình SGK". Gỡ 49 hình phỏng theo hình trong SGK.
+- Bài 11a có thêm phần thực hành; Bài 12a dùng quy tắc 50-30-20; Bài 13a có trang tính Tổng hợp và công thức lấy số từ trang khác, đúng như SGK.
+- Bài 9a đến 13a cùng làm một bảng tính (nhà bạn Khoa), mọi công thức đã chạy thử trong phần mềm bảng tính.
+- Bài 4: ba văn bản pháp luật nêu trong SGK đã được thay; app ghi văn bản đang có hiệu lực và ngày tra cứu.
+- Chi tiết: `docs/DOI_CHIEU_TIN9_BAI1_13A.md`. Tất cả chờ giáo viên Tin học duyệt.
+
 ## 2.4 — 23/12/2026
 
 - Tin học 9 Bài 14, 15, 16, 17: soạn lại theo mục tiêu, trình tự và thuật ngữ của SGK; ví dụ và hình do dự án tự soạn. Bài 16 dùng Scratch như SGK, thay cho Python.

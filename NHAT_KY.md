@@ -140,3 +140,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** đọc SGK, soạn lại bốn bài Tin học, chỉnh Toán 8, vẽ lại năm hình, viết kiểm thử chạy từng khối lệnh Scratch và thay số vào các đáp án Toán 8.
 
 **Cần người thật:** giáo viên Tin học và Toán duyệt; ghép thử hai chương trình trên Scratch thật.
+
+## 24/12/2026 — Bản 2.5: viết lại Tin học 9 Bài 1 đến 13a
+
+**Người dùng quyết định:** đối chiếu tiếp Tin học 9 Bài 1 đến 13a rồi sửa luôn.
+
+**AI hỗ trợ (Claude):** đọc SGK, phát hiện lời văn cũ gần giống nguyên văn SGK, viết lại 13 bài, vẽ sáu hình mới, tra hiệu lực ba văn bản pháp luật, chạy thử mọi công thức trong LibreOffice, viết kiểm thử so các bảng với dữ liệu gốc.
+
+**Cần người thật:** giáo viên Tin học duyệt nội dung, câu tiếng Anh và bảng văn bản pháp luật; làm thử các bước trên Excel của trường.

@@ -29,4 +29,4 @@ Bài 2, Bài 3 đúng phạm vi. SGK có một phần Luyện tập chung ở tr
 2. Tin học Bài 16: tên khối lệnh tiếng Việt có khớp phiên bản Scratch trường đang dùng không.
 3. Tin học Bài 17: xếp nghề vào ba nhóm và câu về bà Ada Lovelace.
 4. Câu tiếng Anh của cả 11 bài.
-5. Các bài khác của Tin học 9 (1–13a), Toán 9, KHTN 9 mới đối chiếu số trang đầu bài, chưa đối chiếu nội dung.
+5. Tin học 9 Bài 1–13a: xem `DOI_CHIEU_TIN9_BAI1_13A.md` (bản 2.5). Toán 9, KHTN 9 mới đối chiếu số trang đầu bài, chưa đối chiếu nội dung.
