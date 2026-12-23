@@ -38,3 +38,19 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa thử**
 - Đăng nhập, nhóm lớp và lưu lên máy chủ; điện thoại thật; học sinh dùng thử.
+
+## 23/12/2026 — Giai đoạn 1: bài mẫu KHTN 9 Bài 11, app đi kèm SGK (nhánh bai-mau-khtn9-bai11)
+
+**Giáo viên hướng dẫn quyết định:** app đi kèm SGK gốc, không dựng lại sách; làm một bài mẫu trước; cấp 3 để sau cùng, tách khỏi phần dự thi.
+
+**Học sinh quyết định** (nhóm tự ghi)
+- …
+
+**AI hỗ trợ (Claude)**
+- Viết `js/data/sgk-links.js`, `js/data/kem-khtn9-bai11.js`, `js/kem-sach.js`, `css/kem-sach.css`; sửa `sw.js` để dùng được khi mất mạng và khi đặt ở thư mục con.
+- Soạn nháp 8 thuật ngữ, câu thầy cô, câu học sinh, 8 câu hỏi. Chưa có giáo viên duyệt.
+- Thêm thư viện tạo mã QR (MIT), ghi trong `CREDITS.md`.
+
+**Kết quả thử:** `npm test`, `tests/e2e-giao-dien.mjs` đều đạt. Đã mở SGK KHTN 9 trang 53–57 trên web để đối chiếu số trang và Bảng 11.2.
+
+**Chưa thử:** 15 sách còn lại đúng số trang chưa; điện thoại và máy chiếu thật; giọng đọc trên từng máy; dạy thật trên lớp.

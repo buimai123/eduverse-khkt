@@ -13,7 +13,7 @@
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
   const hasContent = (l) => !!(l.content && D.lessons[l.content]);
   const bestOf = (l) => (window.Practice && window.Practice.best(l.content)) || {};
-  const done = (l) => !!(bestOf(l)['cuoi-tiet'] || bestOf(l)['hoc-nhanh']);
+  const done = (l) => !!(bestOf(l).kem || bestOf(l)['cuoi-tiet'] || bestOf(l)['hoc-nhanh']);
   const gradeNow = () => (window.Grade ? window.Grade.cur() : '9');
   const user = () => (window.Auth && window.Auth.user && window.Auth.user()) || null;
   const teacher = () => !!(window.Roles && window.Roles.isTeacher());
@@ -57,7 +57,7 @@
     ['hoc', 'Học', '#/', null],
     ['lab', 'Thí nghiệm', '#/thi-nghiem', /^#\/thi-nghiem/],
     ['noi', 'Luyện nói', '#/giao-tiep', /^#\/giao-tiep/],
-    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|so-tu|tu-vung-toan|nhom|bai-nhom|nguon-hoc-lieu|hoc-lieu|quan-tri|cua-hang)/]
+    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|so-tu|tu-vung-toan|nhom|bai-nhom|nguon-hoc-lieu|kiem-tra-sgk|hoc-lieu|quan-tri|cua-hang)/]
   ];
   function menu(cls) {
     const h = window.location.hash || '#/';
@@ -95,7 +95,7 @@
     last = last || ld;
     let g = last && D.grades.find((x) => x.slug === last.g), l = g && find(g, last.l);
     const resume = !!(l && hasContent(l));
-    if (!resume) { g = grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && lessonsOf(g).find(hasContent); }
+    if (!resume) { g = grades.find((x) => /^khtn/.test(x.slug)) || grades[0]; l = g && (lessonsOf(g).find((x) => window.KemSach && window.KemSach.has(x.content)) || lessonsOf(g).find(hasContent)); }
     const name = u ? String(u.name || u.username).trim().split(/\s+/).pop() : '';
     const cta = l ? '<p class="gd-hero__s">' + (resume ? 'Bài em đang học' : 'Bắt đầu từ bài này nhé') + '</p><p class="gd-hero__l">' + esc(sub(g)[2]) + ' ' + esc(g.id) + ', bài ' + esc(l.number) + '<b>' + esc(l.vi) + '</b></p>' +
       '<a class="gd-btn gd-btn--sun" href="#/' + g.slug + '/' + l.slug + '">' + (resume ? 'Học tiếp' : 'Bắt đầu học') + '</a>' : '<p class="gd-hero__l"><b>Bài học lớp ' + G + ' đang được soạn</b></p><a class="gd-btn gd-btn--sun" href="#/tu-vung-toan">Học từ vựng Toán</a>';
@@ -118,7 +118,7 @@
         if (!hasContent(l)) return '<li class="gd-les is-off"><span class="gd-les__n">' + esc(l.number) + '</span><span class="gd-les__t"><b>' + esc(l.vi) + '</b><small>Đang soạn</small></span></li>';
         const n = labsOf(l.content).length;
         return '<li class="gd-les' + (done(l) ? ' is-done' : '') + (l === cur ? ' is-cur' : '') + '"><a href="#/' + g.slug + '/' + l.slug + '"><span class="gd-les__n">' + (done(l) ? ic('tick') + '<span class="sr-only">Đã xong, bài ' + esc(l.number) + '</span>' : esc(l.number)) + '</span>' +
-          '<span class="gd-les__t"><b>' + esc(l.vi) + '</b>' + en(l.en) + '</span>' + (n ? '<span class="gd-les__lab" title="Bài có thí nghiệm, mô phỏng">' + ic('lab') + n + '<span class="sr-only"> thí nghiệm, mô phỏng</span></span>' : '') + '</a></li>';
+          '<span class="gd-les__t"><b>' + esc(l.vi) + '</b>' + en(l.en) + (window.KemSach && window.KemSach.has(l.content) ? '<em class="ks-mm">Bài mẫu: SGK, tiếng Anh, dạy trên lớp</em>' : '') + '</span>' + (n ? '<span class="gd-les__lab" title="Bài có thí nghiệm, mô phỏng">' + ic('lab') + n + '<span class="sr-only"> thí nghiệm, mô phỏng</span></span>' : '') + '</a></li>';
       }).join('');
       return '<details class="gd-ch"' + (t.lessons.indexOf(cur) >= 0 ? ' open' : '') + '><summary><span class="gd-ch__t"><b>' + esc(t.vi) + '</b>' + en(t.en) + '</span><small>' + (ready.length ? d + '/' + ready.length + ' bài' : 'Đang soạn') + '</small></summary><ol>' + rows + '</ol></details>';
     }).join('');
@@ -173,10 +173,13 @@
 
   /* ---------- Đầu trang bài học: một dòng tên bài, ba phần ---------- */
   function lessonHead(g, meta, active, tools) {
+    const kem = window.KemSach && window.KemSach.has(meta.content);
+    if (kem && !tools) return window.KemSach.head(g, meta, active === 'bai-tap' ? 'luyen-tap' : active);
     const b = '#/' + g.slug + '/' + meta.slug, n = labsOf(meta.content).length;
     const T = [['noi-dung', 'Đọc bài', b], ['thi-nghiem', 'Thí nghiệm', b + '/thi-nghiem'], ['bai-tap', 'Luyện tập', b + '/luyen-tap']];
-    if (!n) T.splice(1, 1);
-    if (teacher() || active === 'giao-vien') T.push(['giao-vien', 'Giáo viên', b + '/giao-vien']);
+    if (kem) { T[0] = ['sach', 'Sách', b]; T.splice(1, 0, ['tu-va-cau', 'Từ và câu', b + '/tu-va-cau']); }
+    else if (!n) T.splice(1, 1);
+    if (!kem && (teacher() || active === 'giao-vien')) T.push(['giao-vien', 'Giáo viên', b + '/giao-vien']);
     return '<header class="gd-lbar"><div class="gd-lbar__in"><a class="gd-lbar__b" href="#/' + g.slug + '" aria-label="Về danh sách bài ' + esc(g.subject) + '">' + ic('next') + '</a>' +
       '<p class="gd-lbar__t"><small>' + esc(sub(g)[2].replace('Khoa học tự nhiên', 'KHTN')) + ' ' + esc(g.id) + ', bài ' + esc(meta.number) + '</small><b>' + esc(meta.vi) + '</b></p>' + (tools || '') + '</div>' +
       '<nav class="gd-ltabs" aria-label="Các phần của bài">' + T.map((t) => '<a href="' + t[2] + '"' + (t[0] === active ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav></header>';
@@ -213,7 +216,7 @@
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
       row('Lưu lên máy chủ', 'Để học tiếp trên máy khác', '<div class="gd-seg"><button type="button" data-dsb-login>Mở</button></div>') +
       row('Cách dùng', '', '<div class="gd-seg"><button type="button" data-open-help>Xem</button></div>') +
-      go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + (u && u.admin ? go('Quản trị', '', '#/quan-tri') : '') + '</ul></section></main>';
+      (teacher() ? go('Kiểm tra đường dẫn SGK', 'Bấm thử từng cuốn', '#/kiem-tra-sgk') : '') + go('Nguồn học liệu', '', '#/nguon-hoc-lieu') + (u && u.admin ? go('Quản trị', '', '#/quan-tri') : '') + '</ul></section></main>';
   }
 
   /* Bản gọn: không bật cửa sổ lên cấp, thành tích, xu giữa lúc học. Dữ liệu cũ vẫn giữ nguyên. */

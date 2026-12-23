@@ -91,7 +91,7 @@
     sfx('done');
     const b = (prog.best[lessonKey] = prog.best[lessonKey] || {});
     const old = b[mode] ? b[mode].s : 0;
-    const gain = Math.max(0, score - old) * MODES[mode].xp;
+    const gain = Math.max(0, score - old) * (MODES[mode] ? MODES[mode].xp : 0);
     if (!b[mode] || score >= b[mode].s) b[mode] = { s: score, t: total, d: day() };
     prog.xp += gain;
     if (prog.days.indexOf(day()) < 0) prog.days.push(day());

@@ -7,6 +7,7 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 
 | Phần trong app | Nguồn | Giấy phép / tình trạng |
 |---|---|---|
+| SGK gốc, sách giáo viên | Nhà xuất bản Giáo dục Việt Nam, taphuan.nxbgd.vn | Chỉ đặt đường dẫn mở ở thẻ mới (`js/data/sgk-links.js`), không chép, không nhúng. |
 | Tên bài, mục tiêu (Tin 9, Toán 8–9, KHTN 9) | SGK Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam | Chỉ dùng tên bài và mục tiêu; lời văn biên soạn lại. Một số bài còn giữ số trang, số hình: cần rà hoặc xin phép. |
 | Từ vựng Toán 6–9 (`js/data/vocab-toan.js`) | Tài liệu hướng dẫn dạy học Toán bằng tiếng Anh cấp THCS, Bộ GD&ĐT (2026), phần Key Vocabulary | Chưa có văn bản cho phép đăng công khai. |
 | Câu giáo viên nhóm "Phụ lục", nhãn A2/B1/B2 (`js/phrases.js`) | Appendix – Common Classroom English (tài liệu tập huấn, 2026) | Chưa có văn bản cho phép đăng công khai. |
@@ -25,6 +26,7 @@ Quy tắc (CLAUDE.md mục 11): không rõ giấy phép thì không dùng.
 
 | Tên | Tác giả | Đường dẫn | Giấy phép |
 |---|---|---|---|
+| QR Code Generator 2.0.4 (`js/vendor/qrcode.js`) | Kazuhiko Arase | https://www.npmjs.com/package/qrcode-generator | MIT |
 | Be Vietnam Pro | Lâm Bảo, Tony Le, ViệtAnh Nguyễn | https://fonts.google.com/specimen/Be+Vietnam+Pro | SIL OFL 1.1 |
 | Literata | TypeTogether | https://fonts.google.com/specimen/Literata | SIL OFL 1.1 |
 | Gentium Plus | SIL International | https://fonts.google.com/specimen/Gentium+Plus | SIL OFL 1.1 |

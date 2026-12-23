@@ -475,6 +475,7 @@
     $app.innerHTML = window.Gd.lessonHead(r.grade, r.meta, 'noi-dung', tools) + tocHTML(L) +
       '<main id="main" class="gd-read">' +
       (state.hintSeen ? '' : '<p class="gd-tip" role="note"><span>Bấm vào <b class="hint__demo">từ gạch chân</b> để xem nghĩa và nghe cách đọc.</span><button type="button" data-hint-ok>Đã hiểu</button></p>') +
+      (window.KemSach && window.KemSach.has(r.meta.content) ? '<p class="ks-cu"><b>Tóm tắt trong app, chưa đối chiếu với SGK.</b> <a href="#/' + r.grade.slug + '/' + r.meta.slug + '">Về trang bài học</a></p>' : '') +
       '<div class="book" id="book"></div>' +
       '<nav class="gd-flip" aria-label="Chuyển trang">' +
       '<button type="button" class="gd-btn" id="flip-prev" aria-label="Trang trước">' + ICON.left + '<span>Trang trước</span></button>' +
@@ -1199,7 +1200,7 @@
   document.body.classList.toggle('no-shop', OFF.shop);
 
   function route() {
-    document.body.classList.remove('bar-hidden');
+    document.body.classList.remove('bar-hidden', 'is-day');
     const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     /* Bản dự thi tắt diễn đàn, nhắn tin, kết bạn, cửa hàng (CLAUDE.md mục 9). Dữ liệu cũ vẫn giữ, chỉ không mở trang. */
     if (OFF.social && /^(dien-dan|nhan-tin|ban-be|nguoi-dung)$/.test(parts[0] || '')) { toast('Tính năng này đang tắt để bảo vệ học sinh.'); try { window.history.replaceState(null, '', '#/'); } catch (e) { /* bỏ qua */ } parts.length = 0; }
@@ -1208,6 +1209,7 @@
     const g = parts[0] && D.grades.find((x) => x.slug === parts[0]);
 
     if (parts[0] === 'thi-nghiem') { renderLabs(parts[1]); return; }
+    if (parts[0] === 'kiem-tra-sgk') { show('Kiểm tra đường dẫn SGK', window.KemSach.kiemTra()); return; }
     if (parts[0] === 'toi') { show('Tôi', window.Gd.me()); return; }
 
     if (parts[0] === 'cua-hang') { renderShop(); return; }
@@ -1238,6 +1240,7 @@
       toast('Bài này đang được cập nhật.');
       return;
     }
+    if (window.KemSach && window.KemSach.route(g, lesson, parts.slice(2), { app: $app, view: (t) => { setView('lessons', t); document.body.classList.add('is-inlesson'); } })) return;
     if (parts[2] === 'thi-nghiem') {
       setView('lessons', 'Thí nghiệm bài ' + lesson.number + ' | EduVerse'); document.body.classList.add('is-inlesson');
       $app.innerHTML = window.Gd.lessonHead(g, lesson, 'thi-nghiem') + window.Gd.lessonLabs(lesson.content); window.scrollTo(0, 0); return;
@@ -1275,7 +1278,7 @@
     if (word) { e.preventDefault(); openVocab(word, false); return; }
 
     const say = t.closest('[data-say]');
-    if (say) { Speech.speak(say.dataset.say, say, say.classList.contains('say--lg') ? 0.82 : 0.92); return; }
+    if (say) { Speech.speak(say.dataset.say, say, Number(say.dataset.rate) ? Number(say.dataset.rate) : say.classList.contains('say--lg') ? 0.82 : 0.92); return; }
 
     if (t.closest('[data-close]')) { closeVocab(true); return; }
 

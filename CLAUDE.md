@@ -3,6 +3,17 @@
 > Nguồn: tệp "Đánh giá EduVerse và bộ prompt nâng cấp" (23/12/2026), mục **Prompt tổng**.
 > Lưu nguyên văn để các lần sau không phải dán lại.
 
+> **CẬP NHẬT 23/12/2026 — ưu tiên hơn phần bên dưới khi trái nhau** (repo `buimai123/eduverse-khkt`)
+>
+> - App **đi kèm SGK, không thay SGK**. Nút "Mở SGK trang N" mở thẻ mới tới taphuan.nxbgd.vn (`#page=N`). Không nhúng iframe, không vượt chặn, không chép chữ hay hình SGK. Đường dẫn chỉ ở `js/data/sgk-links.js`.
+> - Nội dung dựng lại trước đây: không soạn thêm, không xoá; để ở mục phụ "Tóm tắt trong app", nhãn "chưa đối chiếu".
+> - Mỗi bài **4 phần**: Sách, Từ và câu, Thí nghiệm (Dự đoán, Quan sát, Giải thích), Luyện tập (hai điểm riêng). Khuôn dữ liệu: `js/data/kem-khtn9-bai11.js`; giao diện: `js/kem-sach.js`. Thay cho "7 bước" ở mục 3.
+> - Học sinh chỉ có **một nút**: Nhiều / Ít tiếng Việt. Thay cho thang 4 bậc ở mục 4. Mức 1–4 là của **giáo viên**, mặc định Mức 1; Mức 4 chỉ mở khi bài đã được duyệt.
+> - Câu lời thầy cô tối đa 12 từ, có nghĩa, nghe thường, nghe chậm, câu trả lời gợi ý.
+> - Bài chưa duyệt vẫn hiện nhưng ghi nhãn "bản nháp". Chỉ giáo viên thật được đổi `duyet`.
+> - Cấp 3 làm sau cùng, ở khu riêng, tách khỏi phần dự thi.
+> - Làm trên nhánh riêng; chỉ gộp vào `main` khi giáo viên hướng dẫn đồng ý. Tài liệu lưu hành nội bộ không đưa vào repo công khai.
+
 ```text
 BẠN LÀ một nhóm chuyên gia làm việc chung: kỹ sư phần mềm giáo dục cấp cao;
 năm chuyên gia giảng dạy THCS các môn Toán, Vật lí, Hoá học, Sinh học, Tin học,

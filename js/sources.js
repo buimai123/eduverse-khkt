@@ -37,6 +37,7 @@
       'Tài liệu tập huấn của Bộ GD&ĐT và Sở GD&ĐT',
       'Chỉ dùng để đối chiếu thuật ngữ và cấu trúc bài, không chép phiếu bài tập hay kế hoạch bài dạy.',
       'Tài liệu cũng có chỗ sai (ví dụ: bảo vệ bằng kim loại hi sinh là "sacrificial anode", một dạng cathodic protection), nên vẫn kiểm tra lại.'],
+    ['Mã QR: QR Code Generator', 'Kazuhiko Arase', 'Thư viện qrcode-generator 2.0.4, chạy ngay trong app, không gửi dữ liệu ra ngoài.', 'Giấy phép MIT.'],
     ['Phông chữ Be Vietnam Pro, Literata, Gentium Plus',
       'Google Fonts',
       'Tải từ máy chủ Google khi có mạng.',
