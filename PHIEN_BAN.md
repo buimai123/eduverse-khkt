@@ -2,6 +2,12 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.3 — 23/12/2026
+
+- Cả 105 bài đang có (KHTN 9, Toán 9, Tin học 9, Toán 8) đều có nút Mở SGK, mở đúng trang đầu của bài.
+- Đối chiếu số trang với mục lục 5 cuốn sách; chỗ khác nhau thì mở tận trang. Bảng số trang ở `js/data/sgk-links.js`.
+- Bài mà app đánh số trang khác sách (Toán 8, Tin học 9 Bài 14 đến 17) ghi "Phần 1 / 4" để không nhầm với số trang SGK.
+
 ## 2.2 — 23/12/2026
 
 - Chủ đề Điện KHTN 9 (Bài 11, 12, 13) bám 11 yêu cầu cần đạt, chép nguyên văn từ chương trình ban hành kèm Thông tư 32/2018/TT-BGDĐT, ghi số trang.

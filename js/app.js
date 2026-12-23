@@ -458,10 +458,15 @@
     showSpread(to, to > r.idx ? 1 : to < r.idx ? -1 : 0);
   }
 
+  /* Nút mở đúng trang đầu của bài trong SGK gốc, ở thẻ mới */
+  const sgkHTML = (id) => { const b = window.SGK && window.SGK.bai(id); return b ? '<p class="gd-sgk"><a class="gd-btn gd-btn--sea" target="_blank" rel="noopener noreferrer" href="' + b.url + '">Mở SGK trang ' + b.trang + '</a><span>' + b.sach.ten + ', mở ở thẻ mới</span></p>' : ''; };
+  /* App đánh số trang khác SGK (Toán 8, Tin học 9 Bài 14–17): ghi "Phần" để học sinh không nhầm với số trang sách */
+  const lechSgk = (L, id) => { const b = window.SGK && window.SGK.bai(id); return !!b && b.trang !== L.pages[0].number; };
+
   function mountReader() {
     const r = state.reader;
     const L = r.content;
-    const options = r.spreads.map((s, i) => '<option value="' + i + '">' + s.right.number + '</option>').join('');
+    const options = r.spreads.map((s, i) => '<option value="' + i + '">' + (lechSgk(L, r.meta.content) ? 'Phần ' + (i + 1) : s.right.number) + '</option>').join('');
     const tools = '<div class="gd-ltools">' +
       '<button type="button" class="gd-tool" id="toggle-en" role="switch" aria-checked="' + state.showEn + '" title="Ẩn hoặc hiện phần tiếng Anh (phím E)"><i aria-hidden="true"></i><span class="switch__label">Tiếng Anh</span></button>' +
       '<button type="button" class="gd-tool" id="toc-btn" aria-expanded="false" aria-controls="toc">' + ICON.list + '<span>Mục lục</span></button>' +
@@ -476,7 +481,7 @@
       '<main id="main" class="gd-read">' +
       (state.hintSeen ? '' : '<p class="gd-tip" role="note"><span>Bấm vào <b class="hint__demo">từ gạch chân</b> để xem nghĩa và nghe cách đọc.</span><button type="button" data-hint-ok>Đã hiểu</button></p>') +
       (window.KemSach && window.KemSach.has(r.meta.content) ? '<p class="ks-cu"><b>Tóm tắt trong app, chưa đối chiếu với SGK.</b> <a href="#/' + r.grade.slug + '/' + r.meta.slug + '">Về trang bài học</a></p>' : '') +
-      '<div class="book" id="book"></div>' +
+      sgkHTML(r.meta.content) + '<div class="book" id="book"></div>' +
       '<nav class="gd-flip" aria-label="Chuyển trang">' +
       '<button type="button" class="gd-btn" id="flip-prev" aria-label="Trang trước">' + ICON.left + '<span>Trang trước</span></button>' +
       '<button type="button" class="gd-flip__m" id="flip-toc" title="Mở mục lục" aria-controls="toc"><span id="flip-info" aria-live="polite"></span><span class="gd-bar" aria-hidden="true"><i id="flip-prog"></i></span></button>' +
@@ -497,12 +502,13 @@
     const book = $('#book');
     book.innerHTML = '<div class="spread' + (dir > 0 ? ' turn-next' : dir < 0 ? ' turn-prev' : '') + '">' +
       pageHTML(s.left, 'left', r.ctx) + pageHTML(s.right, 'right', r.ctx) + '</div>';
+    if (lechSgk(r.content, r.meta.content)) book.querySelectorAll('.pageno').forEach((e) => { e.textContent = 'Phần ' + (idx + 1); });
     window.Gd.foldSims(book);
     initWidgets(book);
 
     const a = s.left ? s.left.number : s.right.number;
     const b = s.right ? s.right.number : a;
-    $('#flip-info').textContent = 'Trang ' + (a === b ? a : a + '–' + b) + ' / ' + r.content.pages[r.content.pages.length - 1].number;
+    $('#flip-info').textContent = lechSgk(r.content, r.meta.content) ? 'Phần ' + (idx + 1) + ' / ' + r.spreads.length : 'Trang ' + (a === b ? a : a + '–' + b) + ' / ' + r.content.pages[r.content.pages.length - 1].number;
     $('#flip-prev').disabled = idx === 0;
     const atEnd = idx === r.spreads.length - 1;
     const canDuo = atEnd && window.Duo && window.Duo.hasQuestions(r.content);

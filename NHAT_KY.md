@@ -124,3 +124,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **Cần người thật**
 - Giáo viên KHTN đối chiếu 11 yêu cầu với bản chương trình của trường và duyệt câu hỏi.
 - Chưa thử với học sinh, chưa thử trên điện thoại thật, chưa thử trên Cloudflare thật.
+
+## 23/12/2026 — Bản 2.3: nút mở SGK cho mọi bài
+
+**Người dùng quyết định:** gắn nút mở SGK cho tất cả các bài đang có.
+
+**AI hỗ trợ (Claude):** đối chiếu mục lục 5 cuốn sách trên taphuan.nxbgd.vn, lập bảng trang đầu của 105 bài, gắn nút. Phát hiện số trang trong app sai ở Tin học 9 Bài 14–17 và Toán 8; phát hiện mục lục KHTN 9 ghi Bài 39 ở trang 169 trong khi bài bắt đầu ở trang 170.
+
+**Chưa kiểm tra:** chưa mở tận trang từng bài ở những bài mà app và mục lục đã khớp nhau; chưa thử trên điện thoại thật.

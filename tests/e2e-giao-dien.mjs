@@ -22,6 +22,10 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
     let o = await over(); if (o) { await p.waitForTimeout(600); o = await over(); } /* trang đang trượt vào: đo lại khi đã dừng */ ok(w + ' ' + r, !o, o);
     ok(w + ' ' + r + ' trống', await p.evaluate(() => (document.querySelector('main')?.innerText || '').trim().length > 20));
   }
+  /* Mọi bài đang có đều có nút mở SGK, nút cao đủ, mở thẻ mới, đúng trang trong bảng */
+  { const l = await p.evaluate(() => window.TEXTBOOK.grades.filter((g) => g.available && g.slug !== 'nv-9').flatMap((g) => g.topics.flatMap((t) => t.lessons).filter((x) => window.TEXTBOOK.lessons[x.content]).map((x) => [g.slug + '/' + x.slug + '/' + window.TEXTBOOK.lessons[x.content].pages[0].number, (window.SGK.bai(x.content) || {}).url]))); ok(w + ' đủ 105 bài', l.length === 105, String(l.length));
+    for (const [r, u] of l) { await go(r); const x = await p.$eval('.gd-sgk a', (e) => [e.href, e.target, e.getBoundingClientRect().height, e.textContent]).catch(() => null); ok(w + ' nút SGK ' + r, !!u && !!x && x[0] === u && x[1] === '_blank' && x[2] >= 44 && x[3] === 'Mở SGK trang ' + /page=(\d+)$/.exec(u)[1], JSON.stringify(x)); } }
+  await go('lop-9/bai-14/56'); { const t = await p.innerText('main'); ok(w + ' bài lệch số trang ghi Phần', /Phần 1 \/ 4/.test(t) && !/Trang 56/.test(t)); } await go('khtn-9/bai-12/60'); ok(w + ' bài khớp số trang ghi Trang', /Trang 60/.test(await p.innerText('main')));
   for (const r of DEAD) { await go(r); ok(w + ' ' + r + ' phải về trang Học', !!(await p.$('.gd-hero'))); }
   /* Không còn nút nổi nào ngoài thanh mục trên điện thoại */
   await go('khtn-9/bai-11/53'); await p.waitForTimeout(5000); /* chờ thông báo ngắn tự tắt */
