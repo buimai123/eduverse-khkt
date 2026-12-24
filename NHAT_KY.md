@@ -148,3 +148,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** đọc SGK, phát hiện lời văn cũ gần giống nguyên văn SGK, viết lại 13 bài, vẽ sáu hình mới, tra hiệu lực ba văn bản pháp luật, chạy thử mọi công thức trong LibreOffice, viết kiểm thử so các bảng với dữ liệu gốc.
 
 **Cần người thật:** giáo viên Tin học duyệt nội dung, câu tiếng Anh và bảng văn bản pháp luật; làm thử các bước trên Excel của trường.
+
+## 24/12/2026 — Bản 2.6: giao bài, theo dõi tiến độ, chấm kết quả
+
+**Người dùng quyết định:** làm Giai đoạn 3 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** thiết kế bảng dữ liệu, viết phần máy chủ, màn hình giáo viên và học sinh, viết kiểm thử (40 mã mẫu nộp cùng lúc, mất mạng, nộp trùng, hết hạn giữa chừng, quyền truy cập).
+
+**Cần người thật:** duyệt câu hỏi, soạn câu lấy điểm, chạy trên Cloudflare của nhà trường, thử với giáo viên và học sinh.

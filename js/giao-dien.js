@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.5 (24/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.6 (24/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -39,7 +39,7 @@
     ['hoc', 'Học', '#/', null],
     ['lab', 'Thí nghiệm', '#/thi-nghiem', /^#\/thi-nghiem/],
     ['noi', 'Luyện nói', '#/giao-tiep', /^#\/giao-tiep/],
-    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|quan-tri|cua-hang)/]
+    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|hom-nay|giao-bai|tien-do|cau-rieng|quan-tri|cua-hang)/]
   ];
   function menu(cls) {
     const h = window.location.hash || '#/';
@@ -84,7 +84,7 @@
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
     return '<main id="main" class="gd-page">' +
       '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + dolphin() +
-      '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' +
+      '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' + window.GiaoBai.theHoc() +
       '<section class="gd-sec"><div class="gd-h"><h2>Môn học</h2>' + gradeSwitch() + '</div>' +
       (grades.length ? '<ul class="gd-subs">' + grades.map((x) => { const p = progress(x), s = sub(x); return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã xong ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul>'
         : '<p class="gd-empty">Lớp ' + G + ' chưa có bài học. Em có thể chọn lớp 9, hoặc <a href="#/tu-vung-toan">học từ vựng Toán lớp ' + G + '</a>.</p>') + '</section>' +
@@ -192,9 +192,9 @@
     return '<main id="main" class="gd-page gd-page--mid"><header class="gd-ph"><h1>' + (u ? esc(u.name || u.username) : 'Tôi') + '</h1>' + (u ? '<a class="gd-btn" href="#/tai-khoan">Xem hồ sơ</a>' : '') + '</header>' +
       (u ? '' : coTk() ? '<div class="gd-login"><p><b>Đăng nhập để giữ kết quả học</b>Không đăng nhập em vẫn học và làm thí nghiệm bình thường.</p><button type="button" class="gd-btn gd-btn--sea" data-auth-open="login">Đăng nhập</button></div>' : '<div class="gd-login"><p><b>Bản học không cần tài khoản</b>Kết quả học nằm trên máy này. ' + (mc().diaChi ? 'Bản có tài khoản: <a href="' + esc(mc().diaChi) + '">' + esc(mc().diaChi) + '</a>' : 'Khi nhà trường mở bản có tài khoản, thầy cô sẽ gửi địa chỉ.') + '</p></div>') +
       (subs.length ? '<section class="gd-sec"><h2>Em đã học</h2><ul class="gd-list">' + subs.map((g) => { const p = progress(g); return '<li><a class="gd-row gd-c-' + sub(g)[0] + '" href="#/' + g.slug + '"><span class="gd-row__p"><b>' + sub(g)[2] + '</b>' + bar(p.p) + '</span><small>' + p.d + '/' + p.n + ' bài</small></a></li>'; }).join('') + '</ul></section>' : '') +
-      (u && u.cloud && u.kind !== 'hs' ? '<section class="gd-sec"><h2>Việc của thầy cô</h2><ul class="gd-list">' + (u.kind === 'qt' ? go('Quản trị', 'Giáo viên, sao lưu, nhật kí', '#/quan-tri') : go('Lớp của tôi', 'Mã học sinh, thẻ đăng nhập, phiếu đồng ý', '#/lop')) + '</ul></section>' : '') +
+      (u && u.cloud && u.kind !== 'hs' ? '<section class="gd-sec"><h2>Việc của thầy cô</h2><ul class="gd-list">' + (u.kind === 'qt' ? go('Quản trị', 'Giáo viên, sao lưu, nhật kí', '#/quan-tri') : go('Hôm nay', 'Giao bài, xem tiến độ, nhận xét', '#/hom-nay') + go('Câu lấy điểm của tôi', 'Đề riêng, chỉ thầy cô thấy', '#/cau-rieng') + go('Lớp của tôi', 'Mã học sinh, thẻ đăng nhập, phiếu đồng ý', '#/lop')) + '</ul></section>' : '') +
       '<section class="gd-sec"><h2>Từ vựng và lớp học</h2><ul class="gd-list">' + go('Sổ từ của em', 'Các từ em đã đánh dấu sao', '#/so-tu') + go('Từ vựng Toán', 'Lớp 6 đến lớp 9', '#/tu-vung-toan') + '</ul>' +
-      (window.Classroom && !teacher() ? '<div class="gd-code"><h3>Giáo viên giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +
+      (window.Classroom && !teacher() && !(u && u.cloud) ? '<div class="gd-code"><h3>Giáo viên giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +
       '<section class="gd-sec"><h2>Cài đặt</h2><ul class="gd-list">' + row('Lớp của em', '', gradeSwitch()) + role +
       row('Màu nền', '', '<div class="gd-seg"><button type="button" data-theme-toggle aria-pressed="' + dark + '">' + (dark ? 'Đổi sang sáng' : 'Đổi sang tối') + '</button></div>') +
       (u && u.cloud && u.role === 'student' ? go('Lưu kết quả', '<span data-mc-tt="' + mc().trangThai() + '">' + esc(mc().loi()) + '</span>', '#/tai-khoan') : u && u.cloud ? '' : go('Chuyển kết quả học', 'Mang kết quả sang máy khác hoặc bản có tài khoản', '#/chuyen-ket-qua')) +

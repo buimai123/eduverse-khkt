@@ -2,6 +2,17 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.6 — 24/12/2026
+
+Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn, app học như cũ.
+
+- Giáo viên: trang Hôm nay, Giao bài, Tiến độ. Giao đọc SGK, từ và câu, thí nghiệm, tự luyện, luyện nói và câu hỏi máy chấm; cho cả lớp hoặc từng em; lưu nháp, hẹn giờ mở, đổi hạn, gia hạn riêng, nhận xét song ngữ, tải bảng CSV chỉ có mã học sinh.
+- Học sinh: "Bài cô giao" ở đầu mục Học, xếp theo hạn.
+- Câu luyện tập: chỉ câu giáo viên đã duyệt; hỏi tiếng Anh trước, sai thì hỏi lại bằng tiếng Việt; điểm môn học và tiếng Anh tách riêng.
+- Bài lấy điểm: dùng câu riêng của giáo viên, chỉ lưu ở máy chủ; máy học sinh không nhận đáp án trước khi mọi em hết hạn.
+- Máy chủ chấm; mất mạng thì giữ câu trả lời và tự nộp khi có mạng; nộp trùng không tính hai lần.
+- Cơ sở dữ liệu: chạy `db/migrations/0003_giao_bai.sql` TRƯỚC khi triển khai bản này.
+
 ## 2.5 — 24/12/2026
 
 - Tin học 9 Bài 1 đến 8 và Bài 9a đến 13a: đọc SGK trang 5–54 rồi viết lại cả 13 bài. Giữ mục tiêu, trình tự, thuật ngữ của SGK; tình huống, số liệu, bài tập và hình đều tự soạn.
