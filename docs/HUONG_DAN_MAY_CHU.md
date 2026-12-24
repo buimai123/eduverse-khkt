@@ -18,6 +18,7 @@ Chưa đủ ba việc này thì chỉ dùng **dữ liệu mẫu**.
 3. Mở tệp `db/migrations/0001_nen_2_1.sql` trên GitHub, chép toàn bộ, dán vào, chọn **Execute**.
 4. Làm như vậy với `db/migrations/0002_duyet_hoc_lieu.sql` (từ bản 2.2). Đang dùng bản 2.1 thì tải bản sao lưu trước, chạy tệp này, rồi mới triển khai bản 2.2.
 5. Rồi `db/migrations/0003_giao_bai.sql` (từ bản 2.6, phần giao bài). Đang dùng bản cũ hơn thì cũng tải bản sao lưu trước, chạy tệp này, rồi mới triển khai bản 2.6. Muốn quay lại: chạy `0003_quay_lai.sql`, mất mọi bài đã giao và bài làm, tài khoản vẫn còn.
+6. Rồi `db/migrations/0004_thong_bao.sql` (từ bản 2.7, thông báo và nhắc bài). Đang dùng bản cũ hơn thì tải bản sao lưu trước, chạy tệp này, rồi mới triển khai bản 2.7. Muốn quay lại: chạy `0004_quay_lai.sql`, chỉ mất thông báo và yêu cầu giúp đỡ.
 
 Tạo thêm một cơ sở dữ liệu `eduverse-thu` theo đúng cách trên để thử.
 

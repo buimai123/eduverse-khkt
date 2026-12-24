@@ -2,6 +2,18 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.7 — 24/12/2026
+
+Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn.
+
+- Học sinh: mục Thông báo trong Tôi, có số thông báo mới. Báo khi có bài mới, đổi hạn, nhận xét, lời nhắc.
+- Nhắc tự động: bài còn dưới 24 giờ hoặc đã quá hạn mà chưa xong. Mỗi em tối đa một lời nhắc mỗi ngày, gộp nhiều bài; không nhắc từ 21 giờ đến 6 giờ sáng; em tắt được. App xét lúc em mở, không gửi tin ra ngoài.
+- Hai bài liền chưa làm: ngừng nhắc tự động, trang Hôm nay gợi ý thầy cô hỏi thăm riêng.
+- Giáo viên: nút Nhắc với 4 mẫu song ngữ, xem trước lời và người nhận; tin nhắn chung để chép sang nhóm lớp, không có mã học sinh.
+- Học sinh báo "Em cần thêm thời gian" hoặc "Em chưa hiểu chỗ này", chọn lí do có sẵn, không gõ chữ.
+- Phiếu đồng ý của phụ huynh ghi thêm các dữ liệu mới (phiên bản phiếu 2.7).
+- Cơ sở dữ liệu: chạy `db/migrations/0004_thong_bao.sql` TRƯỚC khi triển khai bản này.
+
 ## 2.6 — 24/12/2026
 
 Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn, app học như cũ.

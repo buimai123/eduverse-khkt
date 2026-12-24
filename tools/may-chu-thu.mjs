@@ -2,6 +2,8 @@
    Dùng đúng mã server/ và đúng tiêu đề bảo mật trong _headers. Không dùng cho học sinh thật. */
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { d1, taoEnv } from '../tests/_may-chu.mjs'; import { xuLi } from '../server/duong-goi.js'; import { root } from '../tests/_load.mjs';
+/* LECH_GIO=<số giờ>: dời đồng hồ máy chủ thử, để thử ban ngày hoặc ban đêm. */
+if (process.env.LECH_GIO) { const that = Date.now.bind(Date), l = Number(process.env.LECH_GIO) * 3600000; Date.now = () => that() + l; }
 const cong = Number(process.argv[2] || 8790), dist = path.join(root, 'dist'), env = { ...taoEnv(d1()), MOI_TRUONG: 'thu' };
 const LOAI = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
 const chung = {}; { let on = false; for (const l of fs.readFileSync(path.join(root, '_headers'), 'utf8').split('\n')) { if (/^\S/.test(l)) on = l.trim() === '/*'; else if (on && l.trim()) { const i = l.indexOf(':'); if (!/Strict-Transport/.test(l)) chung[l.slice(0, i).trim()] = l.slice(i + 1).trim(); } } }

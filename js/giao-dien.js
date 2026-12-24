@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.6 (24/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.7 (24/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -39,12 +39,12 @@
     ['hoc', 'Học', '#/', null],
     ['lab', 'Thí nghiệm', '#/thi-nghiem', /^#\/thi-nghiem/],
     ['noi', 'Luyện nói', '#/giao-tiep', /^#\/giao-tiep/],
-    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|hom-nay|giao-bai|tien-do|cau-rieng|quan-tri|cua-hang)/]
+    ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|hom-nay|giao-bai|thong-bao|tien-do|cau-rieng|quan-tri|cua-hang)/]
   ];
   function menu(cls) {
     const h = window.location.hash || '#/';
     let on = MENU.findIndex((m) => m[3] && m[3].test(h)); if (on < 0) on = 0;
-    return '<nav class="' + cls + '" aria-label="Mục chính">' + MENU.map((m, i) => '<a href="' + m[2] + '"' + (i === on ? ' aria-current="page"' : '') + '>' + ic(m[0]) + '<span>' + m[1] + '</span></a>').join('') + '</nav>';
+    return '<nav class="' + cls + '" aria-label="Mục chính">' + MENU.map((m, i) => '<a href="' + m[2] + '"' + (i === on ? ' aria-current="page"' : '') + '>' + ic(m[0]) + '<span>' + m[1] + '</span>' + (m[0] === 'toi' && window.GiaoBai ? window.GiaoBai.dauSo() : '') + '</a>').join('') + '</nav>';
   }
   function nav(logo) {
     const u = user();
@@ -191,7 +191,7 @@
     const role = u ? '' : row('Em dùng với vai trò', '', '<div class="gd-seg" role="radiogroup" aria-label="Vai trò"><button type="button" role="radio" data-role-set="student" aria-checked="' + !teacher() + '">Học sinh</button><button type="button" role="radio" data-role-set="teacher" aria-checked="' + teacher() + '">Giáo viên</button></div>');
     return '<main id="main" class="gd-page gd-page--mid"><header class="gd-ph"><h1>' + (u ? esc(u.name || u.username) : 'Tôi') + '</h1>' + (u ? '<a class="gd-btn" href="#/tai-khoan">Xem hồ sơ</a>' : '') + '</header>' +
       (u ? '' : coTk() ? '<div class="gd-login"><p><b>Đăng nhập để giữ kết quả học</b>Không đăng nhập em vẫn học và làm thí nghiệm bình thường.</p><button type="button" class="gd-btn gd-btn--sea" data-auth-open="login">Đăng nhập</button></div>' : '<div class="gd-login"><p><b>Bản học không cần tài khoản</b>Kết quả học nằm trên máy này. ' + (mc().diaChi ? 'Bản có tài khoản: <a href="' + esc(mc().diaChi) + '">' + esc(mc().diaChi) + '</a>' : 'Khi nhà trường mở bản có tài khoản, thầy cô sẽ gửi địa chỉ.') + '</p></div>') +
-      (subs.length ? '<section class="gd-sec"><h2>Em đã học</h2><ul class="gd-list">' + subs.map((g) => { const p = progress(g); return '<li><a class="gd-row gd-c-' + sub(g)[0] + '" href="#/' + g.slug + '"><span class="gd-row__p"><b>' + sub(g)[2] + '</b>' + bar(p.p) + '</span><small>' + p.d + '/' + p.n + ' bài</small></a></li>'; }).join('') + '</ul></section>' : '') +
+      window.GiaoBai.dongTb() + (subs.length ? '<section class="gd-sec"><h2>Em đã học</h2><ul class="gd-list">' + subs.map((g) => { const p = progress(g); return '<li><a class="gd-row gd-c-' + sub(g)[0] + '" href="#/' + g.slug + '"><span class="gd-row__p"><b>' + sub(g)[2] + '</b>' + bar(p.p) + '</span><small>' + p.d + '/' + p.n + ' bài</small></a></li>'; }).join('') + '</ul></section>' : '') +
       (u && u.cloud && u.kind !== 'hs' ? '<section class="gd-sec"><h2>Việc của thầy cô</h2><ul class="gd-list">' + (u.kind === 'qt' ? go('Quản trị', 'Giáo viên, sao lưu, nhật kí', '#/quan-tri') : go('Hôm nay', 'Giao bài, xem tiến độ, nhận xét', '#/hom-nay') + go('Câu lấy điểm của tôi', 'Đề riêng, chỉ thầy cô thấy', '#/cau-rieng') + go('Lớp của tôi', 'Mã học sinh, thẻ đăng nhập, phiếu đồng ý', '#/lop')) + '</ul></section>' : '') +
       '<section class="gd-sec"><h2>Từ vựng và lớp học</h2><ul class="gd-list">' + go('Sổ từ của em', 'Các từ em đã đánh dấu sao', '#/so-tu') + go('Từ vựng Toán', 'Lớp 6 đến lớp 9', '#/tu-vung-toan') + '</ul>' +
       (window.Classroom && !teacher() && !(u && u.cloud) ? '<div class="gd-code"><h3>Giáo viên giao bài?</h3>' + window.Classroom.joinForm() + '</div>' : '') + '</section>' +

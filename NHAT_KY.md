@@ -156,3 +156,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** thiết kế bảng dữ liệu, viết phần máy chủ, màn hình giáo viên và học sinh, viết kiểm thử (40 mã mẫu nộp cùng lúc, mất mạng, nộp trùng, hết hạn giữa chừng, quyền truy cập).
 
 **Cần người thật:** duyệt câu hỏi, soạn câu lấy điểm, chạy trên Cloudflare của nhà trường, thử với giáo viên và học sinh.
+
+## 24/12/2026 — Bản 2.7: nhắc nhở và thông báo
+
+**Người dùng quyết định:** làm Giai đoạn 4 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** viết luật nhắc (giờ Việt Nam, một lời mỗi ngày, không nhắc ban đêm, ngừng khi hai bài liền chưa làm), thông báo trong tài khoản, nút xin giúp của học sinh, mẫu lời nhắc song ngữ, kiểm thử.
+
+**Cần người thật:** giáo viên duyệt lời nhắc và câu tiếng Anh; nhà trường duyệt phiếu đồng ý bản mới; kiểm lại thời gian ước tính của mỗi bài.

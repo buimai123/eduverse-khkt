@@ -2,7 +2,8 @@
    GIAO BÀI, THEO DÕI TIẾN ĐỘ, LÀM BÀI (chỉ chạy khi có máy chủ)
    --------------------------------------------------------------------------
    Giáo viên: #/hom-nay · #/giao-bai[/<lớp>[/<bài>[/<mã nháp>]]] · #/tien-do/<mã>[/em/<id>] · #/cau-rieng[/moi/<bài>|/sua/<id>]
-   Học sinh:  "Bài cô giao" ở đầu mục Học · #/bai-co-giao/<mã>[/lam|/ket-qua]
+   Nhắc bài:  #/tien-do/<mã>/nhac[/<id em>]
+   Học sinh:  "Bài cô giao" ở đầu mục Học · #/bai-co-giao/<mã>[/lam|/ket-qua] · #/thong-bao
    Máy chủ chấm và quyết định quyền; ở đây chỉ vẽ. Bài lấy điểm: máy học sinh không bao giờ nhận đáp án trước hạn.
    ========================================================================== */
 (function () {
@@ -59,9 +60,10 @@
   async function homNay() {
     const l = ++luot; doi(); const r = await goiMay('GET', '/today'); if (l !== luot) return; if (!r.ok) { loi(r); return; } S.hn = r; const n = bayGio();
     const gap = r.bai.filter((b) => b.tt === 'giao' && b.mo <= n && b.han > n && b.han < n + 864e5 && b.dem.xong < b.dem.n);
-    const dong = (b) => di(esc(b.ten), (b.mo > n ? 'Mở lúc ' + luc(b.mo) : 'Hạn ' + luc(b.han) + ' (' + conLai(b.han - n) + ')') + '<br>' + (demChu(b.dem) || ''), '#/tien-do/' + b.id, b.dem.tre ? '<em class="mc-n mc-n--do">' + b.dem.tre + ' trễ</em>' : '');
+    const dong = (b) => di(esc(b.ten), (b.mo > n ? 'Mở lúc ' + luc(b.mo) : 'Hạn ' + luc(b.han) + ' (' + conLai(b.han - n) + ')') + '<br>' + (demChu(b.dem) || ''), '#/tien-do/' + b.id, b.dem.hoi ? '<em class="mc-n mc-n--vang">' + b.dem.hoi + ' em cần giúp</em>' : b.dem.tre ? '<em class="mc-n mc-n--do">' + b.dem.tre + ' trễ</em>' : '');
     trang('Hôm nay', (r.lop.length ? '' : '<p class="gd-empty">Thầy cô chưa có lớp nào. <a href="#/lop">Tạo lớp và mã học sinh</a> trước, rồi giao bài.</p>') +
       (gap.length ? '<div class="gd-empty gb-gap"><p><b>Sắp hết hạn, còn em chưa xong</b></p>' + ul(gap.map((b) => di('Lớp ' + esc(b.maLop) + ': còn ' + (b.dem.n - b.dem.xong) + ' em', esc(b.ten) + ', ' + conLai(b.han - n), '#/tien-do/' + b.id)).join('')) + '</div>' : '') +
+      (r.hoiTham.length ? '<div class="gd-empty gb-gap"><p><b>Nên hỏi thăm riêng</b><small>Hai bài gần nhất các em chưa làm. App đã ngừng nhắc tự động.</small></p>' + ul(r.hoiTham.map((x) => di(esc(x.ma), 'Xem bài và gửi lời riêng', '#/tien-do/' + x.bai + '/em/' + x.id)).join('')) + '</div>' : '') +
       r.lop.map((c) => { const B = r.bai.filter((b) => b.lop === c.id), nhap = B.filter((b) => b.tt === 'nhap'), nay = B.filter((b) => b.tt !== 'nhap' && b.han > n - 3 * 864e5), cu = B.filter((b) => b.tt !== 'nhap' && b.han <= n - 3 * 864e5);
         return '<section class="gd-sec"><div class="gd-h"><h2>Lớp ' + esc(c.ma) + '</h2><a class="gd-btn gd-btn--sea" href="#/giao-bai/' + c.id + '">Giao bài</a></div>' + (c.dongY < c.n ? '<p><small>' + (c.n - c.dongY) + ' em chưa có phiếu đồng ý nên chưa nhận được bài trên app. <a href="#/lop/' + c.id + '/dong-y">Ghi nhận phiếu</a></small></p>' : '') +
           (nay.length ? ul(nay.map(dong).join('')) : '<p class="gd-empty">Chưa có bài nào đang giao.</p>') + (nhap.length ? '<h3>Bản nháp</h3>' + ul(nhap.map((b) => di(esc(b.ten), 'Học sinh chưa thấy bài này', '#/giao-bai/' + c.id + '/' + b.bai + '/' + b.id)).join('')) : '') +
@@ -103,12 +105,15 @@
   /* ---------- Tiến độ ---------- */
   async function tienDo(p) {
     const l = ++luot; doi(); const r = await goiMay('GET', p[2] === 'em' ? '/task/student?id=' + p[1] + '&em=' + p[3] : '/task?id=' + p[1]); if (l !== luot) return; if (!r.ok) { loi(r, veHn); return; } S.td = r; S.loc = '';
-    if (p[2] === 'em') motEm(r); else veTienDo();
+    if (p[2] === 'em') motEm(r); else if (p[2] === 'nhac') { S.nhac = p[3] ? [Number(p[3])] : null; veNhac(r); } else veTienDo();
   }
   function veTienDo() {
     const r = S.td, b = r.bai, n = bayGio(), E = r.em.filter((x) => !S.loc || x.tt === S.loc), het = n > b.han, treo = r.em.filter((x) => x.tt === 'tre').map((x) => x.id), coDiem = r.em.filter((x) => x.diem);
+    const con = r.dem.n - r.dem.xong, hoi = r.em.filter((x) => x.hoi.some((h) => !h.xong));
     const V = viecCua(b.bai), tenV = (k) => (V.find((v) => v[0] === k) || [k, k])[1];
     trang('Tiến độ', '<p class="gb-ten"><b>' + esc(b.ten) + '</b><br>Lớp ' + esc(b.maLop) + '. ' + (b.mo > n ? 'Mở lúc ' + luc(b.mo) + '. ' : '') + 'Hạn ' + luc(b.han) + ' (' + conLai(b.han - n) + ')</p>' +
+      (hoi.length ? '<div class="gd-empty gb-gap"><p><b>Em đang cần thầy cô giúp</b></p>' + ul(hoi.map((x) => di(esc(x.ma), x.hoi.filter((h) => !h.xong).map(chuHoi).join('<br>'), '#/tien-do/' + b.id + '/em/' + x.id)).join('')) + '</div>' : '') +
+      (con && b.mo <= n ? '<p class="mc-act"><a class="gd-btn gd-btn--sea" href="#/tien-do/' + b.id + '/nhac">Nhắc ' + con + ' em chưa xong</a></p>' : '') +
       '<div class="gb-loc" role="group" aria-label="Lọc theo trạng thái">' + ['chua', 'dang', 'xong', 'tre'].map((k) => '<button type="button" data-gb="loc" data-k="' + k + '" aria-pressed="' + (S.loc === k) + '" class="gb-loc--' + TT[k][2] + '"><b>' + r.dem[k] + '</b><span><span aria-hidden="true">' + TT[k][0] + '</span> ' + TT[k][1] + '</span></button>').join('') + '</div>' +
       (E.length ? ul(E.map((x) => di(esc(x.ma), (x.diem ? 'Lần đầu: ' + diem(x.diem.dau) + (x.diem.soLuot > 1 ? '. Tốt nhất: ' + diem(x.diem.tot) : '') : x.tt === 'dang' ? 'Đã làm: ' + (b.viec.filter((v) => x.lam[v]).map(tenV).map(esc).join(', ') || 'đang trả lời câu hỏi') : '') + (x.giaHan ? (x.diem || x.tt === 'dang' ? '. ' : '') + 'Hạn riêng ' + luc(x.han) : '') + (x.nxLuc ? '. Đã nhận xét' : ''), '#/tien-do/' + b.id + '/em/' + x.id, nhanTt(x.tt, x.muon))).join(''), 'mc-ds gb-ds') : '<p class="gd-empty">Không có em nào ở trạng thái này.</p>') +
       '<p><small>' + (b.viec.length ? 'Các việc như đọc SGK, thí nghiệm do học sinh tự ghi đã làm. ' : '') + (b.loai ? 'Câu hỏi do máy chủ chấm. ' : '') + (coDiem.length ? (b.loai === 'lt' ? 'Điểm môn học tính cả câu đúng khi hỏi lại bằng tiếng Việt; điểm tiếng Anh là số câu đúng ngay khi hỏi tiếng Anh. ' : '') + 'Kết quả để tham khảo, thầy cô quyết định điểm chính thức.' : '') + '</small></p>' +
@@ -116,10 +121,31 @@
       sec('Hạn nộp', form('han', o('han', 'Đổi hạn cho cả lớp', 'type="datetime-local" required value="' + oNgay(het ? macDinh() : b.han) + '"') + '<p class="mc-act">' + nut('Lưu hạn cả lớp', '', '', ' value="lop"') + (treo.length ? nut('Chỉ gia hạn ' + treo.length + ' em trễ', '', '', ' value="tre"') : '') + '</p>')) +
       sec('Khác', '<p class="mc-act">' + nut('Tải bảng kết quả (CSV)', 'csv') + '<a class="gd-btn" href="#/giao-bai/' + b.lop + '/' + b.bai + '">Giao lại bài này</a>' + nut('Xoá bài đã giao', 'xoa', 'mc-do') + '</p>'), veHn);
   }
+  /* ---------- Nhắc bài: chọn mẫu, xem trước lời và người nhận, rồi gửi ---------- */
+  const LY = { gio: { ten: 'Em cần thêm thời gian', 'nhieu-bai': 'Em đang có nhiều bài', 'may-mang': 'Máy hoặc mạng trục trặc', cham: 'Em cần làm chậm hơn', khac: 'Em sẽ nói riêng với thầy cô' }, hieu: { ten: 'Em chưa hiểu chỗ này', 'tu-anh': 'Từ và câu tiếng Anh', bai: 'Phần bài học trong sách', tn: 'Phần thí nghiệm', cau: 'Phần câu hỏi' } };
+  const chuHoi = (h) => LY[h.loai].ten + ': ' + LY[h.loai][h.ly].charAt(0).toLowerCase() + LY[h.loai][h.ly].slice(1);
+  const LOI_NHAC = [['nhe', 'Nhắc nhẹ', 'truoc'], ['sap', 'Sắp hết hạn', 'truoc'], ['tre', 'Đã quá hạn', 'sau'], ['kho', 'Mời em hỏi', '']];
+  const tinChung = (b) => (b.han > bayGio() ? 'Lớp ' + b.maLop + ' ơi, bài “' + b.ten + '” có hạn lúc ' + luc(b.han) + '. Các em mở EduVerse, vào mục Học để làm nhé.' : 'Lớp ' + b.maLop + ' ơi, bài “' + b.ten + '” đã hết hạn. Em nào cần thêm thời gian thì mở bài trong EduVerse, bấm “Em cần thêm thời gian” để báo thầy cô nhé.') + '\nCheck EduVerse for your task. You can ask your teacher for help.';
+  function veNhac(r) {
+    const b = r.bai, x = S.nhac && r.em.find((e) => e.id === S.nhac[0]), han = x ? x.han : b.han, M2 = LOI_NHAC.filter((m) => !m[2] || (m[2] === 'truoc') === (han >= bayGio()));
+    trang(x ? 'Nhắc ' + esc(x.ma) : 'Nhắc bài', '<p class="gb-ten"><b>' + esc(b.ten) + '</b><br>Hạn ' + luc(han) + '</p>' + form('nhac', '<fieldset class="gb-fs"><legend>Chọn lời nhắc</legend>' + M2.map((m, i) => chon('radio', 'mau', m[0], m[1], i === 0)).join('') + '</fieldset><div class="gb-xem" data-gb-xem aria-live="polite"><p>Đang xem trước…</p></div>' + nut('Gửi lời nhắc', '', 'gd-btn--sea', ' disabled')) +
+      (x ? '' : sec('Tin nhắn chung cho nhóm lớp', '<p>Thầy cô chép tin này sang nhóm lớp nếu cần. Tin không có mã học sinh, không nêu ai chưa làm.</p><div class="mc-f"><label class="mc-o"><span>Tin nhắn</span><textarea rows="8" data-gb-tin>' + esc(tinChung(b)) + '</textarea></label></div><p class="mc-act">' + nut('Chép tin nhắn', 'chep') + '</p>')), ['#/tien-do/' + b.id + (x ? '/em/' + x.id : ''), x ? x.ma : 'Tiến độ']);
+    xemNhac();
+  }
+  async function xemNhac() {
+    const f = document.querySelector('[data-gb-f=nhac]'); if (!f) return; const k = f.querySelector('[data-gb-xem]'), b = f.querySelector('[type=submit]'), m = ds(f, 'mau')[0]; b.disabled = true;
+    const r = await M.api('POST', '/task/remind', { id: S.td.bai.id, mau: m, em: S.nhac || undefined, xem: true }); if (!f.isConnected || ds(f, 'mau')[0] !== m) return; if (!r.ok) { k.innerHTML = '<p>' + esc(r.error) + '</p>'; return; }
+    const n = r.nhan.length, bo = [r.boXong ? r.boXong + ' em đã xong' : '', r.daNhac.length ? r.daNhac.length + ' em đã có lời nhắc trong ngày (' + r.daNhac.map(esc).join(', ') + ')' : '', r.khacMau.length ? r.khacMau.length + ' em có hạn riêng nên mẫu này không hợp (' + r.khacMau.map(esc).join(', ') + ')' : ''].filter(Boolean);
+    k.innerHTML = (n ? '<blockquote class="ct-yc"><small>Em sẽ thấy</small>' + esc(r.vi) + '<span lang="en">' + esc(r.en) + '</span></blockquote><p><b>Gửi cho ' + n + ' em:</b> ' + r.nhan.map(esc).join(', ') + '</p>' + (r.hien ? '<p>Bây giờ là giờ nghỉ. Các em sẽ thấy lúc ' + luc(r.hien) + '.</p>' : '') : '<p><b>Không còn em nào để nhắc bằng mẫu này.</b></p>') + (bo.length ? '<p><small>Không gửi cho ' + bo.join('; ') + '.</small></p>' : '') +
+      (r.tham.length ? '<p class="gd-empty">' + r.tham.map(esc).join(', ') + ' đã hai bài liền chưa làm. Thầy cô nên hỏi thăm riêng thay vì chỉ nhắc.</p>' : '');
+    b.disabled = !n; b.textContent = n ? 'Gửi lời nhắc cho ' + n + ' em' : 'Gửi lời nhắc';
+  }
   const MAU = [['Em làm tốt lắm. Well done!', 'Khen'], ['Em đọc lại SGK phần này rồi thử lần nữa nhé. Read this part again and try once more.', 'Cần đọc lại'], ['Em hiểu bài rồi, mình ôn thêm từ tiếng Anh nhé. You understand the lesson. Let’s review the English words.', 'Ôn từ tiếng Anh'], ['Em gặp thầy cô để cùng xem lại bài nhé. Let’s look at this lesson together.', 'Cùng xem lại']];
   function motEm(r) {
     const b = r.bai, x = r.em, V = viecCua(b.bai), rg = b.loai === 'ld';
     trang(esc(x.ma), '<p class="gb-ten"><b>' + esc(b.ten) + '</b></p><p class="ct-dau">' + nhanTt(x.tt, x.muon) + '<span>Hạn ' + luc(x.han) + (x.giaHan ? ' (đã gia hạn)' : '') + '</span></p>' +
+      (x.hoi.length ? '<div class="gd-empty gb-gap"><p><b>Em báo với thầy cô</b></p>' + x.hoi.map((h) => '<p>' + chuHoi(h) + (h.xong ? ' <em class="mc-n mc-n--xanh">✓ Đã trả lời</em>' : '') + '</p>').join('') + (x.hoi.some((h) => !h.xong) ? '<p class="mc-act">' + (x.hoi.some((h) => !h.xong && h.loai === 'gio') ? nut('Gia hạn cho em', 'toi-han', 'gd-btn--sea') : '') + (x.hoi.some((h) => !h.xong && h.loai === 'hieu') ? nut('Viết lời giúp em', 'toi-nx', 'gd-btn--sea') : '') + nut('Đã trao đổi trực tiếp', 'hoi-xong') + '</p>' : '') + '</div>' : '') +
+      (x.tt !== 'xong' && b.mo <= bayGio() ? '<p class="mc-act"><a class="gd-btn" href="#/tien-do/' + b.id + '/nhac/' + x.id + '">Nhắc riêng em này</a></p>' : '') +
       (b.viec.length ? sec('Việc em tự ghi', ul(b.viec.map((k) => '<li class="gd-row"><span><b>' + esc((V.find((v) => v[0] === k) || [k, k])[1]) + '</b><small>' + (x.lam[k] ? 'Ghi đã làm lúc ' + luc(x.lam[k]) : 'Chưa ghi') + '</small></span></li>').join(''))) : '') +
       (b.loai ? sec(LOAI[b.loai], r.luot.length ? r.luot.map((t, i) => '<details class="mc-tay"' + (i === 0 ? ' open' : '') + '><summary>Lượt ' + t.n + ': ' + (t.nop ? diem(t) + ', nộp lúc ' + luc(t.nop) : 'đang làm') + '</summary>' + ul(r.cau.map((q, j) => { const a = t.tl.filter((z) => z.i === j), d1 = a.find((z) => z.vong === 1), d2 = a.find((z) => z.vong === 2), ch = (z) => rich(q.chon[z.chon][0] || q.chon[z.chon][1], rg);
         return '<li class="gd-row gb-tl"><span><b>' + (j + 1) + '. ' + rich(q.vi || q.en, rg) + '</b><small>' + (!d1 ? 'Chưa trả lời' : (rg ? 'Em chọn: ' : 'Hỏi tiếng Anh: ') + ch(d1) + (d1.ok ? ' (đúng)' : ' (chưa đúng)')) + (d2 ? '<br>Hỏi lại tiếng Việt: ' + ch(d2) + (d2.ok ? ' (đúng, có thể vướng tiếng Anh)' : ' (chưa đúng, có thể chưa hiểu bài)') : '') + ((d2 || d1 || { ok: 0 }).ok ? '' : '<br>Đáp án: ' + rich(q.chon[q.dung][0] || q.chon[q.dung][1], rg)) + '</small></span></li>'; }).join('')) + '</details>').join('') : '<p class="gd-empty">Em chưa làm câu hỏi.</p>') : '') +
@@ -169,9 +195,31 @@
   }
   function motBai(b, ve) {
     const V = viecCua(b.bai), cho = choNop().find((x) => x.id === b.id);
-    trang(esc(b.ten), '<p class="ct-dau">' + nhanTt(b.tt, b.muon) + '<span>' + nhacHan(b) + (b.giaHan ? '. Cô đã gia hạn cho em' : '') + '</span></p>' + (b.nxLuc ? '<blockquote class="ct-yc"><small>Nhận xét của thầy cô</small>' + esc(b.nx) + '</blockquote>' : '') +
+    trang(esc(b.ten), '<p class="ct-dau">' + nhanTt(b.tt, b.muon) + '<span>' + nhacHan(b) + (b.giaHan ? '. Thầy cô đã gia hạn cho em' : '') + '</span></p>' + (b.nxLuc ? '<blockquote class="ct-yc"><small>Nhận xét của thầy cô</small>' + esc(b.nx) + '</blockquote>' : '') +
       '<ol class="gb-buoc">' + b.viec.map((k) => { const v = V.find((x) => x[0] === k) || [k, k, '#/', false], d = b.lam[k]; return '<li class="' + (d ? 'is-xong' : '') + '"><b>' + esc(v[1]) + '</b><p class="mc-act"><a class="gd-btn' + (d ? '' : ' gd-btn--sea') + '" href="' + v[2] + '"' + (v[3] ? ' target="_blank" rel="noopener noreferrer"' : '') + '>Mở</a>' + nut(d ? '✓ Em đã làm xong' : 'Em đã làm xong', 'viec', d ? 'gb-da' : '', ' data-id="' + b.id + '" data-v="' + k + '" aria-pressed="' + !!d + '"') + '</p></li>'; }).join('') +
-      (b.loai ? '<li class="' + (b.nop ? 'is-xong' : '') + '"><b>' + LOAI[b.loai] + ', ' + b.soCau + ' câu</b><p>' + (b.loai === 'ld' ? 'Em có ' + b.luot + ' lượt. Đáp án hiện sau khi hết hạn.' : 'Câu tiếng Anh nào chưa đúng, app hỏi lại bằng tiếng Việt. Không lấy điểm vào sổ.') + (b.diem ? '<br>Tốt nhất: ' + diem(b.diem.tot) + '.' : '') + '</p>' + (cho ? '<p class="gd-empty"><b>Bài đang chờ mạng để nộp.</b> Giữ trang này mở, có mạng app tự gửi.</p>' : '') + '<p class="mc-act">' + (b.lamDuoc ? '<a class="gd-btn' + (b.nop ? '' : ' gd-btn--sea') + '" href="#/bai-co-giao/' + b.id + '/lam">' + (b.dangDo ? 'Làm tiếp' : b.nop ? 'Làm lượt ' + (b.nop + 1) : 'Bắt đầu làm') + '</a>' : '') + (b.nop ? '<a class="gd-btn" href="#/bai-co-giao/' + b.id + '/ket-qua">Xem kết quả</a>' : '') + '</p></li>' : '') + '</ol>', ve);
+      (b.loai ? '<li class="' + (b.nop ? 'is-xong' : '') + '"><b>' + LOAI[b.loai] + ', ' + b.soCau + ' câu</b><p>' + (b.loai === 'ld' ? 'Em có ' + b.luot + ' lượt. Đáp án hiện sau khi hết hạn.' : 'Câu tiếng Anh nào chưa đúng, app hỏi lại bằng tiếng Việt. Không lấy điểm vào sổ.') + (b.diem ? '<br>Tốt nhất: ' + diem(b.diem.tot) + '.' : '') + '</p>' + (cho ? '<p class="gd-empty"><b>Bài đang chờ mạng để nộp.</b> Giữ trang này mở, có mạng app tự gửi.</p>' : '') + '<p class="mc-act">' + (b.lamDuoc ? '<a class="gd-btn' + (b.nop ? '' : ' gd-btn--sea') + '" href="#/bai-co-giao/' + b.id + '/lam">' + (b.dangDo ? 'Làm tiếp' : b.nop ? 'Làm lượt ' + (b.nop + 1) : 'Bắt đầu làm') + '</a>' : '') + (b.nop ? '<a class="gd-btn" href="#/bai-co-giao/' + b.id + '/ket-qua">Xem kết quả</a>' : '') + '</p></li>' : '') + '</ol>' + xinGiup(b), ve);
+  }
+  /* Xin giúp: hai nút, lí do có sẵn, không có ô gõ chữ. */
+  function xinGiup(b) {
+    return sec('Em cần giúp?', ['gio', 'hieu'].filter((k) => k === 'hieu' || b.tt !== 'xong').map((k) => { const h = b.hoi.find((x) => x.loai === k), l = LY[k];
+      if (h && !h.xong) return '<div class="gd-empty gb-giup"><p><b>Đã báo thầy cô</b>' + chuHoi(h) + '</p>' + nut('Rút lại', 'thoi-hoi', '', ' data-id="' + b.id + '" data-l="' + k + '"') + '</div>';
+      return '<details class="gb-hoi2"><summary>' + l.ten + '</summary><p>' + (k === 'gio' ? 'Vì sao em cần thêm thời gian?' : 'Em chưa hiểu phần nào?') + '</p><div class="gb-ly">' + Object.keys(l).filter((x) => x !== 'ten').map((x) => nut(l[x], 'hoi', '', ' data-id="' + b.id + '" data-l="' + k + '" data-y="' + x + '"')).join('') + '</div></details>'; }).join('') + '<p><small>Chỉ thầy cô dạy lớp em thấy.</small></p>');
+  }
+
+  /* ---------- Thông báo của học sinh ---------- */
+  let TB = null, tbLuc = 0;
+  const soMoi = () => (TB && laHs() ? TB.chua : 0), dauSo = () => { const n = soMoi(); return n ? '<em class="gd-so"><span aria-hidden="true">' + (n > 9 ? '9+' : n) + '</span><span class="sr-only">, ' + n + ' thông báo mới</span></em>' : ''; };
+  const veSo = () => { document.querySelectorAll('.gd-menu a[href="#/toi"], .gd-tabs a[href="#/toi"]').forEach((a) => { const e = a.querySelector('.gd-so'); if (e) e.remove(); a.insertAdjacentHTML('beforeend', dauSo()); }); const d = document.querySelector('[data-gb-tb]'); if (d) d.innerHTML = dongTb(); };
+  const dongTb = () => { const n = soMoi(); return '<a class="gd-row" href="#/thong-bao"><span><b>Thông báo</b><small>' + (n ? n + ' thông báo mới' : 'Bài mới, hạn nộp, nhận xét') + '</small></span>' + window.Gd.ic('next') + '</a>'; };
+  async function taiTb(ep) { if (!M.co() || !laHs() || (!ep && Date.now() - tbLuc < 60000)) return TB ? { ok: true } : null; tbLuc = Date.now(); const r = await goiMay('GET', '/notices'); if (r.ok) { TB = r; veSo(); } return r; }
+  M.sanSang.then((c) => { if (c) taiTb(true); }); window.addEventListener('hashchange', () => taiTb()); document.addEventListener('visibilitychange', () => { if (!document.hidden) taiTb(); });
+  async function thongBao() {
+    const l = ++luot; doi(); const r = await taiTb(true); if (l !== luot) return; if (!r || !r.ok) { loi(r || { error: 'Chưa xem được.' }, ['#/toi', 'Tôi']); return; }
+    veTb(); const moi = TB.ds.filter((x) => x.moi).map((x) => x.id); if (moi.length && (await M.api('POST', '/notices/read', { ids: moi })).ok) { TB.ds.forEach((x) => { x.moi = false; }); TB.chua = 0; veSo(); }
+  }
+  function veTb() {
+    trang('Thông báo', (TB.ds.length ? '<ul class="gb-tb">' + TB.ds.map((x) => '<li' + (x.moi ? ' class="is-moi"' : '') + '><a href="#/bai-co-giao/' + x.bai + '"><p class="gb-tb__t"><b>' + esc(x.ten) + '</b>' + (x.moi ? '<em class="mc-n mc-n--vang">Mới</em>' : '') + '</p><p>' + esc(x.vi).replace(/\n/g, '<br>') + '</p><p class="gb-tb__e" lang="en">' + esc(x.en) + '</p><small>' + luc(x.luc) + '</small></a></li>').join('') + '</ul>' : '<p class="gd-empty">Em chưa có thông báo nào. Khi thầy cô giao bài, app báo ở đây.</p>') +
+      sec('Nhắc tự động', '<p>Bài sắp hết hạn mà em chưa làm, app nhắc em một lần trong ngày. App không nhắc từ 21 giờ đến 6 giờ sáng.</p><p class="mc-act">' + nut(TB.tuDong ? 'Tắt nhắc tự động' : 'Bật nhắc tự động', 'tu-dong', '', ' aria-pressed="' + TB.tuDong + '"') + '</p><p><small>' + (TB.tuDong ? 'Đang bật.' : 'Đang tắt. Em vẫn nhận bài mới và lời thầy cô gửi.') + '</small></p>'), ['#/toi', 'Tôi']);
   }
 
   /* ---------- Làm câu hỏi ---------- */
@@ -224,6 +272,7 @@
     },
     han: async (f, k) => { const r = await M.api('POST', '/task/due', { id: S.td.bai.id, han: ms(f.han.value), em: k === 'tre' ? S.td.em.filter((x) => x.tt === 'tre').map((x) => x.id) : undefined }); if (!r.ok) return r.error; H.toast('Đã đổi hạn.'); go(window.location.hash); return ''; },
     'gia-han': async (f) => { const r = await M.api('POST', '/task/due', { id: S.td.bai.id, han: ms(f.han.value), em: [S.td.em.id] }); if (!r.ok) return r.error; H.toast('Đã gia hạn.'); go(window.location.hash); return ''; },
+    nhac: async (f) => { const r = await M.api('POST', '/task/remind', { id: S.td.bai.id, mau: ds(f, 'mau')[0], em: S.nhac || undefined }); if (!r.ok) return r.error; H.toast(r.gui ? 'Đã gửi lời nhắc cho ' + r.gui + ' em.' : 'Không còn em nào để nhắc.'); go('#/tien-do/' + S.td.bai.id); return ''; },
     nx: async (f) => { const r = await M.api('POST', '/task/note', { id: S.td.bai.id, em: S.td.em.id, nx: f.nx.value }); if (!r.ok) return r.error; H.toast(f.nx.value.trim() ? 'Đã gửi nhận xét.' : 'Đã bỏ nhận xét.'); go('#/tien-do/' + S.td.bai.id); return ''; },
     cau: async (f) => {
       const c = [0, 1, 2, 3].map((i) => [f['v' + i].value.trim(), f['e' + i].value.trim(), i]).filter((x) => x[0] || x[1]), d = ds(f, 'dung')[0], k = c.findIndex((x) => String(x[2]) === d); if (d === undefined) return 'Hãy đánh dấu đáp án đúng.'; if (k < 0) return 'Đáp án được đánh dấu đang để trống.';
@@ -235,8 +284,15 @@
     let t; try { t = await FORM[ten](f, k); } catch (x) { t = 'Có lỗi trên trang này. Hãy tải lại rồi thử lại.'; } if (f.isConnected) { m.textContent = t; delete f.dataset.ban; if (e.submitter) e.submitter.disabled = false; }
   });
   const chac = (t) => window.confirm(t);
+  const denO = (ten, o2) => { const x = document.querySelector('[data-gb-f="' + ten + '"]'); x.scrollIntoView({ block: 'center' }); x.elements[o2].focus({ preventScroll: true }); };
+  async function guiHoi(b, x, t) { b.disabled = true; const id = Number(b.dataset.id), r = await M.api('POST', '/my-tasks/ask', { id: id, ...x }); H.toast(r.ok ? t : r.error); if (!r.ok) { b.disabled = false; return; } const l = luot, y = window.scrollY; await taiBai(); if (l !== luot) return; const c = S.bai.find((z) => z.id === id); if (c) { motBai(c, ['#/', 'Học']); window.scrollTo(0, y); } }
   const BAM = {
     lai: () => go(window.location.hash),
+    chep: async (b) => { const t = document.querySelector('[data-gb-tin]'); let on = false; try { await navigator.clipboard.writeText(t.value); on = true; } catch (e) { t.focus(); t.select(); try { on = document.execCommand('copy'); } catch (x) { /* bỏ qua */ } } b.textContent = on ? '✓ Đã chép' : 'Hãy giữ vào ô chữ rồi chọn Sao chép'; },
+    'toi-han': () => denO('gia-han', 'han'), 'toi-nx': () => denO('nx', 'nx'),
+    'hoi-xong': async () => { const r = await M.api('POST', '/task/ask-done', { id: S.td.bai.id, em: S.td.em.id }); if (!r.ok) H.toast(r.error); go(window.location.hash); },
+    hoi: async (b) => guiHoi(b, { loai: b.dataset.l, ly: b.dataset.y }, 'Đã báo thầy cô.'), 'thoi-hoi': async (b) => guiHoi(b, { loai: b.dataset.l, bo: true }, 'Đã rút lại.'),
+    'tu-dong': async (b) => { b.disabled = true; const r = await M.api('POST', '/notices/auto', { bat: !TB.tuDong }); if (!r.ok) { H.toast(r.error); b.disabled = false; return; } TB.tuDong = !TB.tuDong; const y = window.scrollY; veTb(); window.scrollTo(0, y); },
     mon: (b) => { try { LS.setItem('eduverse.gb-mon', b.dataset.m); } catch (e) { /* bỏ qua */ } const x = b.closest('[data-gb-ds]'); x.innerHTML = danhSachBai(x.dataset.gbDs, (i) => (x.dataset.kieu === 'cau' ? '#/cau-rieng/moi/' : '#/giao-bai/' + x.dataset.lop + '/') + i); },
     loc: (b) => { const y = window.scrollY; S.loc = S.loc === b.dataset.k ? '' : b.dataset.k; veTienDo(); window.scrollTo(0, y); const n = document.querySelector('.gb-loc [data-k="' + b.dataset.k + '"]'); if (n) n.focus({ preventScroll: true }); },
     them: async () => { const r = await M.api('POST', '/task/add', { id: S.td.bai.id, em: S.td.chuaGiao.map((x) => x.id) }); H.toast(r.ok ? 'Đã giao thêm.' : r.error); go(window.location.hash); },
@@ -259,6 +315,7 @@
   };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button[data-gb]'); if (b && BAM[b.dataset.gb]) BAM[b.dataset.gb](b); });
   document.addEventListener('change', (e) => {
+    if (e.target.name === 'mau' && e.target.closest('[data-gb-f="nhac"]')) { xemNhac(); return; }
     const t = e.target, f = t.closest && t.closest('[data-gb-f="giao"]'); if (!f) return;
     if (t.name === 'loai') f.querySelectorAll('[data-gb-cau]').forEach((x) => { x.hidden = x.dataset.gbCau !== t.value; }); if (t.name === 'ai') f.querySelector('[data-gb-em]').hidden = t.value !== 'em';
     if (/^cau-/.test(t.name)) f.querySelector('[data-gb-dem="' + t.name.slice(4) + '"]').textContent = ds(f, t.name).length;
@@ -267,11 +324,11 @@
   /* ---------- Điều hướng ---------- */
   const GV = { 'hom-nay': homNay, 'giao-bai': giaoBai, 'tien-do': tienDo, 'cau-rieng': cauRieng };
   function render(p, h) {
-    const t = p[0]; if (!GV[t] && t !== 'bai-co-giao') return false; H = h;
+    const t = p[0]; if (!GV[t] && t !== 'bai-co-giao' && t !== 'thong-bao') return false; H = h;
     if (!M.co()) { doi(); const n = window.location.hash; M.sanSang.then((c) => { if (window.location.hash !== n) return; if (c) render(p, h); else trang('Giao bài', '<p class="gd-empty">Phần giao bài cần tài khoản và máy chủ của nhà trường. Địa chỉ này là bản học không cần tài khoản.</p><p class="mc-act"><a class="gd-btn" href="#/">Về trang Học</a></p>'); }); return true; }
     if (!em()) { go('#/dang-nhap'); return true; }
-    if (GV[t]) { if (laGv()) GV[t](p); else loi({ error: 'Trang này dành cho giáo viên.' }); } else if (!laHs()) loi({ error: 'Trang này dành cho học sinh.' }); else if (!p[1]) go('#/'); else baiEm(p);
+    if (GV[t]) { if (laGv()) GV[t](p); else loi({ error: 'Trang này dành cho giáo viên.' }); } else if (!laHs()) loi({ error: 'Trang này dành cho học sinh.' }); else if (t === 'thong-bao') thongBao(); else if (!p[1]) go('#/'); else baiEm(p);
     return true;
   }
-  window.GiaoBai = { render: render, theHoc: theHoc, viecCua: viecCua };
+  window.GiaoBai = { render: render, theHoc: theHoc, viecCua: viecCua, dauSo: dauSo, dongTb: () => (M.co() && laHs() ? '<section class="gd-sec"><ul class="gd-list"><li data-gb-tb>' + dongTb() + '</li></ul></section>' : '') };
 })();

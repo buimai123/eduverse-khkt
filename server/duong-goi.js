@@ -1,4 +1,4 @@
-/* Các đường gọi /api của EduVerse 2.6.
+/* Các đường gọi /api của EduVerse 2.7.
    Quy tắc: mọi đường gọi trừ ping, login, setup, restore đều kiểm tra phiên ở máy chủ; quyền xét theo cơ sở dữ liệu,
    không theo thứ trình duyệt gửi lên. Học sinh chỉ chạm được dữ liệu của mình; giáo viên chỉ lớp mình dạy;
    quản trị quản lí tài khoản, không xem được kết quả học. */
@@ -6,7 +6,7 @@ import { randHex, sha256, safeEq, dau, bamMatKhau, maNgauNhien, maHoa, giaiMa, b
 import { duongGiaoBai, xoaBaiLop } from './giao-bai.js';
 
 const PHUT = 60000, GIO = 60 * PHUT, NGAY = 24 * GIO;
-export const PHIEU = '2.1';                       // phiên bản phiếu đồng ý; đổi nội dung phiếu thì tăng số này
+export const PHIEU = '2.7';                       // phiên bản phiếu đồng ý; đổi nội dung phiếu thì tăng số này
 /* Các khoá tiến độ được lên máy chủ. Không có: kết quả lớp cô dán vào máy, khoá AI, biệt danh, bảng xếp hạng. Giống js/gop-du-lieu.js. */
 export const KHOA = ['sgk.prog', 'sgk.srs', 'sgk.words', 'sgk.mywords', 'sgk.talk', 'sgk.act', 'sgk.badges', 'sgk.coins', 'sgk.quests', 'sgk.wquests', 'sgk.grade', 'sgk.enfirst'];
 const MAX_VALUE = 200000, MAX_OPS = 20;
@@ -85,7 +85,7 @@ const ngayGiu = (v) => { const t = Number(v), now = Date.now(); if (!(t > now &&
 /* Xoá sạch một nhóm tài khoản ở MỌI bảng. Nhật kí giữ việc đã làm nhưng bỏ dấu vết người. */
 function xoaNguoi(env, ids) {
   const j = JSON.stringify(ids), co = '(SELECT value FROM json_each(?))';
-  return [...['ev_data', 'ev_ops', 'ev_consents', 'ev_sessions', 'ev_recovery', 'ev_requests', 'ev_class_teachers', 'ev_reviewers', 'ev_answers', 'ev_attempts', 'ev_targets', 'ev_private_items'].map((t) => q(env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)),
+  return [...['ev_data', 'ev_ops', 'ev_consents', 'ev_sessions', 'ev_recovery', 'ev_requests', 'ev_class_teachers', 'ev_reviewers', 'ev_answers', 'ev_attempts', 'ev_targets', 'ev_private_items', 'ev_notices', 'ev_asks', 'ev_prefs'].map((t) => q(env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)),
     q(env, 'UPDATE ev_reviews SET user_id = NULL WHERE user_id IN ' + co, j), q(env, 'UPDATE ev_consents SET by_user = NULL WHERE by_user IN ' + co, j), q(env, 'UPDATE ev_assignments SET by_user = NULL WHERE by_user IN ' + co, j), q(env, 'UPDATE ev_audit SET actor = NULL WHERE actor IN ' + co, j), q(env, 'UPDATE ev_audit SET target = NULL WHERE target IN ' + co, j),
     q(env, 'DELETE FROM ev_users WHERE id IN ' + co, j)];
 }
@@ -98,6 +98,7 @@ const BANG = {
   ev_reviewers: ['user_id', 'mon'], ev_reviews: ['item', 'hash', 'status', 'note', 'user_id', 'at'],
   ev_assignments: ['id', 'class_id', 'by_user', 'lesson', 'title', 'acts', 'kind', 'items', 'tries', 'open_at', 'due', 'status', 'made_at'], ev_targets: ['assignment_id', 'user_id', 'due', 'acts', 'note', 'note_at'],
   ev_attempts: ['id', 'assignment_id', 'user_id', 'n', 'start_at', 'end_at', 'hoc', 'hoc_max', 'anh', 'anh_max'], ev_answers: ['attempt_id', 'i', 'vong', 'user_id', 'item', 'lang', 'pick', 'ok', 'at'], ev_private_items: ['id', 'user_id', 'lesson', 'body', 'status', 'at'],
+  ev_notices: ['id', 'user_id', 'kind', 'ukey', 'assignment_id', 'data', 'made_at', 'show_at', 'read_at'], ev_asks: ['assignment_id', 'user_id', 'kind', 'reason', 'at', 'done_at'], ev_prefs: ['user_id', 'auto_off'],
   ev_requests: ['user_id', 'kind', 'at'], ev_audit: ['id', 'at', 'actor', 'action', 'class_id', 'target', 'note'], ev_ops: ['user_id', 'op', 'rev', 'at'], ev_data: ['user_id', 'key', 'value', 'rev', 'op', 'at']
 };
 const MON_DUYET = ['khtn'];
@@ -112,7 +113,7 @@ async function maMoMay(env, request, ma) {
 export const routes = {
   async 'GET /ping'({ env }) {
     const r = await one(env, "SELECT count(*) AS n FROM ev_users WHERE role = 'qt'");
-    return json({ ok: true, ban: '2.6', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
+    return json({ ok: true, ban: '2.7', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
   },
 
   /* ----- Mở máy lần đầu ----- */
@@ -231,9 +232,10 @@ export const routes = {
   async 'GET /my-data'(ctx) {
     const u = await vai(ctx, 'hs');
     const bg = await all(ctx.env, "SELECT a.title AS bai, a.due AS han, t.acts AS viecDaLam, t.note AS nhanXet, (SELECT json_group_array(json_object('luot', p.n, 'nop', p.end_at, 'diemMon', p.hoc, 'tren', p.hoc_max, 'diemTiengAnh', p.anh, 'trenTiengAnh', p.anh_max)) FROM ev_attempts p WHERE p.assignment_id = a.id AND p.user_id = t.user_id) AS luot FROM ev_targets t JOIN ev_assignments a ON a.id = t.assignment_id WHERE t.user_id = ? AND a.status <> 'nhap' AND a.open_at <= ? ORDER BY a.id", u.id, Date.now());
+    const tb = await all(ctx.env, 'SELECT kind AS loai, show_at AS luc, read_at AS docLuc FROM ev_notices WHERE user_id = ? ORDER BY id', u.id), hoi = await all(ctx.env, 'SELECT a.title AS bai, k.kind AS loai, k.reason AS lyDo, k.at AS luc FROM ev_asks k JOIN ev_assignments a ON a.id = k.assignment_id WHERE k.user_id = ?', u.id);
     const [d, c, s, y] = [await all(ctx.env, 'SELECT key, value, at FROM ev_data WHERE user_id = ? AND value IS NOT NULL ORDER BY key', u.id), await all(ctx.env, 'SELECT version, status, at FROM ev_consents WHERE user_id = ? ORDER BY id', u.id),
       await all(ctx.env, 'SELECT device, made_at, seen_at FROM ev_sessions WHERE user_id = ?', u.id), await one(ctx.env, 'SELECT at FROM ev_requests WHERE user_id = ?', u.id)];
-    return json({ ok: true, taiKhoan: { ma: u.username, lop: u.lop, tao: u.created_at, vaoGanNhat: u.last_login, giuDen: u.giu }, dongY: c, thietBi: s, tienDo: d, baiCoGiao: bg.map((x) => ({ ...x, viecDaLam: JSON.parse(x.viecDaLam), luot: JSON.parse(x.luot) })), yeuCauXoa: y ? y.at : null });
+    return json({ ok: true, taiKhoan: { ma: u.username, lop: u.lop, tao: u.created_at, vaoGanNhat: u.last_login, giuDen: u.giu }, dongY: c, thietBi: s, tienDo: d, baiCoGiao: bg.map((x) => ({ ...x, viecDaLam: JSON.parse(x.viecDaLam), luot: JSON.parse(x.luot) })), thongBao: tb, xinGiup: hoi, yeuCauXoa: y ? y.at : null });
   },
   async 'POST /my-data/delete-request'(ctx) {
     const u = await vai(ctx, 'hs'), b = await than(ctx.request);
@@ -284,7 +286,7 @@ export const routes = {
     if (!rut && (b.trangThai !== 'dong-y' || b.phieu !== PHIEU || b.daNhanPhieu !== true)) return loi(400, 'thieu-xac-nhan', 'Hãy xác nhận đã nhận phiếu có chữ kí của phụ huynh.');
     const j = JSON.stringify(em.filter((e) => !!e.consent === rut).map((e) => e.id)), co = '(SELECT value FROM json_each(?))';
     const st = [q(ctx.env, 'INSERT INTO ev_consents (user_id, version, status, at, by_user) SELECT value, ?, ?, ?, ? FROM json_each(?)', PHIEU, rut ? 'rut' : 'dong-y', now, u.id, j), q(ctx.env, 'UPDATE ev_users SET consent = ? WHERE id IN ' + co, rut ? 0 : 1, j), nhatKi(ctx.env, u.id, rut ? 'rut-dong-y' : 'ghi-dong-y', { lop: c.id, ai: em.length === 1 ? em[0].id : null, ghi: String(em.length) })];
-    if (rut) ['ev_data', 'ev_ops', 'ev_sessions', 'ev_answers', 'ev_attempts', 'ev_targets'].forEach((t) => st.push(q(ctx.env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)));
+    if (rut) ['ev_data', 'ev_ops', 'ev_sessions', 'ev_answers', 'ev_attempts', 'ev_targets', 'ev_notices', 'ev_asks', 'ev_prefs'].forEach((t) => st.push(q(ctx.env, 'DELETE FROM ' + t + ' WHERE user_id IN ' + co, j)));
     await ctx.env.DB.batch(st);
     return json({ ok: true });
   },
@@ -413,7 +415,7 @@ export async function xuLi(context) {
     return await fn({ request, env, url });
   } catch (e) {
     if (e instanceof Dung) return e.res;
-    if (/no such table: ev_(review|assignments|targets|attempts|answers|private)/i.test(String(e && e.message))) return loi(503, 'chua-nang-cap', 'Cơ sở dữ liệu chưa chạy đủ các tệp trong db/migrations. Báo quản trị.');
+    if (/no such table: ev_(review|assignments|targets|attempts|answers|private|notices|asks|prefs)/i.test(String(e && e.message))) return loi(503, 'chua-nang-cap', 'Cơ sở dữ liệu chưa chạy đủ các tệp trong db/migrations. Báo quản trị.');
     const ma = randHex(4); console.error('EduVerse ' + ma, e && e.stack || e);      // chi tiết chỉ nằm trong nhật kí Cloudflare
     return loi(500, 'may-chu', 'Máy chủ gặp lỗi. Hãy thử lại; nếu còn lỗi, báo quản trị mã ' + ma + '.');
   }
