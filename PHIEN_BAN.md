@@ -2,6 +2,18 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.8 — 24/12/2026
+
+Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn. Hiện chỉ có chủ đề Điện, KHTN 9.
+
+- Giáo viên: trang Năng lực. Phần nào nhiều em cần giúp xếp trước; ba nhóm gợi ý (có thể chưa hiểu bài, có thể vướng tiếng Anh, sẵn sàng học tiếp), đổi tay được; hiểu sai có thể gặp kèm hoạt động sửa 5 phút.
+- Giao lại: bấm một nút, app chọn sẵn đúng nhóm, đúng phần, ưu tiên câu các em chưa gặp; thầy cô xem lại rồi giao.
+- Hồ sơ từng em: so với chính em theo thời gian, nhận xét, in một trang A4.
+- Học sinh: "Em đã làm được" và "Lần tới thử" trong mục Tôi; không mức, không phần trăm, không nhãn yếu kém.
+- Cách tính viết bằng lời ở `docs/CACH_TINH_NANG_LUC.md`; thầy cô đổi được ngưỡng của lớp. Kết quả không lưu, tính lại mỗi lần mở.
+- Phiếu đồng ý của phụ huynh: phiên bản phiếu 2.8.
+- Cơ sở dữ liệu: chạy `db/migrations/0005_nang_luc.sql` TRƯỚC khi triển khai bản này.
+
 ## 2.7 — 24/12/2026
 
 Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn.

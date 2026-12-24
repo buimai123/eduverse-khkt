@@ -28,8 +28,8 @@
   const nutSgk = (y) => '<a class="gd-btn" target="_blank" rel="noopener noreferrer" href="' + sgk(y.trang) + '">Mở SGK trang ' + y.trang + '</a><a class="gd-btn" href="#/thi-nghiem/' + y.lab + '">Mở thí nghiệm</a>';
 
   /* ---------- Hiểu sai và hoạt động sửa ---------- */
-  function sua(bai) {
-    return Y.sua.filter((s) => !bai || s.bai === bai).map((s) => '<details class="ct-sua"><summary><span><b>' + esc(Y.hieuSai[s.hs]) + '</b><small>Bài ' + s.bai + ', sửa trong khoảng 5 phút</small></span></summary><ol>' + s.lam.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol><p class="ct-noi"><b lang="en">' + esc(s.noi[0]) + '</b>' + esc(s.noi[1]) + '</p><p class="mc-act"><a class="gd-btn gd-btn--sea" href="#/thi-nghiem/' + s.lab + '">Mở thí nghiệm</a></p></details>').join('');
+  function sua(bai, hs) {
+    return Y.sua.filter((s) => (!bai || s.bai === bai) && (!hs || s.hs === hs)).map((s) => '<details class="ct-sua"><summary><span><b>' + esc(Y.hieuSai[s.hs]) + '</b><small>Bài ' + s.bai + ', sửa trong khoảng 5 phút</small></span></summary><ol>' + s.lam.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol><p class="ct-noi"><b lang="en">' + esc(s.noi[0]) + '</b>' + esc(s.noi[1]) + '</p><p class="mc-act"><a class="gd-btn gd-btn--sea" href="#/thi-nghiem/' + s.lab + '">Mở thí nghiệm</a></p></details>').join('');
   }
 
   function tong() {

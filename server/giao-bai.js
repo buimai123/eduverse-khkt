@@ -3,6 +3,7 @@
    học sinh chỉ thấy bài của mình; giáo viên chỉ thấy lớp mình dạy; không có đường nào nhận điểm từ trình duyệt. */
 import { dau } from './ma-hoa.js';
 import { dauCau, cham, trangThai, tomTat, xao } from './cham.js';
+import { NGUONG, nguongOk, bangChung, tinhEm, tinhLop, choEm } from './nang-luc.js';
 import { ngayVn, hienLuc, haiLien, nhacTuDong, uocTinh, MAU, LY_DO, loi as loiBao } from './nhac.js';
 
 const PHUT = 60000, NGAY = 864e5, VIEC = ['sach', 'doc', 'tn', 'lam', 'noi'], DU_GIAY = PHUT;      // DU_GIAY: bù lúc mạng chậm khi vừa hết giờ
@@ -61,6 +62,21 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
       const lamDuoc = !!a.kind && (a.kind === 'ld' ? now <= han && (mo || nop < a.tries) : mo || (nop < a.tries && (now <= han || !nop)));
       return { ...g, maLop: undefined, han, phut: uocTinh(g.viec, g.soCau), giaHan: !!a.rieng, ...trangThai({ viec: g.viec, lam, cau: !!a.kind, luot, han, now }), lam, diem: tomTat(luot), nop, lamDuoc, dangDo: mo, nx: a.note, nxLuc: a.note_at, hoi: Q.filter((x) => x.assignment_id === a.id).map((x) => ({ loai: x.kind, ly: x.reason, xong: !!x.done_at })) }; });
   }
+
+  /* ---------- Năng lực ---------- */
+  /* Bằng chứng từ các bài A; dk, x: điều kiện chọn học sinh. Câu luyện tập phải còn đang được duyệt đúng bản đã giao. */
+  async function layBangChung(env, A, dk, ...x) {
+    await dongHetHan(env, A.map((a) => a.id)); const m = {}, B = {}; A.forEach((a) => { B[a.id] = { kind: a.kind, bai: a.lesson, cau: doc(a.items, []) }; });
+    if (A.some((a) => a.kind === 'lt')) (await all(env, "SELECT item, hash FROM ev_reviews WHERE status = 'duyet'")).forEach((r) => { m[r.item] = r.hash; });
+    const nho = new Map(), duyet = (k, c) => { if (k === 'ld') return true; if (!nho.has(c)) nho.set(c, !!m[c.id] && m[c.id] === dauCau(c)); return nho.get(c); };
+    const tl = await all(env, 'SELECT x.user_id AS u, p.assignment_id AS a, x.i, x.vong, x.pick, x.ok, x.at FROM ev_answers x JOIN ev_attempts p ON p.id = x.attempt_id JOIN ev_users s ON s.id = p.user_id WHERE p.n = 1 AND p.end_at IS NOT NULL AND s.consent = 1 AND p.assignment_id IN ' + co + ' AND ' + dk, JSON.stringify(A.map((a) => a.id)), ...x);
+    return bangChung(tl, B, duyet);
+  }
+  const nguongLop = async (env, id) => { const r = await one(env, 'SELECT dat, hinh FROM ev_levels WHERE class_id = ?', id); return r || { ...NGUONG }; };
+  /* Chỉ dùng bài giao ở chính lớp này: em chuyển lớp thì thầy cô lớp mới không thấy bài làm ở lớp cũ. */
+  const baiTinh = (env, lop) => all(env, "SELECT id, lesson, title, kind, items, due FROM ev_assignments WHERE class_id = ? AND kind <> '' AND status <> 'nhap' ORDER BY id DESC LIMIT 100", lop);
+  const ghiXem = (env, u, lop, viec) => q(env, "INSERT INTO ev_audit (at, actor, action, class_id) SELECT ?1,?2,?5,?3 WHERE NOT EXISTS (SELECT 1 FROM ev_audit WHERE actor = ?2 AND class_id = ?3 AND action = ?5 AND at > ?4)", Date.now(), u.id, lop, Math.floor(Date.now() / NGAY) * NGAY, viec).run();
+  const emCuaLop = (env, lop) => all(env, "SELECT id, username AS ma FROM ev_users WHERE class_id = ? AND role = 'hs' AND consent = 1 ORDER BY stt", lop);
 
   /* ---------- Câu hỏi khi giao ---------- */
   const chu = (s, n) => typeof s === 'string' && s.trim().length > 0 && s.length <= n;
@@ -194,6 +210,29 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
       const u = await vai(ctx, 'gv'), b = await than(ctx.request), a = await baiCua(ctx.env, u, b.id), r = (await bangTrangThai(ctx.env, [a]))[a.id];
       await nhatKi(ctx.env, u.id, 'xuat-ket-qua', { lop: a.class_id, ghi: a.lesson }).run(); return json({ ok: true, bai: gon(a), em: r });
     },
+    /* ----- Năng lực: chỉ giáo viên của lớp; tính lại mỗi lần mở, không lưu kết quả ----- */
+    async 'GET /skills'(ctx) {
+      const u = await vai(ctx, 'gv'), c = await lopCua(ctx.env, u, ctx.url.searchParams.get('lop')), E = await emCuaLop(ctx.env, c.id), ng = await nguongLop(ctx.env, c.id), ds = await layBangChung(ctx.env, await baiTinh(ctx.env, c.id), 's.class_id = ?', c.id), tay = {};
+      (await all(ctx.env, 'SELECT user_id, y, grp FROM ev_groups WHERE class_id = ?', c.id)).forEach((x) => { tay[x.user_id + '|' + x.y] = x.grp; }); await ghiXem(ctx.env, u, c.id, 'xem-nang-luc');
+      const da = {}; ds.forEach((x) => { (da[x.item] = da[x.item] || []).push(x.u); });
+      return json({ ok: true, luc: Date.now(), lop: { id: c.id, ma: c.code }, nguong: ng, em: E.map((e) => ({ id: e.id, ma: e.ma.toUpperCase() })), da, ...tinhLop(ds, E.map((e) => e.id), ng, tay) });
+    },
+    async 'GET /skills/student'(ctx) {
+      const u = await vai(ctx, 'gv'), c = await lopCua(ctx.env, u, ctx.url.searchParams.get('lop')), id = Number(ctx.url.searchParams.get('em')) | 0, e = (await emCuaLop(ctx.env, c.id)).find((x) => x.id === id); if (!e) return loi(404, 'khong-co', 'Không tìm thấy em này, hoặc em chưa có phiếu đồng ý.');
+      const A = await baiTinh(ctx.env, c.id), ng = await nguongLop(ctx.env, c.id), ds = await layBangChung(ctx.env, A, 's.class_id = ? AND s.id = ?', c.id, id);
+      const P = await all(ctx.env, 'SELECT p.assignment_id AS a, p.end_at, p.hoc, p.hoc_max, p.anh, p.anh_max FROM ev_attempts p WHERE p.user_id = ? AND p.n = 1 AND p.end_at IS NOT NULL AND p.assignment_id IN ' + co + ' ORDER BY p.end_at DESC LIMIT 8', id, JSON.stringify(A.map((a) => a.id)));
+      const nx = await all(ctx.env, "SELECT a.id, a.title AS ten, t.note AS nx, t.note_at AS luc FROM ev_targets t JOIN ev_assignments a ON a.id = t.assignment_id WHERE t.user_id = ? AND a.class_id = ? AND t.note <> '' ORDER BY t.note_at DESC LIMIT 3", id, c.id); await ghiXem(ctx.env, u, c.id, 'xem-nang-luc');
+      return json({ ok: true, luc: Date.now(), lop: { id: c.id, ma: c.code }, em: { id, ma: e.ma.toUpperCase() }, nguong: ng, y: tinhEm(ds, ng), bai: P.map((p) => ({ id: p.a, ten: A.find((a) => a.id === p.a).title, luc: p.end_at, hoc: p.hoc, hocMax: p.hoc_max, anh: p.anh, anhMax: p.anh_max })), nx });
+    },
+    async 'POST /skills/levels'(ctx) {
+      const u = await vai(ctx, 'gv'), b = await than(ctx.request), c = await lopCua(ctx.env, u, b.lop), d = Number(b.dat), h = Number(b.hinh); if (!nguongOk(d, h)) return loi(400, 'sai-nguong', 'Ngưỡng là số nguyên từ 1 đến 100, mức Đạt phải cao hơn mức Đang hình thành.');
+      await ctx.env.DB.batch([q(ctx.env, 'INSERT INTO ev_levels (class_id, dat, hinh) VALUES (?,?,?) ON CONFLICT(class_id) DO UPDATE SET dat = excluded.dat, hinh = excluded.hinh', c.id, d, h), nhatKi(ctx.env, u.id, 'sua-nguong', { lop: c.id, ghi: d + ', ' + h })]); return json({ ok: true });
+    },
+    async 'POST /skills/group'(ctx) {
+      const u = await vai(ctx, 'gv'), b = await than(ctx.request), c = await lopCua(ctx.env, u, b.lop), id = Number(b.em) | 0, y = String(b.y || ''), n = String(b.nhom || ''); if (!/^[A-Z]{2,8}-\d{2}$/.test(y) || ['', 'bai', 'anh', 'san'].indexOf(n) < 0) return loi(400, 'sai-dang', 'Nhóm không đúng.');
+      if (!(await emCuaLop(ctx.env, c.id)).some((x) => x.id === id)) return loi(404, 'khong-co', 'Không tìm thấy em này trong lớp.');
+      await (n ? q(ctx.env, 'INSERT INTO ev_groups (class_id, user_id, y, grp, at) VALUES (?,?,?,?,?) ON CONFLICT(class_id, user_id, y) DO UPDATE SET grp = excluded.grp, at = excluded.at', c.id, id, y, n, Date.now()) : q(ctx.env, 'DELETE FROM ev_groups WHERE class_id = ? AND user_id = ? AND y = ?', c.id, id, y)).run(); return json({ ok: true });
+    },
     /* ----- Câu lấy điểm: chỉ người soạn xem và dùng được ----- */
     async 'GET /items'(ctx) {
       const u = await vai(ctx, 'gv'); return json({ ok: true, cau: (await all(ctx.env, 'SELECT * FROM ev_private_items WHERE user_id = ? ORDER BY lesson, id', u.id)).map((x) => ({ id: x.id, bai: x.lesson, tt: x.status, ...doc(x.body, {}) })) });
@@ -207,6 +246,11 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
     async 'POST /item/delete'(ctx) { const u = await vai(ctx, 'gv'), b = await than(ctx.request); await q(ctx.env, 'DELETE FROM ev_private_items WHERE id = ? AND user_id = ?', Number(b.id) | 0, u.id).run(); return json({ ok: true }); },
 
     /* ===== HỌC SINH ===== */
+    /* Em đã làm được gì. Bài lấy điểm chỉ tính sau khi mọi bạn hết hạn, để không lộ đáp án. */
+    async 'GET /my-skills'(ctx) {
+      const u = await hocSinhDuDieuKien(ctx), now = Date.now(), A = await all(ctx.env, "SELECT a.id, a.lesson, a.title, a.kind, a.items FROM ev_assignments a JOIN ev_targets t ON t.assignment_id = a.id WHERE t.user_id = ?1 AND a.kind <> '' AND a.status <> 'nhap' AND (a.kind = 'lt' OR (SELECT max(COALESCE(z.due, a.due)) FROM ev_targets z WHERE z.assignment_id = a.id) + ?2 < ?3) ORDER BY a.id DESC LIMIT 100", u.id, DU_GIAY, now);
+      return json({ ok: true, ...choEm(tinhEm(await layBangChung(ctx.env, A, 's.id = ?', u.id), await nguongLop(ctx.env, u.class_id))) });
+    },
     async 'GET /my-tasks'(ctx) {
       const u = await hocSinhDuDieuKien(ctx); return json({ ok: true, luc: Date.now(), bai: await baiCuaEm(ctx.env, u) });
     },
@@ -285,4 +329,4 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
   function xoaBai(env, dk, ...a) { const ds = '(SELECT id FROM ev_assignments WHERE ' + dk + ')'; return [q(env, 'DELETE FROM ev_notices WHERE assignment_id IN ' + ds, ...a), q(env, 'DELETE FROM ev_asks WHERE assignment_id IN ' + ds, ...a), q(env, 'DELETE FROM ev_answers WHERE attempt_id IN (SELECT id FROM ev_attempts WHERE assignment_id IN ' + ds + ')', ...a), q(env, 'DELETE FROM ev_attempts WHERE assignment_id IN ' + ds, ...a), q(env, 'DELETE FROM ev_targets WHERE assignment_id IN ' + ds, ...a), q(env, 'DELETE FROM ev_assignments WHERE ' + dk, ...a)]; }
 }
 /* Xoá mọi bài giao của một lớp; dùng khi xoá lớp. */
-export const xoaBaiLop = (q, env, lop) => [q(env, 'DELETE FROM ev_notices WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_asks WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_answers WHERE attempt_id IN (SELECT p.id FROM ev_attempts p JOIN ev_assignments a ON a.id = p.assignment_id WHERE a.class_id = ?)', lop), q(env, 'DELETE FROM ev_attempts WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_targets WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_assignments WHERE class_id = ?', lop)];
+export const xoaBaiLop = (q, env, lop) => [q(env, 'DELETE FROM ev_groups WHERE class_id = ?', lop), q(env, 'DELETE FROM ev_levels WHERE class_id = ?', lop), q(env, 'DELETE FROM ev_notices WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_asks WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_answers WHERE attempt_id IN (SELECT p.id FROM ev_attempts p JOIN ev_assignments a ON a.id = p.assignment_id WHERE a.class_id = ?)', lop), q(env, 'DELETE FROM ev_attempts WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_targets WHERE assignment_id IN (SELECT id FROM ev_assignments WHERE class_id = ?)', lop), q(env, 'DELETE FROM ev_assignments WHERE class_id = ?', lop)];

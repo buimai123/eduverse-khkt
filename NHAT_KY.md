@@ -164,3 +164,11 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** viết luật nhắc (giờ Việt Nam, một lời mỗi ngày, không nhắc ban đêm, ngừng khi hai bài liền chưa làm), thông báo trong tài khoản, nút xin giúp của học sinh, mẫu lời nhắc song ngữ, kiểm thử.
 
 **Cần người thật:** giáo viên duyệt lời nhắc và câu tiếng Anh; nhà trường duyệt phiếu đồng ý bản mới; kiểm lại thời gian ước tính của mỗi bài.
+
+## 24/12/2026 — Bản 2.8: phân tích năng lực
+
+**Người dùng quyết định:** làm Giai đoạn 5 theo góp ý của chuyên gia, chạy thử bằng dữ liệu mẫu.
+
+**AI hỗ trợ (Claude):** viết hàm tính và lời giải thích cách tính, trang Năng lực, giao lại theo nhóm, hồ sơ in A4, trang "Em đã làm được gì", kiểm thử; đối chiếu lớp mẫu 14 em với bảng tính LibreOffice.
+
+**Cần người thật:** duyệt câu hỏi chủ đề Điện, duyệt tên gọn và câu tiếng Anh của 11 yêu cầu cần đạt, danh sách hiểu sai và hoạt động sửa; xem ngưỡng 80, 50 có hợp với lớp không.

@@ -30,7 +30,7 @@ test('Giáo viên lớp 9A2 không chạm được lớp 9A1', async () => {
 });
 test('Chưa có phiếu đồng ý: không đăng nhập, không gửi được dữ liệu', async () => {
   const m = may(T.env), r = await m.post('/login', T.e1[3]); assert.equal(r.ma, 'chua-dong-y'); assert.equal(m.cookie(), '');
-  assert.equal((await T.g1.post('/class/consent', { lop: T.l1, em: [T.ds1[3].id], trangThai: 'dong-y', phieu: '2.7' })).status, 400, 'giáo viên phải xác nhận đã nhận phiếu');
+  assert.equal((await T.g1.post('/class/consent', { lop: T.l1, em: [T.ds1[3].id], trangThai: 'dong-y', phieu: '2.8' })).status, 400, 'giáo viên phải xác nhận đã nhận phiếu');
 });
 test('Học sinh chỉ thấy dữ liệu của mình', async () => {
   const a = await T.vao({ ma: T.e1[0].ma, matKhau: "cahoc2026" }), b = await T.vao(T.e1[1]);

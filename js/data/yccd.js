@@ -26,6 +26,21 @@
         Y('DIEN-10', 'Lắp được mạch điện và đo được giá trị cường độ dòng điện trong một đoạn mạch điện mắc nối tiếp.', '62', 12, 61, 'circ-series'),
         Y('DIEN-11', 'Lắp được mạch điện và đo được giá trị cường độ dòng điện trong một đoạn mạch điện mắc song song.', '62', 12, 62, 'circ-parallel')
       ],
+      /* Tên gọn: do EduVerse đặt để hiện trên màn hình nhỏ và cho học sinh đọc, KHÔNG phải chữ của Bộ. [CẦN GIÁO VIÊN DUYỆT]
+         [tên cho thầy cô, câu cho học sinh, câu tiếng Anh, có phần thực hành: câu hỏi không thay được việc quan sát em làm thật] */
+      gon: {
+        'DIEN-01': ['Tác dụng của điện trở', 'Nêu được điện trở cản trở dòng điện', 'I can say what a resistor does.', 1],
+        'DIEN-02': ['Công thức điện trở', 'Nêu được công thức tính điện trở', 'I can state the formulas for resistance.', 0],
+        'DIEN-03': ['Tính điện trở', 'Tính được điện trở trong bài đơn giản', 'I can calculate resistance in simple cases.', 0],
+        'DIEN-04': ['Định luật Ohm', 'Nêu được dòng điện phụ thuộc hiệu điện thế và điện trở thế nào', 'I can explain how current depends on voltage and resistance.', 1],
+        'DIEN-05': ['Dòng điện trong mạch nối tiếp, song song', 'So sánh được dòng điện trong mạch nối tiếp và song song', 'I can compare current in series and parallel circuits.', 1],
+        'DIEN-06': ['Tính cường độ dòng điện', 'Tính được cường độ dòng điện trong mạch đơn giản', 'I can calculate current in simple circuits.', 0],
+        'DIEN-07': ['Công suất định mức', 'Nêu được công suất định mức là gì', 'I can explain rated power.', 0],
+        'DIEN-08': ['Dòng điện có năng lượng', 'Lấy được ví dụ dòng điện có năng lượng', 'I can give examples of electrical energy.', 0],
+        'DIEN-09': ['Tính năng lượng và công suất điện', 'Tính được năng lượng và công suất điện', 'I can calculate electrical energy and power.', 0],
+        'DIEN-10': ['Đo dòng điện, mạch nối tiếp', 'Biết cách đo dòng điện trong mạch nối tiếp', 'I know how to measure current in a series circuit.', 1],
+        'DIEN-11': ['Đo dòng điện, mạch song song', 'Biết cách đo dòng điện trong mạch song song', 'I know how to measure current in a parallel circuit.', 1]
+      },
       /* Hiểu sai gắn với từng đáp án nhiễu. Danh sách do dự án soạn, chờ giáo viên bộ môn duyệt. */
       hieuSai: {
         'lan-dai-luong': 'Lẫn ý nghĩa của cường độ dòng điện, hiệu điện thế và điện trở',

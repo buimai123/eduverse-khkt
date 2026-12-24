@@ -1,7 +1,7 @@
 /* Giả lập D1 bằng SQLite trong bộ nhớ, gọi thẳng mã máy chủ. Mọi dữ liệu ở đây là DỮ LIỆU MẪU. */
 import fs from 'node:fs'; import path from 'node:path'; import { DatabaseSync } from 'node:sqlite'; import { root } from './_load.mjs';
 import { xuLi } from '../server/duong-goi.js'; import { maTotp } from '../server/ma-hoa.js';
-export const LUOC_DO = ['0001_nen_2_1', '0002_duyet_hoc_lieu', '0003_giao_bai', '0004_thong_bao'].map((f) => fs.readFileSync(path.join(root, 'db/migrations/' + f + '.sql'), 'utf8')).join('\n');
+export const LUOC_DO = ['0001_nen_2_1', '0002_duyet_hoc_lieu', '0003_giao_bai', '0004_thong_bao', '0005_nang_luc'].map((f) => fs.readFileSync(path.join(root, 'db/migrations/' + f + '.sql'), 'utf8')).join('\n');
 export function d1(file = ':memory:') {
   const db = new DatabaseSync(file); db.exec(LUOC_DO);
   const chay = (sql, a, kieu) => { const p = db.prepare(sql); if (kieu === 'all') return { results: p.all(...a).map((x) => ({ ...x })) }; if (kieu === 'first') { const r = p.get(...a); return r ? { ...r } : null; } const r = p.run(...a); return { meta: { changes: Number(r.changes) } }; };
@@ -34,7 +34,7 @@ export async function truongMau(env = taoEnv()) {
   const l1 = (await g1.post('/classes', { ma: '9A2', giu })).id, l2 = (await g2.post('/classes', { ma: '9A1', giu })).id;
   const e1 = (await g1.post('/class/students', { lop: l1, n: 4 })).the, e2 = (await g2.post('/class/students', { lop: l2, n: 2 })).the;
   const ds1 = (await g1.get('/class?id=' + l1)).em, ds2 = (await g2.get('/class?id=' + l2)).em;
-  const dongY = (g, lop, em) => g.post('/class/consent', { lop, em, trangThai: 'dong-y', phieu: '2.7', daNhanPhieu: true });
+  const dongY = (g, lop, em) => g.post('/class/consent', { lop, em, trangThai: 'dong-y', phieu: '2.8', daNhanPhieu: true });
   await dongY(g1, l1, ds1.slice(0, 3).map((x) => x.id)); await dongY(g2, l2, ds2.map((x) => x.id));
   const vao = async (the, mk = 'cahoc2026') => { const m = may(env); const a = await m.post('/login', the); if (a.buoc === 'doi') await m.post('/password', { moi: mk }); return m; };
   return { env, qt, g1, g2, h0, h1, l1, l2, e1, e2, ds1, ds2, dongY, vao };
