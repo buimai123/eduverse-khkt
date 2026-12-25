@@ -163,7 +163,7 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.9)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.10)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
@@ -175,6 +175,7 @@ Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đo
 - Học liệu có gắn yêu cầu cần đạt: `js/data/yccd.js`, `js/data/cau-hoi-khtn9-dien.js`; trang duyệt `js/chuong-trinh.js` (`#/chuong-trinh`). Thêm hoặc sửa câu thì chạy `node tools/ra-soat.mjs > docs/RA_SOAT_KHTN9_DIEN.md`. Bài tính kết quả chỉ lấy câu qua `ChuongTrinh.tinhKetQua`.
 - Bài Tin học 9 Bài 1–13a soạn bằng khuôn `js/data/soan.js` (chuỗi "tiếng Việt || English"). Bảng tính Bài 9a–13a dùng chung một bộ số liệu; sửa một số thì kiểm thử sẽ báo mọi bảng lệch.
 - Giao bài (2.6): máy chủ `server/giao-bai.js`, hàm chấm thuần `server/cham.js`, giao diện `js/giao-bai.js`, bảng ở `db/migrations/0003_giao_bai.sql`. Câu công khai chỉ để luyện tập, máy chủ so dấu vết với bản đã duyệt (`dauCau` phải giống `dau` trong `js/chuong-trinh.js`). Câu lấy điểm chỉ ở `ev_private_items`; không đưa vào repo, không gửi đáp án cho học sinh trước hạn.
+- Quy định dùng AI của bài giao (2.10) nằm trong cột `acts` dạng `ai-khong`, `ai-tra`, `ai-khai`; đọc qua `viecBai`, `aiBai` ở `server/giao-bai.js`, chữ ở `QD_AI` trong `js/giao-bai.js`.
 - Thông báo (2.7): luật và lời ở `server/nhac.js` (hàm thuần, giờ Việt Nam), bảng ở `db/migrations/0004_thong_bao.sql`. Không có tác vụ chạy nền: lời nhắc tự động được xét khi học sinh gọi `GET /notices`. Mỗi sự kiện một `ukey` để không sinh trùng. Đổi nội dung phiếu đồng ý thì tăng `PHIEU` ở máy chủ và số in trên phiếu. Thử ban ngày hoặc ban đêm bằng biến `LECH_GIO` của `tools/may-chu-thu.mjs`.
 - Năng lực (2.8): hàm thuần `server/nang-luc.js`, giao diện `js/nang-luc.js` (dùng các mảnh `GiaoBai.tay`), cách tính `docs/CACH_TINH_NANG_LUC.md`. Không lưu kết quả; chỉ lưu ngưỡng và nhóm đổi tay (`0005_nang_luc.sql`). Tên gọn của yêu cầu cần đạt (`YCCD.gon`) do app đặt, không phải chữ của Bộ. `GET /my-skills` không bao giờ trả mức hay phần trăm.
 - Thêm bảng có dữ liệu học sinh thì thêm vào `xoaNguoi`, `BANG` (sao lưu), phần rút đồng ý và `GET /my-data`.

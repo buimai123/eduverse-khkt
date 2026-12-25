@@ -2,6 +2,15 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.10 — 25/12/2026
+
+Rà app theo văn bản của Sở và tài liệu của dự án. Không đổi cơ sở dữ liệu.
+
+- Giao bài: thầy cô chọn rõ học sinh có được dùng AI không (không dùng; chỉ tra cứu; được dùng và phải khai báo). Mặc định là không dùng. Học sinh thấy quy định bằng hai thứ tiếng ở đầu bài. Theo Công văn 4255/SGDĐT-GDPT ngày 10/12/2026, mục 3.4.
+- Hộp "Cách dùng": sửa chỗ ghi nghĩa từ chỉ theo môn Tin học, chỉ đúng nút Aa để đổi cỡ chữ và giọng đọc.
+- Bản in của bài học: bỏ các nút bấm in ra mờ.
+- README viết lại theo bản hiện tại; ghi chú kĩ thuật cũ chuyển sang `docs/KI_THUAT_MO_PHONG.md`.
+
 ## 2.9 — 25/12/2026
 
 Sửa các chỗ tìm thấy khi thử trên máy chủ thật và iPhone. Không đổi cơ sở dữ liệu.

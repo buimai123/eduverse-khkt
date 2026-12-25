@@ -2,6 +2,8 @@
 
 Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI hỗ trợ, kết quả thử (CLAUDE.md mục 12).
 
+> **Đính chính 25/12/2026.** Đây là nhật ký phát triển phần mềm, do AI (Claude) ghi; **không phải** nhật ký nghiên cứu của học sinh. Các bản 2.x từ 23/12/2026 làm theo yêu cầu của giáo viên hướng dẫn. Mục "Học sinh quyết định" bên dưới là tên mục có sẵn trong khuôn: những dòng AI đã điền ở đó là yêu cầu do giáo viên hướng dẫn gửi, không phải bằng chứng về việc học sinh tự làm.
+
 ## 23/12/2026 — Prompt tổng và Giai đoạn 1 (sửa lỗi, khoá an toàn)
 
 **Học sinh quyết định**
@@ -182,3 +184,15 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** hướng dẫn cài đặt, sửa 6 chỗ thành bản 2.9, kiểm thử.
 
 **Chưa thử:** khôi phục, nhiều em làm cùng lúc, học sinh thật.
+
+## 25/12/2026 — Bản 2.10: rà app theo văn bản của Sở
+
+**Yêu cầu của giáo viên hướng dẫn**
+- Đọc lại thư mục tài liệu của dự án để tiếp tục hoàn thiện sản phẩm cho đúng.
+
+**AI làm (Claude)**
+- Đối chiếu app với Công văn 4255/SGDĐT-GDPT và tài liệu của dự án; thử mở từ tệp khi ngắt mạng, phím E, cỡ chữ, giọng đọc, nghĩa theo môn, bản in.
+- Thêm quy định dùng AI vào từng bài giao; sửa hộp "Cách dùng", bản in, README; thêm đính chính ở đầu tệp này.
+
+**Chưa kiểm tra**
+- Chưa dạy thử với học sinh thật. Chữ của ba mức dùng AI chờ giáo viên duyệt.

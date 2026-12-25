@@ -50,6 +50,13 @@ test('Luyện tập: hỏi tiếng Anh, sai thì hỏi lại tiếng Việt; kh�
   s = await T.a.post('/my-tasks/start', { id }); assert.equal(s.n, 2); await T.a.post('/my-tasks/submit', { id, luot: s.luot }); k = await T.a.get('/my-tasks/result?id=' + id); assert.equal(k.xemDapAn, true); assert.equal(k.cau[2].vi2, LT[2].vi2); assert.equal(k.diem.dau.hoc, 3); assert.equal(k.diem.tot.hoc, 3); assert.equal((await T.a.post('/my-tasks/start', { id })).ma, 'het-luot');
   const t = (await T.g1.get('/task?id=' + id)); assert.deepEqual([t.dem.xong, t.dem.chua, t.dem.n], [1, 2, 3]); assert.equal(t.chuaPhieu.length, 1);
 });
+test('Quy định dùng AI: lưu đúng, mặc định không dùng, không lẫn với việc em làm; bài giao từ bản cũ vẫn mở được', async () => {
+  const T = await chuanBi(), id = async (o) => (await T.giao({ viec: ['sach', 'tn'], ...o })).id, x = await id({ ai: 'khai' }), y = await id({}), z = await id({ ai: 'bay-ba' });
+  const em = async (i) => (await T.a.get('/my-tasks')).bai.find((b) => b.id === i); assert.deepEqual([(await em(x)).ai, (await em(y)).ai, (await em(z)).ai], ['khai', 'khong', 'khong']); assert.deepEqual((await em(x)).viec, ['sach', 'tn']);
+  assert.equal((await T.g1.get('/task?id=' + x)).bai.ai, 'khai'); assert.equal((await T.a.post('/my-tasks/done', { id: x, viec: 'ai-khai' })).status, 400);
+  for (const v of ['sach', 'tn']) await T.a.post('/my-tasks/done', { id: x, viec: v }); assert.equal((await em(x)).tt, 'xong'); assert.equal((await T.giao({ ai: 'tra' })).ma, 'thieu-viec');
+  db(T).prepare('UPDATE ev_assignments SET acts = ? WHERE id = ?').run('["sach","tn"]', y); assert.equal((await em(y)).ai, ''); assert.deepEqual((await em(y)).viec, ['sach', 'tn']);
+});
 test('Lấy điểm: không báo đúng sai, không đáp án tới khi hết mọi hạn; máy chủ chấm', async () => {
   const T = await chuanBi(), { id } = await T.giao({ loai: 'ld', cau: T.rieng }); let s = await T.a.post('/my-tasks/start', { id }); assert.equal(s.cau.length, 2); assert.ok(!/bí mật|"dung"|vi2/.test(JSON.stringify(s)));
   const C = [{ chon: [['đúng-1', 'r1'], ['sai-1', 'w1']] }, { chon: [['điện trở', '']] }]; const r = await T.a.post('/my-tasks/answer', { id, luot: s.luot, i: 0, chon: cho(s.cau[0], C[0], 1) }); assert.deepEqual(Object.keys(r).filter((x) => !['status', 'h'].includes(x)), ['ok']);

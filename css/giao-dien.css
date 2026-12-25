@@ -261,7 +261,7 @@ main select { max-width: 100%; } .olab > *, .sim__body > *, .olab label, .olab l
   .gd-quick { padding: 16px; } .gd-quick em { padding: 12px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .gd-tool i::after { transition: none !important; } }
-@media print { .gd-top, .gd-lbar, .gd-tabs, .gd-flip, .gd-tip { display: none !important; } }
+@media print { .gd-top, .gd-lbar, .gd-tabs, .gd-flip, .gd-tip, .gd-sgk, .gd-read .gd-btn { display: none !important; } }
 
 /* ---------- Chế độ tối ---------- */
 html[data-theme="dark"] { --foam: #0d1f2d; --card: #15303f; --soft: #1b4159; --ink: #eaf4fa; --ink-2: #cfe0ea; --muted: #a5bfce; --line: #2c4b5e; --sea-d: #8fd0f7; --pen: #58b4ea; --pen-d: #8fd0f7; --pen-l: #1f4a65; --pen-xl: #193a4f; --paper: #15303f; --toan: #ff9d5c; --khtn: #4fd0a8; --tin: #ac9eff; }

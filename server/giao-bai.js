@@ -8,6 +8,8 @@ import { ngayVn, hienLuc, haiLien, nhacTuDong, uocTinh, MAU, LY_DO, loi as loiBa
 
 const PHUT = 60000, NGAY = 864e5, VIEC = ['sach', 'doc', 'tn', 'lam', 'noi'], DU_GIAY = PHUT;      // DU_GIAY: bù lúc mạng chậm khi vừa hết giờ
 const doc = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
+/* Quy định dùng AI của bài (Công văn 4255/SGDĐT-GDPT, mục 3.4) nằm chung cột acts, dạng 'ai-khong', để không phải đổi bảng. Bài giao trước bản 2.10 không có dòng này. */
+const AI = ['khong', 'tra', 'khai'], viecBai = (a) => doc(a.acts, []).filter((v) => VIEC.indexOf(v) >= 0), aiBai = (a) => AI.find((k) => doc(a.acts, []).indexOf('ai-' + k) >= 0) || '';
 
 export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, emTrongLop, nhatKi, hocSinhDuDieuKien }) {
   const co = '(SELECT value FROM json_each(?))';
@@ -39,12 +41,12 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
     const A = {}; ds.forEach((a) => { A[a.id] = a; });
     T.forEach((t) => {
       const a = A[t.assignment_id], luot = L[a.id + '.' + t.user_id] || [], han = t.due || a.due, lam = doc(t.acts, {});
-      ra[a.id].push({ hoi: Q.filter((x) => x.assignment_id === a.id && x.user_id === t.user_id).map((x) => ({ loai: x.kind, ly: x.reason, luc: x.at, xong: !!x.done_at })), id: t.user_id, ma: t.ma.toUpperCase(), ...trangThai({ viec: doc(a.acts, []), lam, cau: !!a.kind, luot, han, now }), lam, han, giaHan: !!t.due, diem: tomTat(luot), nx: t.note, nxLuc: t.note_at });
+      ra[a.id].push({ hoi: Q.filter((x) => x.assignment_id === a.id && x.user_id === t.user_id).map((x) => ({ loai: x.kind, ly: x.reason, luc: x.at, xong: !!x.done_at })), id: t.user_id, ma: t.ma.toUpperCase(), ...trangThai({ viec: viecBai(a), lam, cau: !!a.kind, luot, han, now }), lam, han, giaHan: !!t.due, diem: tomTat(luot), nx: t.note, nxLuc: t.note_at });
     });
     return ra;
   }
   const dem = (r) => { const d = { chua: 0, dang: 0, xong: 0, tre: 0, choNx: 0, hoi: 0, n: r.length }; r.forEach((x) => { d[x.tt]++; if (x.tt === 'xong' && !x.nxLuc) d.choNx++; if (x.hoi.some((h) => !h.xong)) d.hoi++; }); return d; };
-  const gon = (a) => ({ id: a.id, lop: a.class_id, maLop: a.lop, bai: a.lesson, ten: a.title, viec: doc(a.acts, []), loai: a.kind, soCau: doc(a.items, []).length, luot: a.tries, mo: a.open_at, han: a.due, tt: a.status });
+  const gon = (a) => ({ id: a.id, lop: a.class_id, maLop: a.lop, bai: a.lesson, ten: a.title, viec: viecBai(a), ai: aiBai(a), loai: a.kind, soCau: doc(a.items, []).length, luot: a.tries, mo: a.open_at, han: a.due, tt: a.status });
 
   /* ---------- Thông báo ---------- */
   /* Mỗi sự kiện một khoá cho mỗi em: chạy lại không sinh thêm. Sinh ban đêm thì 6 giờ sáng mới hiện. */
@@ -151,7 +153,7 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
       const luot = b.loai ? Math.min(3, Math.max(1, Number(b.luot) | 0)) : 1, cau = await layCau(ctx.env, u, b), items = JSON.stringify(cau); if (items.length > 100000) return loi(413, 'qua-lon', 'Bài có quá nhiều chữ.');
       let em = b.em === 'ca-lop' ? await all(ctx.env, "SELECT id, consent FROM ev_users WHERE class_id = ? AND role = 'hs' ORDER BY stt", c.id) : await emTrongLop(ctx.env, c, b.em); em = em.filter((e) => e.consent);
       if (!em.length) return loi(400, 'khong-em', 'Không có em nào nhận được bài. Em cần có phiếu đồng ý của phụ huynh; em chưa có phiếu thì thầy cô giao bằng bản giấy.');
-      const v = [c.id, u.id, b.bai, ten, JSON.stringify(viec), b.loai || '', items, luot, mo, han, nhap ? 'nhap' : 'giao', now]; let id = Number(b.id) | 0;
+      const v = [c.id, u.id, b.bai, ten, JSON.stringify(viec.concat('ai-' + (AI.indexOf(b.ai) >= 0 ? b.ai : 'khong'))), b.loai || '', items, luot, mo, han, nhap ? 'nhap' : 'giao', now]; let id = Number(b.id) | 0;
       if (id) {
         const cu = await baiCua(ctx.env, u, id); if (cu.status !== 'nhap' || cu.class_id !== c.id) return loi(409, 'da-giao', 'Bài đã giao thì chỉ sửa được hạn.');
         await q(ctx.env, 'UPDATE ev_assignments SET class_id = ?, by_user = ?, lesson = ?, title = ?, acts = ?, kind = ?, items = ?, tries = ?, open_at = ?, due = ?, status = ?, made_at = ? WHERE id = ?', ...v, id).run();
@@ -191,7 +193,7 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
       if (a.status === 'nhap' || a.open_at > now) return loi(409, 'chua-mo', 'Bài này chưa mở cho học sinh.');
       const ds = (await bangTrangThai(ctx.env, [a]))[a.id], chon = Array.isArray(b.em) ? b.em.map(Number) : null, da = (await all(ctx.env, 'SELECT user_id FROM ev_notices WHERE ukey = ? AND user_id IN ' + co, khoa, JSON.stringify(ds.map((x) => x.id)))).map((x) => x.user_id);
       const lop = await all(ctx.env, "SELECT a.*, '' AS lop FROM ev_assignments a WHERE a.class_id = ? AND a.status <> 'nhap' ORDER BY a.due DESC LIMIT 60", a.class_id), tham = canHoiTham(lop, await bangTrangThai(ctx.env, lop), now).map((x) => x.id);
-      const xet = ds.filter((x) => !chon || chon.indexOf(x.id) >= 0).map((x) => ({ id: x.id, ma: x.ma, tham: tham.indexOf(x.id) >= 0, bo: x.tt === 'xong' ? 'xong' : da.indexOf(x.id) >= 0 ? 'da-nhac' : (m[4] === 'truoc' && x.han < now) || (m[4] === 'sau' && x.han >= now) ? 'khac-mau' : '' })), nhan = xet.filter((x) => !x.bo), bai = { ten: a.title, han: a.due, phut: uocTinh(doc(a.acts, []), doc(a.items, []).length) };
+      const xet = ds.filter((x) => !chon || chon.indexOf(x.id) >= 0).map((x) => ({ id: x.id, ma: x.ma, tham: tham.indexOf(x.id) >= 0, bo: x.tt === 'xong' ? 'xong' : da.indexOf(x.id) >= 0 ? 'da-nhac' : (m[4] === 'truoc' && x.han < now) || (m[4] === 'sau' && x.han >= now) ? 'khac-mau' : '' })), nhan = xet.filter((x) => !x.bo), bai = { ten: a.title, han: a.due, phut: uocTinh(viecBai(a), doc(a.items, []).length) };
       const ra = { ok: true, nhan: nhan.map((x) => x.ma), tham: nhan.filter((x) => x.tham).map((x) => x.ma), boXong: xet.filter((x) => x.bo === 'xong').length, daNhac: xet.filter((x) => x.bo === 'da-nhac').map((x) => x.ma), khacMau: xet.filter((x) => x.bo === 'khac-mau').map((x) => x.ma), vi: m[2](bai), en: m[3](bai), hien: hien > now ? hien : null };
       if (b.xem === true || !nhan.length) return json({ ...ra, gui: 0 });
       /* Hạn của từng em có thể khác nhau nên ghi hạn riêng vào lời nhắc. */
@@ -255,7 +257,7 @@ export function duongGiaoBai({ q, one, all, json, loi, dung, than, vai, lopCua, 
       const u = await hocSinhDuDieuKien(ctx); return json({ ok: true, luc: Date.now(), bai: await baiCuaEm(ctx.env, u) });
     },
     async 'POST /my-tasks/done'(ctx) {
-      const u = await hocSinhDuDieuKien(ctx), b = await than(ctx.request), a = await baiEm(ctx.env, u, b.id), v = String(b.viec || ''); if (doc(a.acts, []).indexOf(v) < 0) return loi(400, 'sai-dang', 'Bài này không có việc đó.');
+      const u = await hocSinhDuDieuKien(ctx), b = await than(ctx.request), a = await baiEm(ctx.env, u, b.id), v = String(b.viec || ''); if (viecBai(a).indexOf(v) < 0) return loi(400, 'sai-dang', 'Bài này không có việc đó.');
       await q(ctx.env, b.bo ? "UPDATE ev_targets SET acts = json_remove(acts, '$." + v + "') WHERE assignment_id = ?2 AND user_id = ?3 AND ?1 > 0" : "UPDATE ev_targets SET acts = json_set(acts, '$." + v + "', COALESCE(json_extract(acts, '$." + v + "'), ?1)) WHERE assignment_id = ?2 AND user_id = ?3", Date.now(), a.id, u.id).run();      // v đã nằm trong danh sách cố định VIEC
       return json({ ok: true });
     },
