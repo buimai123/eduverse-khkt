@@ -17,6 +17,7 @@
 > - **Mục tiêu từ 23/12/2026** (góp ý chuyên gia): giá trị thật cho người học và học liệu đúng chương trình; công cụ giáo viên; bảo mật, dữ liệu, đồng bộ. Không thêm chức năng ngoài ba việc này. Lộ trình: 2.1 dữ liệu và bảo mật (đã xong phần mã), 2.2 học liệu, 2.3 nút mở SGK cho mọi bài, 2.4 đối chiếu Tin học 9 Bài 14–17 và Toán 8 với SGK, 2.5 viết lại Tin học 9 Bài 1–13a, 2.6 giao bài (đã xong phần mã), 2.7 nhắc nhở (đã xong phần mã), 2.8 phân tích năng lực (đã xong phần mã), 3.0 dạy thử.
 > - **Giá trị cốt lõi:** sai câu tiếng Anh thì hỏi lại ý đó bằng tiếng Việt (xáo đáp án, chưa lộ đáp án). Đúng: "có thể vướng tiếng Anh"; vẫn sai: "có thể chưa hiểu bài". Dưới 4 câu: "chưa đủ dữ liệu". Nhãn chỉ giáo viên thấy.
 > - **Học liệu:** nội dung yêu cầu cần đạt chỉ chép từ văn bản của Bộ do giáo viên cung cấp, ghi tên văn bản, số trang; không nhớ lại, không đoán. Chỉ câu đã duyệt được tính kết quả.
+> - **Dự thi KHKT (Thông tư 84/2026/TT-BGDĐT, Điều 14 đến 16):** AI không viết hộ nhật ký nghiên cứu, số liệu, kết quả thử, kết luận của học sinh; không ghi lùi ngày. Việc AI đã làm phải khai báo trung thực. `NHAT_KY.md` là nhật ký phát triển phần mềm, không phải nhật ký nghiên cứu. Không xoá lịch sử Git.
 > - **Dữ liệu học sinh:** không thu họ tên, ngày sinh, liên hệ, ảnh, giọng nói, vị trí. Chưa có đồng ý thì không gửi gì lên máy chủ. Máy chủ kiểm tra quyền ở mọi đường gọi. Không gửi dữ liệu học sinh cho AI. Dữ liệu thử là dữ liệu mẫu.
 > - **Cơ sở dữ liệu:** thay đổi bảng bằng tệp mới trong `db/migrations/`, chạy lại không hỏng, có tệp quay lại. Đổi dữ liệu thật hoặc xoá dữ liệu thì hỏi trước. Không đụng repo, trang, cơ sở dữ liệu của MinhLinhTinhcode.
 > - Linh vật đã chọn: cá heo **xanh** 3D (bản cam trắng đã bỏ). Phông chữ: **Nunito**.
@@ -162,7 +163,7 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.8)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.9)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
@@ -177,4 +178,5 @@ Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đo
 - Thông báo (2.7): luật và lời ở `server/nhac.js` (hàm thuần, giờ Việt Nam), bảng ở `db/migrations/0004_thong_bao.sql`. Không có tác vụ chạy nền: lời nhắc tự động được xét khi học sinh gọi `GET /notices`. Mỗi sự kiện một `ukey` để không sinh trùng. Đổi nội dung phiếu đồng ý thì tăng `PHIEU` ở máy chủ và số in trên phiếu. Thử ban ngày hoặc ban đêm bằng biến `LECH_GIO` của `tools/may-chu-thu.mjs`.
 - Năng lực (2.8): hàm thuần `server/nang-luc.js`, giao diện `js/nang-luc.js` (dùng các mảnh `GiaoBai.tay`), cách tính `docs/CACH_TINH_NANG_LUC.md`. Không lưu kết quả; chỉ lưu ngưỡng và nhóm đổi tay (`0005_nang_luc.sql`). Tên gọn của yêu cầu cần đạt (`YCCD.gon`) do app đặt, không phải chữ của Bộ. `GET /my-skills` không bao giờ trả mức hay phần trăm.
 - Thêm bảng có dữ liệu học sinh thì thêm vào `xoaNguoi`, `BANG` (sao lưu), phần rút đồng ý và `GET /my-data`.
+- Bản thử chạy ở `eduverse-thu.pages.dev` (Cloudflare Pages, tự triển khai khi đẩy lên `main`): đổi bảng dữ liệu thì chạy tệp SQL ở D1 `eduverse-thu` TRƯỚC khi đẩy. Bản này chỉ có học sinh mẫu.
 - Kiểm thử: `npm test`; `tests/e2e-giao-dien.mjs` (mọi trang); `tests/e2e-tai-khoan.mjs`, `tests/e2e-giao-bai.mjs` với `tools/may-chu-thu.mjs`.

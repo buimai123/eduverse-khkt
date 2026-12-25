@@ -1,4 +1,4 @@
-/* Các đường gọi /api của EduVerse 2.8.
+/* Các đường gọi /api của EduVerse 2.9.
    Quy tắc: mọi đường gọi trừ ping, login, setup, restore đều kiểm tra phiên ở máy chủ; quyền xét theo cơ sở dữ liệu,
    không theo thứ trình duyệt gửi lên. Học sinh chỉ chạm được dữ liệu của mình; giáo viên chỉ lớp mình dạy;
    quản trị quản lí tài khoản, không xem được kết quả học. */
@@ -114,7 +114,7 @@ async function maMoMay(env, request, ma) {
 export const routes = {
   async 'GET /ping'({ env }) {
     const r = await one(env, "SELECT count(*) AS n FROM ev_users WHERE role = 'qt'");
-    return json({ ok: true, ban: '2.8', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
+    return json({ ok: true, ban: '2.9', daMo: !!r.n, duKhoa: duKhoa(env), thu: env.MOI_TRUONG === 'thu' });
   },
 
   /* ----- Mở máy lần đầu ----- */

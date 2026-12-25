@@ -968,7 +968,7 @@
       row('⭐', 'Điểm XP', bd.xp, 'Mỗi 2 XP được 1 xu (hiện có ' + bd.rawXp + ' XP)') +
       row('📅', 'Ngày có học', bd.days, '3 xu mỗi ngày (' + bd.nDays + ' ngày)') +
       row('🏅', 'Huy hiệu', bd.badges, '20 xu mỗi huy hiệu (' + bd.nBadges + ' huy hiệu)') +
-      (bd.bonus ? row('🪙', 'Xu rơi nhặt được', bd.bonus, 'Cứ 5–10 phút có một đồng xu rơi trên màn hình, bấm vào để nhặt 10 xu') : row('🪙', 'Xu rơi', 0, 'Cứ 5–10 phút có một đồng xu rơi trên màn hình, bấm vào để nhặt 10 xu')) +
+      (bd.bonus ? row('🪙', 'Xu đã nhặt trước đây', bd.bonus, 'Trò xu rơi đã bỏ từ bản 2.9, số xu cũ vẫn giữ') : '') +
       row('🔥', 'Chuỗi ngày liên tiếp', bd.mile, 'Mốc 3 ngày +15, 7 ngày +40, 14 ngày +80, 30 ngày +200 (chuỗi dài nhất của bạn: ' + bd.streak + ' ngày)') + '</ul>';
     const card = (it) => {
       const own = C.owns(it.id), can = bal >= it.price;
@@ -991,7 +991,7 @@
     const items = C.items, rn = C.run();
     const useBtn = (it) => { const on = it.kind === 'avatar' ? cur.avatar === it.val : it.kind === 'plate' ? cur.plate === it.val : it.kind === 'frame' ? cur.frame === it.val : cur.hue === it.val; return '<button type="button" class="btn btn--sm ' + (on ? 'btn--ghost' : 'btn--primary') + '" data-shop-use="' + it.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'Đang dùng' : 'Dùng') + '</button>'; };
     /* Thành tích: lưới biểu tượng (như huy hiệu Roblox / Discord); bấm một ô để xem chi tiết */
-    const cells = C.ach.map((x) => {
+    const cells = C.ach.filter((x) => x.id !== 'storm' || x.prog()[0]).map((x) => {
       const p = x.prog(), got = C.achDone(x) || C.achGot().indexOf(x.id) >= 0, pct = Math.min(100, Math.round(p[0] / p[1] * 100));
       const rew = items.filter((i) => i.ach === x.id).map((i) => i.id);
       return { id: x.id, ico: x.ico, name: x.vi, hint: x.hint, hid: !!x.hidden, secret: x.secret, got: got, pct: got ? 100 : pct, p: p, tier: x.hidden ? 'l' : x.plate ? 'e' : 'r', rew: rew };

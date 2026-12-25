@@ -8,7 +8,7 @@ Nguồn yêu cầu cần đạt: Chương trình giáo dục phổ thông môn K
 
 | Yêu cầu cần đạt | Trang SGK | Hoạt động trong app | Số câu | Nhận biết / Thông hiểu / Vận dụng | Còn thiếu |
 |---|---|---|---|---|---|
-| **DIEN-01** Thực hiện thí nghiệm đơn giản để nêu được điện trở có tác dụng cản trở dòng điện trong mạch. | 53 | `circ-h111` | 7 | 3 / 3 / 1 | Kĩ năng làm thật: cần giáo viên quan sát trên lớp, câu hỏi không thay được |
+| **DIEN-01** Thực hiện thí nghiệm đơn giản để nêu được điện trở có tác dụng cản trở dòng điện trong mạch. | 53 | `circ-h111` | 7 | 2 / 4 / 1 | Kĩ năng làm thật: cần giáo viên quan sát trên lớp, câu hỏi không thay được |
 | **DIEN-02** Nêu được (không yêu cầu thành lập): Công thức tính điện trở của một đoạn dây dẫn (theo độ dài, tiết diện, điện trở suất); công thức tính điện trở tương đương của đoạn mạch một chiều nối tiếp, song song. | 57 | `circ-wire` | 6 | 4 / 2 / 0 | Chưa có câu vận dụng |
 | **DIEN-03** Sử dụng công thức đã cho để tính được điện trở của một đoạn dây dẫn, điện trở tương đương của đoạn mạch một chiều nối tiếp, song song trong một số trường hợp đơn giản. | 57 | `circ-wire` | 7 | 1 / 3 / 3 | Không |
 | **DIEN-04** Thực hiện thí nghiệm để xây dựng được định luật Ohm: cường độ dòng điện đi qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ nghịch với điện trở của nó. | 54 | `circ-ohm` | 14 | 4 / 4 / 6 | Không |

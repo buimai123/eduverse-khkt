@@ -2,6 +2,16 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.9 — 25/12/2026
+
+Sửa các chỗ tìm thấy khi thử trên máy chủ thật và iPhone. Không đổi cơ sở dữ liệu.
+
+- Trang Tiến độ: bỏ dấu chấm thừa trước "Đã nhận xét". Trang bài của học sinh: không lặp chữ "Đã xong".
+- Bỏ trò đồng xu và tia chớp rơi trên màn hình. Xu đã nhặt trước đây vẫn giữ.
+- KHTN 9, Bài 11: viết lại một câu trùng ý với câu khác (`khtn9-bai11.k0`). Câu này trở về bản nháp, giáo viên duyệt lại.
+- Mở app bên trong Zalo, Messenger… thì nhắc chuyển sang Safari hoặc Chrome, có nút sao chép địa chỉ.
+- `#/quan-tri/sao-luu` nhảy thẳng tới mục Sao lưu.
+
 ## 2.8 — 24/12/2026
 
 Cần máy chủ của nhà trường; trên GitHub Pages phần này ẩn. Hiện chỉ có chủ đề Điện, KHTN 9.

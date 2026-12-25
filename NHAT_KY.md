@@ -172,3 +172,13 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 **AI hỗ trợ (Claude):** viết hàm tính và lời giải thích cách tính, trang Năng lực, giao lại theo nhóm, hồ sơ in A4, trang "Em đã làm được gì", kiểm thử; đối chiếu lớp mẫu 14 em với bảng tính LibreOffice.
 
 **Cần người thật:** duyệt câu hỏi chủ đề Điện, duyệt tên gọn và câu tiếng Anh của 11 yêu cầu cần đạt, danh sách hiểu sai và hoạt động sửa; xem ngưỡng 80, 50 có hợp với lớp không.
+
+## 25/12/2026 — Thử trên máy chủ thật, bản 2.9
+
+**Cô hướng dẫn thực hiện:** lập tài khoản Cloudflare, dựng bản thử, tạo lớp mẫu 9THU, giao bài, vào vai học sinh trên iPhone, duyệt 7 câu của DIEN-01, tải bản sao lưu.
+
+**Kết quả thử:** vòng giao bài, máy chấm hai điểm, năng lực, giao lại chạy đúng. Tìm được 6 chỗ cần sửa.
+
+**AI hỗ trợ (Claude):** hướng dẫn cài đặt, sửa 6 chỗ thành bản 2.9, kiểm thử.
+
+**Chưa thử:** khôi phục, nhiều em làm cùng lúc, học sinh thật.

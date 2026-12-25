@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const BAN = '2.8 (24/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
+  const BAN = '2.9 (25/12/2026)';   /* đổi cùng package.json và PHIEN_BAN.md mỗi lần ra phiên bản */
   const D = window.TEXTBOOK;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonsOf = (g) => g.topics.reduce((a, t) => a.concat(t.lessons), []);
@@ -41,6 +41,16 @@
     ['noi', 'Luyện nói', '#/giao-tiep', /^#\/giao-tiep/],
     ['toi', 'Tôi', '#/toi', /^#\/(toi|tai-khoan|dang-nhap|chuyen-ket-qua|lop$|lop\/|phieu-dong-y|mo-may|so-tu|tu-vung-toan|nguon-hoc-lieu|kiem-tra-sgk|hom-nay|giao-bai|thong-bao|tien-bo|nang-luc|tien-do|cau-rieng|quan-tri|cua-hang)/]
   ];
+  /* Mở app ngay trong Zalo, Messenger, Facebook…: hay mất đăng nhập, phần nghe và nói có thể không chạy. Chỉ nhắc, không chặn. */
+  const TRONG = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|BytedanceWebview|musical_ly/i;
+  let anTrong = false;
+  const trongApp = () => (TRONG.test(window.navigator.userAgent) && !anTrong ? '<div class="gd-empty gd-trong"><p><b>Nên mở bằng Safari hoặc Chrome.</b> Em đang mở EduVerse bên trong một ứng dụng khác nên dễ mất đăng nhập, phần nghe và nói có thể không chạy.</p><p>Bấm nút dưới, mở Safari hoặc Chrome, rồi dán vào thanh địa chỉ.</p><div class="gd-trong__n"><button type="button" class="gd-btn gd-btn--sea" data-gd-chep>Sao chép địa chỉ</button><button type="button" class="gd-btn" data-gd-anapp>Để sau</button></div></div>' : '');
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest && e.target.closest('[data-gd-chep], [data-gd-anapp]'); if (!b) return;
+    if (b.hasAttribute('data-gd-anapp')) { anTrong = true; b.closest('.gd-trong').remove(); return; }
+    const u = window.location.origin + window.location.pathname; try { await window.navigator.clipboard.writeText(u); b.textContent = '✓ Đã sao chép'; } catch (x) { const o = document.createElement('input'); o.readOnly = true; o.value = u; o.className = 'gd-trong__o'; o.setAttribute('aria-label', 'Địa chỉ EduVerse'); b.closest('.gd-trong').appendChild(o); o.select(); let on = false; try { on = document.execCommand('copy'); } catch (y) { /* bỏ qua */ } b.textContent = on ? '✓ Đã sao chép' : 'Giữ vào ô dưới để chép'; }
+  });
+
   function menu(cls) {
     const h = window.location.hash || '#/';
     let on = MENU.findIndex((m) => m[3] && m[3].test(h)); if (on < 0) on = 0;
@@ -84,7 +94,7 @@
     const labs = ['circ-ohm', 'chem-free', 'w42-scope'].map(labById).filter(Boolean);
     return '<main id="main" class="gd-page">' +
       '<section class="gd-hero"><div class="gd-hero__t"><h1>' + (name ? 'Chào ' + esc(name) + '!' : 'Chào em!') + '</h1>' + cta + '</div>' + dolphin() +
-      '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' + window.GiaoBai.theHoc() +
+      '<svg class="gd-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c100-30 200-30 300 0s200 30 300 0 200-30 300 0 200 30 300 0v30H0z"/></svg></section>' + (trongApp() && '<div class="gd-trong-k">' + trongApp() + '</div>') + window.GiaoBai.theHoc() +
       '<section class="gd-sec"><div class="gd-h"><h2>Môn học</h2>' + gradeSwitch() + '</div>' +
       (grades.length ? '<ul class="gd-subs">' + grades.map((x) => { const p = progress(x), s = sub(x); return '<li><a class="gd-sub gd-c-' + s[0] + '" href="#/' + x.slug + '">' + art(s[1]) + '<span class="gd-sub__t"><b>' + s[2] + '</b>' + en(x.subjectEn ? x.subjectEn.replace(/\s*\d+$/, '') : '') + bar(p.p) + '<small>Đã xong ' + p.d + '/' + p.n + ' bài</small></span></a></li>'; }).join('') + '</ul>'
         : '<p class="gd-empty">Lớp ' + G + ' chưa có bài học. Em có thể chọn lớp 9, hoặc <a href="#/tu-vung-toan">học từ vựng Toán lớp ' + G + '</a>.</p>') + '</section>' +
@@ -205,5 +215,5 @@
   /* Bản gọn: không bật cửa sổ lên cấp, thành tích, xu giữa lúc học. Dữ liệu cũ vẫn giữ nguyên. */
   if (window.Fx) ['levelUp', 'achievement', 'popup', 'xp'].forEach((k) => { window.Fx[k] = function () {}; });
 
-  window.Gd = { nav: nav, tabbar: tabbar, home: home, subject: subject, labPage: labPage, labOne: labOne, labById: labById, labs: labs, lessonLabs: lessonLabs, lessonHead: lessonHead, foldSims: foldSims, me: me, ic: ic };
+  window.Gd = { trongApp: trongApp, nav: nav, tabbar: tabbar, home: home, subject: subject, labPage: labPage, labOne: labOne, labById: labById, labs: labs, lessonLabs: lessonLabs, lessonHead: lessonHead, foldSims: foldSims, me: me, ic: ic };
 })();

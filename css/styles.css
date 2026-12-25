@@ -2647,12 +2647,9 @@ body.en-off .duo__ot .en { display: none; }
 .fxxp { position: absolute; top: 70px; right: 22px; padding: .35em .9em; border-radius: 99px; background: #1f46d0; color: #fff; font-weight: 800; box-shadow: 0 4px 0 #17338f; animation: fxxp 1.6s ease-out forwards; }
 .fxxp--at { top: auto; right: auto; background: #eab308; color: #422006; box-shadow: 0 4px 0 #b45309; animation-duration: 1.4s; }
 @keyframes fxxp { 0% { opacity: 0; transform: translateY(14px) scale(.8); } 15% { opacity: 1; transform: translateY(0) scale(1.08); } 100% { opacity: 0; transform: translateY(-46px); } }
-.fxdrop { position: absolute; top: -70px; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; font-size: 2rem; line-height: 1; cursor: pointer; pointer-events: auto; background: radial-gradient(circle at 35% 30%, #fff6c2, #facc15 60%, #b45309); box-shadow: 0 4px 0 #92400e, 0 0 18px #facc15aa; animation: fxfall 9s linear forwards, fxspin 1.4s linear infinite; }
-.fxdrop--bolt { width: 56px; height: 56px; background: radial-gradient(circle at 35% 30%, #e0e7ff, #6366f1 65%, #312e81); box-shadow: 0 0 22px #818cf8, 0 0 40px #6366f1aa; animation: fxfall 2.2s linear forwards; }
-.fxdrop:focus-visible { outline: 3px solid var(--pen); }
 @keyframes fxfall { to { top: calc(100vh + 70px); } }
 @keyframes fxspin { 50% { transform: scaleX(.25); } }
-@media (prefers-reduced-motion: reduce) { .fxdrop { animation: none; top: 30vh; } .fxdrop--bolt { animation: none; } .fxpop, .fxlv__card { animation: none; } .fxlv__ring { display: none; } .fxxp { animation-duration: 3s; } }
+@media (prefers-reduced-motion: reduce) { .fxpop, .fxlv__card { animation: none; } .fxlv__ring { display: none; } .fxxp { animation-duration: 3s; } }
 .ach__i--secret.is-got { border-color: #7c3aed; background: #f5f3ff; }
 .pl-storm { background: linear-gradient(110deg, #0b1026, #1e3a8a 60%, #312e81); border-color: #6366f1; color: #fff; }
 .pl-storm::before { content: ""; inset: 0; background: radial-gradient(circle at 70% 50%, #fff, transparent 40%); opacity: 0; animation: pl-flash 4s ease-in-out infinite; }
