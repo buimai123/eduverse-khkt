@@ -2,6 +2,10 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.12 — 26/12/2026
+
+- Sửa lỗi `npm test` và `tools/dong-goi.mjs` không chạy trên Windows (đường dẫn, kiểu xuống dòng). Không đổi tính năng.
+
 ## 2.11 — 26/12/2026
 
 Để nhóm tự sửa và gom lại app trên máy của mình. Không đổi tính năng, không đổi cơ sở dữ liệu.

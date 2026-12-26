@@ -207,3 +207,6 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa kiểm tra**
 - Chưa thử trên máy Windows của nhóm.
+
+**Bản 2.12, cùng ngày**
+- Chạy `npm test` trên máy Windows của nhóm thì hỏng 7 tệp kiểm thử, do mã AI viết lấy sai đường dẫn. AI đã sửa; thử lại trên Linux với Node 22, Node 26 và kiểu xuống dòng của Windows. Chờ nhóm chạy lại trên Windows.
