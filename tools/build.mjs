@@ -1,6 +1,6 @@
 import { transformSync } from 'esbuild';
 import fs from 'fs'; import crypto from 'crypto';
-const [,, root, idxIn, idxOut] = process.argv;
+const [,, root = process.cwd(), idxIn = 'tools/index.template.html', idxOut = 'index.html'] = process.argv;
 let html = fs.readFileSync(idxIn, 'utf8');
 const re = /[ \t]*<script src="(js\/[^"]+)"><\/script>\r?\n?/g;
 const files = []; let m; while ((m = re.exec(html))) files.push(m[1]);
@@ -12,6 +12,7 @@ for (const f of files) {
 }
 const hash = crypto.createHash('sha1').update(out).digest('hex').slice(0, 10);
 const name = 'js/eduverse.' + hash + '.js';
+for (const f of fs.readdirSync(root + '/js')) if (/^eduverse\.[0-9a-f]{10}\.js$/.test(f)) fs.unlinkSync(root + '/js/' + f);      // chỉ giữ một bản gom mới nhất
 fs.writeFileSync(root + '/' + name, out);
 let first = true;
 const h2 = html.replace(re, () => { if (first) { first = false; return '  <script src="' + name + '" defer></script>\n'; } return ''; });

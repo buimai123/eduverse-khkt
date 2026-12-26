@@ -196,3 +196,14 @@ Mỗi lần làm việc ghi: ngày, việc học sinh quyết định, việc AI
 
 **Chưa kiểm tra**
 - Chưa dạy thử với học sinh thật. Chữ của ba mức dùng AI chờ giáo viên duyệt.
+
+## 26/12/2026 — Bản 2.11: để nhóm tự làm tiếp
+
+**Yêu cầu của giáo viên hướng dẫn**
+- Đẩy sản phẩm lên để cô và nhóm tiếp tục hoàn thiện.
+
+**AI làm (Claude)**
+- Sửa lỗi không gom lại được app khi tải kho mới về; viết hướng dẫn cho nhóm.
+
+**Chưa kiểm tra**
+- Chưa thử trên máy Windows của nhóm.

@@ -38,7 +38,7 @@ Chỉ có khi nhà trường chạy máy chủ riêng: xem [`docs/HUONG_DAN_MAY_
 ## Dành cho người sửa mã
 
 - HTML, CSS, JavaScript thuần. Khung trang ở `tools/index.template.html`, gom bằng `tools/build.mjs`; không sửa `index.html` bằng tay.
-- Kiểm thử: `npm test`.
+- Bắt đầu: `npm install`, sửa mã, `npm run gom`, rồi `npm test`. Hướng dẫn từng bước cho nhóm: [`docs/HUONG_DAN_NHOM.md`](docs/HUONG_DAN_NHOM.md).
 - Quy ước của dự án: [`CLAUDE.md`](CLAUDE.md). Cách thêm bài và thí nghiệm: [`docs/KI_THUAT_MO_PHONG.md`](docs/KI_THUAT_MO_PHONG.md).
 
 ## Công cụ AI

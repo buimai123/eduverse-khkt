@@ -163,13 +163,13 @@ khai báo thế nào. Lưu bản nháp và nhật kí để học sinh chứng m
 Kết quả: [`docs/BAO_CAO_DOC_REPO.md`](docs/BAO_CAO_DOC_REPO.md) (23/12/2026).
 Các giai đoạn 1–6 nằm trong tệp đánh giá gốc; chỉ làm giai đoạn được giao.
 
-## Ghi chú kỹ thuật của repo này (thực tế, bản 2.10)
+## Ghi chú kỹ thuật của repo này (thực tế, bản 2.11)
 
 - Web tĩnh + Cloudflare Pages Functions: `functions/api/[[path]].js` chỉ gọi `server/duong-goi.js`; mã hoá ở `server/ma-hoa.js`; D1 gắn tên `DB`.
 - Bí mật đặt ở Cloudflare: `PEPPER`, `BACKUP_KEY` (từ 32 kí tự, khác nhau), `SETUP_CODE`. Không ghi vào repo.
 - Đưa lên Cloudflare: `node tools/dong-goi.mjs` tạo `dist/` (chỉ tệp học sinh cần). Tiêu đề bảo mật ở `_headers`; CSP cấm mã nội tuyến, nên không viết `<script>` hay `onclick` trong HTML.
 - GitHub Pages phục vụ cả repo, không có máy chủ: app tự nhận ra và ẩn phần tài khoản (`js/may-chu.js`, có hằng `DIA_CHI` để chỉ sang bản có tài khoản).
-- Trình duyệt chạy một bundle `js/eduverse.<hash>.js` gom từ `tools/index.template.html`; không sửa `index.html` bằng tay.
+- Trình duyệt chạy một bundle `js/eduverse.<hash>.js` gom từ `tools/index.template.html`; không sửa `index.html` bằng tay. Gom lại bằng `npm run gom`.
 - Tiến độ ở localStorage khoá `sgk.*`, có tiền tố theo tài khoản. Không đổi tên hay định dạng. Danh sách khoá được đồng bộ phải giống nhau ở `js/gop-du-lieu.js` và `server/duong-goi.js`. Tài khoản máy chủ luôn có dấu gạch nối nên không trùng tài khoản cũ trên máy.
 - Trang đầu của từng bài trong SGK: bảng `TRANG` ở `js/data/sgk-links.js` (`SGK.bai(id)`). Thêm bài mới thì thêm số trang ở đó; số trang trong địa chỉ `#/...` chỉ là của app, không đổi để giữ tiến độ.
 - Học liệu có gắn yêu cầu cần đạt: `js/data/yccd.js`, `js/data/cau-hoi-khtn9-dien.js`; trang duyệt `js/chuong-trinh.js` (`#/chuong-trinh`). Thêm hoặc sửa câu thì chạy `node tools/ra-soat.mjs > docs/RA_SOAT_KHTN9_DIEN.md`. Bài tính kết quả chỉ lấy câu qua `ChuongTrinh.tinhKetQua`.

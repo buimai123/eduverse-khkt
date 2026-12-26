@@ -2,6 +2,13 @@
 
 Mỗi phiên bản được lưu ở một nhánh riêng trên GitHub (`phien-ban-1.0`, `phien-ban-2.0`…) để xem lại hoặc quay về khi cần.
 
+## 2.11 — 26/12/2026
+
+Để nhóm tự sửa và gom lại app trên máy của mình. Không đổi tính năng, không đổi cơ sở dữ liệu.
+
+- Thêm lệnh `npm run gom`; khai `esbuild` trong `package.json` (trước đây tải kho về thì không gom lại được).
+- Thêm [`docs/HUONG_DAN_NHOM.md`](docs/HUONG_DAN_NHOM.md): cài đặt, sửa, kiểm thử, lưu lên GitHub, ghi lại phần AI làm.
+
 ## 2.10 — 25/12/2026
 
 Rà app theo văn bản của Sở và tài liệu của dự án. Không đổi cơ sở dữ liệu.
